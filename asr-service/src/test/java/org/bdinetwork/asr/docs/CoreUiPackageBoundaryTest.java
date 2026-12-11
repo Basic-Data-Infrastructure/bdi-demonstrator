@@ -10,8 +10,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/// The CTN side of the packaged frontend seam: both CTN portals consume `@basic-data-infrastructure/core-ui` through the package. The
-/// package contract and the no-CTN-content checks run in bdi-core-runtime (`CoreUiPackageContractTest`).
+/// The CTN side of the packaged frontend seam: both CTN portals consume `@basic-data-infrastructure/core-ui` through
+/// the package. The package contract and the no-CTN-content checks run in
+/// bdi-core-runtime (`CoreUiPackageContractTest`).
 class CoreUiPackageBoundaryTest {
 
     private static final Path REPOSITORY_ROOT = ModuleFiles.at("..");

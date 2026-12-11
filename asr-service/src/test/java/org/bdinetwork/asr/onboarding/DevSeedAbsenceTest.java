@@ -3,7 +3,6 @@ package org.bdinetwork.asr.onboarding;
 import jakarta.inject.Inject;
 
 import org.bdinetwork.asr.onboarding.internal.persistence.OnboardingRequestRepository;
-import org.bdinetwork.asr.participant.ParticipantFixtures;
 import org.bdinetwork.asr.participant.internal.persistence.ParticipantRepository;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -31,8 +30,6 @@ class DevSeedAbsenceTest {
                 .forEach(seedId -> assertThat(onboardingRequestRepository.findByIdOptional(seedId))
                         .as("dev seed onboarding request %s must not exist in test runs", seedId).isEmpty());
     }
-
-
 
     @Test
     void testProfile_devSeedParticipantAbsent() {

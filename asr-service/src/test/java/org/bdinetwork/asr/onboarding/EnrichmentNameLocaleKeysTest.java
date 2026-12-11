@@ -25,8 +25,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 /// [SubmissionEnricher] and [ReviewEnricher] sub-interfaces) in the application source tree has a display name the admin
 /// review screen can show, instead of the raw `getName()` value the enrichment-failure banner would otherwise render.
 /// The names are read from the installed `@basic-data-infrastructure/core-ui` package's catalog with the admin portal's
-/// CTN overlay (`ctn-<locale>.json`) merged over it, as the portal merges them; the library steps are checked where
-/// they live (bdi-marketplace-checks), and 4 + 7 is today's 11.
+/// CTN overlay (`ctn-<locale>.json`) merged over it, as the portal merges them; the library steps are checked where they
+/// live (bdi-marketplace-checks), and 4 + 7 is today's 11.
 ///
 /// @apiNote The implementing-class list is derived from the source tree itself, never hardcoded here — a new enricher or
 ///          step earns this test's coverage automatically the moment it exists, and a renamed one fails here rather than

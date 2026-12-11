@@ -103,7 +103,6 @@ class DevSeedAppliedTest {
                 .as("last_decided_at of seeded %s request %s", request.status(), request.id).isNotNull());
     }
 
-
     @Test
     void devContext_seedsParticipantBackingApprovedRequest() {
         assertThat(participantRepository.findByIdOptional(DevSeedFixture.SEED_PARTICIPANT_ID)).isPresent();

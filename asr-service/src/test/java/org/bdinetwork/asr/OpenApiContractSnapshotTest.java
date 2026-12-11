@@ -26,8 +26,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.quarkus.test.junit.QuarkusTest;
 
 /// Pins the provenance of the OpenAPI snapshots the portals generate their types from: the Core part (the installed
-/// `@basic-data-infrastructure/core-ui` package's snapshot) and the committed CTN part are exact slices of what this service publishes
-/// that together cover all of it, and what it publishes offers only endpoints this service serves.
+/// `@basic-data-infrastructure/core-ui` package's snapshot) and the committed CTN part are exact slices of what this
+/// service publishes that together cover all of it, and what it publishes offers only endpoints this service serves.
 ///
 /// @apiNote Under [ADR-00023]'s four tiers the frontend is proven against a stub, which leaves the generated types as
 ///          the only thing between that stub and backend drift — so a snapshot that is stale, or hand-edited to look
@@ -45,8 +45,8 @@ class OpenApiContractSnapshotTest {
     /// The frontend's committed type sources, read and never written here — TDR-INLANDBASE-0004 keeps the frontend
     /// build independent of an asr-service build, so only this direction is allowed. Each CTN portal types the CTN
     /// endpoints from its own copy of the CTN part, read from its sibling module. The Core part is the
-    /// `openapi/openapi.json` of the installed `@basic-data-infrastructure/core-ui` package ([CoreUiPackage]); Core's own snapshot is
-    /// kept in step by the Core repository, not from here.
+    /// `openapi/openapi.json` of the installed `@basic-data-infrastructure/core-ui` package ([CoreUiPackage]); Core's
+    /// own snapshot is kept in step by the Core repository, not from here.
 
     private static final List<Path> COMMITTED_ASSOCIATION = List.of(
             ModuleFiles.at("../asr-participant-portal/src/main/webui/openapi/ctn-openapi.json"),

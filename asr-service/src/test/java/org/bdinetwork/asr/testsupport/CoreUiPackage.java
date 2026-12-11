@@ -3,7 +3,8 @@ package org.bdinetwork.asr.testsupport;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/// The installed `@basic-data-infrastructure/core-ui` package, as the CTN admin portal resolves it from its own `node_modules`.
+/// The installed `@basic-data-infrastructure/core-ui` package, as the CTN admin portal resolves it from its own
+/// `node_modules`.
 ///
 /// A test that needs Core's portal locales or OpenAPI snapshot reads them from here, never from library source on the
 /// disk: after the repository split the library source is not part of this repository, only the installed package is.
@@ -37,8 +38,9 @@ public final class CoreUiPackage {
     static Path installedAt(Path webuiDirectory) {
         Path installed = webuiDirectory.resolve("node_modules/@basic-data-infrastructure/core-ui");
         if (!Files.isDirectory(installed)) {
-            throw new IllegalStateException("The @basic-data-infrastructure/core-ui package is not installed at " + installed
-                    + "; run npm ci in " + PORTAL_WEBUI + " first");
+            throw new IllegalStateException(
+                    "The @basic-data-infrastructure/core-ui package is not installed at " + installed
+                            + "; run npm ci in " + PORTAL_WEBUI + " first");
         }
         return installed;
     }
