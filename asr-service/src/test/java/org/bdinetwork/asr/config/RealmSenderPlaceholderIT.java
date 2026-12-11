@@ -9,6 +9,7 @@ import org.bdinetwork.asr.testsupport.KeycloakAdmin;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.condition.EnabledIf;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.testcontainers.containers.GenericContainer;
@@ -31,6 +32,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 ///           reason. The DevServices copies are not probed: Quarkus imports them over the admin API, which does not
 ///           resolve placeholders, so they carry the default literally.
 @Tag("requires-database")
+@EnabledIf("org.bdinetwork.asr.testsupport.DeploymentTree#present")
 class RealmSenderPlaceholderIT {
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
