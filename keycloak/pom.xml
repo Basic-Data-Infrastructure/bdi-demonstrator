@@ -25,17 +25,17 @@
     <maven-clean-plugin.version>3.4.0</maven-clean-plugin.version>
     <skip.keycloak.image>false</skip.keycloak.image>
     <docker.executable>docker</docker.executable>
-    <!-- CTN image name and tag; point the name at a registry for a multi-arch push. -->
+    <!-- Demonstrator image name and tag; point the name at a registry for a multi-arch push. -->
     <kc.image>bdi/keycloak:${keycloak.version}-${revision}</kc.image>
-    <!-- A separate default tag prevents a base-target build from replacing the CTN image tag. -->
+    <!-- A separate default tag prevents a base-target build from replacing the demonstrator image tag. -->
     <kc.base.image>bdi/keycloak-base:${keycloak.version}-${revision}</kc.base.image>
     <!-- Empty: build for the host architecture and load it into the local daemon. Set (e.g.
          -Dkc.platforms=linux/amd64,linux/arm64): build those platforms and push to the selected
-         image property's registry (kc.image for CTN, kc.base.image for bdi-base); needs a buildx
-         builder on the docker-container driver. -->
+         image property's registry (kc.image for demonstrator, kc.base.image for bdi-base); needs a
+         buildx builder on the docker-container driver. -->
     <kc.platforms></kc.platforms>
-    <!-- ctn remains the existing release image; select bdi-base explicitly to build the generic image. -->
-    <kc.target>ctn</kc.target>
+    <!-- demonstrator is the release image; select bdi-base explicitly to build the generic image. -->
+    <kc.target>demonstrator</kc.target>
     <!-- The image's org.opencontainers.image.revision label, the property the backend and portal
          images read too (release.sh passes it). Empty: build-image.sh labels the image with the
          checkout's commit, "-dirty" when tracked files differ. No git-commit-id-plugin here: in a

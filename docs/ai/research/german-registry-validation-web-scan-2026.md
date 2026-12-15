@@ -56,7 +56,7 @@ name/address check is now buyable off-the-shelf (it wasn't cleanly so at baselin
 default, but an automated DE register enricher is now genuinely feasible if the project is
 willing to pay a commercial provider or accept a scraper-as-API.** The blocker is no longer
 "nothing exists" — it's cost/contract + ToS risk appetite, which COMP-169 already defers to the
-InlandBase association (Oct/Nov 2026). [INFER]
+demonstrator association (Oct/Nov 2026). [INFER]
 
 **One correction to the baseline:** the "OffeneRegister.de bulk" that the SOLL doc / COMP-20
 prefer is effectively **DEAD as a fresh source** — the public dump is **frozen at 2019-02-01**
@@ -205,7 +205,7 @@ today), in priority order:
 1. **Keep the manual Handelsregister-Auszug + `ByAdmin` review as the free default / MVP1.** The
    web confirms no free authoritative automation appeared; this stays correct and cheapest.
    [INFER]
-2. **If/when budget is approved (COMP-169 → InlandBase, Oct/Nov 2026): add a commercial
+2. **If/when budget is approved (COMP-169 → demonstrator association, Oct/Nov 2026): add a commercial
    live-register enricher.** First choice **Moody's kompany** (live, primary-source, DE doc fee
    zeroed → authoritative automated existence + name/address, can *replace* manual review at
    IAL2+). Alternative **Creditsafe Connect** (real-time, daily refresh, multi-jurisdiction — also

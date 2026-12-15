@@ -115,14 +115,14 @@ const toggleIconPath = computed(() => (collapsed.value ? 'M9 18l6-6-6-6' : 'M15 
       class="flex items-center pb-[22px]"
       :class="collapsed ? 'justify-center' : 'gap-[9px] px-[10px]'"
     >
-      <img :src="bdiMark" alt="" aria-hidden="true" data-testid="brand-mark" class="h-[22px] w-[22px] shrink-0" />
+      <img :src="bdiMark" alt="" aria-hidden="true" data-testid="brand-mark" class="size-5 shrink-0" />
       <div v-if="!collapsed" class="leading-[1.2]">
         <div data-testid="nav-brand" class="text-[14px] font-semibold text-sidebar-ink-active">
           {{ t('adminNav.title') }}
         </div>
         <div
           data-testid="nav-overline"
-          class="mt-[3px] inline-block rounded-pill bg-accent px-[7px] py-px font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-white"
+          class="mt-0.5 inline-block rounded-pill bg-accent px-2 py-px font-mono text-label font-medium uppercase tracking-widest text-white"
         >
           {{ t('adminNav.overline') }}
         </div>

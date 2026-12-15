@@ -22,7 +22,7 @@ const { t } = useI18n()
   <div data-testid="public-shell" class="flex min-h-screen flex-col bg-canvas">
     <header class="flex items-center justify-between border-b border-line px-6 py-4">
       <div class="flex items-center gap-[9px]">
-        <img :src="bdiMark" alt="" aria-hidden="true" data-testid="brand-mark" class="h-[22px] w-[22px] shrink-0" />
+        <img :src="bdiMark" alt="" aria-hidden="true" data-testid="brand-mark" class="size-5 shrink-0" />
         <span class="text-[14px] font-semibold text-ink">{{ t('public.brand') }}</span>
       </div>
       <LocaleSelector />

@@ -15,7 +15,7 @@
 > **2026-07-28 — the portal frontend replaced the demo frontend.** The static-nginx
 > `asr-demo-frontend` is gone from the deployment; `asr.preview.demonstrator.bdinetwork.org` now serves
 > **`asr-frontend`**, the Quarkus + Quinoa BFF (ADR-00027/ADR-00028) that hosts the Vue 3 SPA,
-> runs the OIDC login server-side and proxies `/api/v1/*` to `ctn-asr-api`. The browser holds
+> runs the OIDC login server-side and proxies `/api/v1/*` to `demonstrator-asr-api`. The browser holds
 > only the BFF session cookie — no token, no direct Keycloak call. The committed realm was
 > refreshed from the leading dev realm in the same move (§4c).
 
@@ -128,7 +128,7 @@ IGW["ingress-nginx (LoadBalancer 20.160.4.65 · reserved dev-pubgw-pip)<br/>TLS:
 
 subgraph nsasr [ns asr]
 FE["asr-frontend (participant portal) · Quarkus BFF + Vue 3 SPA<br/>(OIDC web-app, /api/v1/* proxy)"]
-API[ctn-asr-api · Quarkus]
+API[demonstrator-asr-api · Quarkus]
 MIG[(init: liquibase-update<br/>backend image, prod context)]
 end
 subgraph nskc [ns keycloak]
@@ -209,7 +209,7 @@ azure-cluster/
   participant portal's (`secrets.tf`, ESO `asr-keycloak-clients`).
 - **Participant portal** — `azure-cluster/asr/frontend.yaml`: the `asr-participant-portal` BFF (still deployed as `asr-frontend`, ADR-00033), served
   same-origin with the API (ingress path-splits `/v1`, `/q`, `/hello` → ASR for machine
-  callers; everything else → the BFF, which proxies its own `/api/v1/*` to `ctn-asr-api`
+  callers; everything else → the BFF, which proxies its own `/api/v1/*` to `demonstrator-asr-api`
   in-cluster). Hand-written — this module has no `quarkus-kubernetes` extension, so unlike
   `base.yaml` it is *not* generated and may be edited directly. Two env values carry the
   weight: `QUARKUS_HTTP_PROXY_PROXY_ADDRESS_FORWARDING` and `..._ENABLE_FORWARDED_HOST`.
@@ -235,7 +235,7 @@ stay.
 | `git.properties` in each application jar (`/home/jboss/app/*.jar`) | `unzip -p <jar> git.properties` |
 
 An annotation, not a label: labels are for selection, and the key is absent from the Argo-synced
-manifests so self-heal leaves it alone. Ignore `app.quarkus.io/commit-id` on `ctn-asr-api`: it is
+manifests so self-heal leaves it alone. Ignore `app.quarkus.io/commit-id` on `demonstrator-asr-api`: it is
 frozen into the generated `base.yaml` and names the revision that file was generated from.
 
 ### GitOps adoption (executed 2026-07-15, COMP-214)
@@ -269,7 +269,7 @@ The cluster relies on a handful of imperative steps. On a fresh cluster these mu
 re-run (until they are moved to ESO / realm-as-code — see follow-ups).
 
 **a. Kubernetes Secrets** — **none by hand anymore** (COMP-218, TDR-BDI-DEMONSTRATOR-0007): the four app
-Secrets (`keycloak-db`, `keycloak-admin`, `ctn-asr-db-runtime`, `ctn-asr-db-migration`) are
+Secrets (`keycloak-db`, `keycloak-admin`, `demonstrator-asr-db-runtime`, `demonstrator-asr-db-migration`) are
 materialized by the **External Secrets Operator** from the hub Key Vault `cnclbdidashhubkv`.
 The passwords are tofu-generated in the spoke stack (`modules/spoke/secrets.tf`) and written
 to the vault as `dev-pg-admin-password` / `dev-kc-initial-admin-password`; ESO reads them with
@@ -318,7 +318,7 @@ preview divergences:
    `jwksUrl` stay on `http://localhost:8080` — Keycloak calls its own sibling realm from
    inside its own pod, which also avoids hairpinning through the Azure LoadBalancer.
 3. the `legal_identifiers` client scope's `external-claims-mapper` `remoteEndpoint`: preview
-   must use the in-cluster `http://ctn-asr-api.asr.svc:80/v1/participantinfo`, **not** the dev
+   must use the in-cluster `http://demonstrator-asr-api.asr.svc:80/v1/participantinfo`, **not** the dev
    realm's `http://host.docker.internal:8181/...` endpoint. That literal is correct for Dev
    Services and wrong everywhere else; from AKS it is a black hole, so every
    `scope=legal_identifiers` token request stalled ~70s and then returned the token with the
@@ -650,7 +650,7 @@ realm carries the clients, so they now come back registered.
 
 **The wipe terminates the database's sessions rather than scaling the app down.** `DROP SCHEMA`
 needs an exclusive lock on every table, and one idle-in-transaction connection is enough to hang
-it — but scaling `ctn-asr-api` to zero cannot hold it down, because the `asr` Application has
+it — but scaling `demonstrator-asr-api` to zero cannot hold it down, because the `asr` Application has
 `selfHeal: true` and Argo reverts `replicas=0` within seconds (measured 2026-08-13: the
 replacement pod was Running 8s after the scale, which turned a `wait --for=delete` barrier into a
 120s timeout and aborted the run *after* the realms had been deleted). `pg_terminate_backend`
@@ -679,7 +679,7 @@ Two mechanisms inside it are worth knowing, because both are reusable:
 
 - **SQL against the private-endpoint database, without psql or a port-forward.** It runs a
   throwaway pod from `liquibase/liquibase:4.33` (the backend image carries no CLI) with the same
-  `ctn-asr-db-migration` Secret wired in, and passes the statement as `LIQUIBASE_COMMAND_SQL` to
+  `demonstrator-asr-db-migration` Secret wired in, and passes the statement as `LIQUIBASE_COMMAND_SQL` to
   `liquibase execute-sql`. Query output is printed. No credential ever reaches the laptop. The
   seed runs the backend image the initContainer uses in a second throwaway pod, with
   `imagePullPolicy: Always` — the tag is mutable, so the default `IfNotPresent` could run a
@@ -733,8 +733,8 @@ mvn -B -ntp -f asr-participant-portal/pom.xml package -DskipTests -Pimages \
 ./pin-release.sh --env preview --image frontend=1.0.0-SNAPSHOT
 
 # logs
-kubectl -n asr logs deploy/ctn-asr-api -c ctn-asr-api
-kubectl -n asr logs deploy/ctn-asr-api -c liquibase-update   # migration init container
+kubectl -n asr logs deploy/demonstrator-asr-api -c demonstrator-asr-api
+kubectl -n asr logs deploy/demonstrator-asr-api -c liquibase-update   # migration init container
 kubectl -n asr logs deploy/asr-frontend
 ```
 
@@ -808,7 +808,7 @@ each environment is an overlay over them:
   `eherkenning-sim` realm, and its asr-participant realm brokers the real eHerkenning under the
   `eherkenning-sim` alias (preview's alias, kept so the portal links to the same alias in every
   environment; client secret from Key Vault `acc-kc-eherkenningsim-external-client-secret`,
-  `envs/acc/keycloak/eherkenning-broker-secrets.yaml`). Its ctn-asr-api trusts eHerkenning step-up
+  `envs/acc/keycloak/eherkenning-broker-secrets.yaml`). Its demonstrator-asr-api trusts eHerkenning step-up
   tokens signed by acc's own asr-participant realm only: it drops the base's
   `EHERKENNING_TOKEN_PUBLIC_KEY_LOCATION` and sets
   `EHERKENNING_TOKEN_TRUST_OWN_REALM=true` (`envs/acc/asr/eherkenning-env-acc-own-realm-patch.yaml`,
@@ -820,7 +820,7 @@ each environment is an overlay over them:
   and tst may name a key file, only acc trusts its own realm, and any other environment must
   carry neither. `check-envs.sh` and `check-charts.sh` enforce it.
 - acc alone queries the real registers: `envs/acc/asr/register-env-patch.yaml` points
-  ctn-asr-api at KvK Basisprofiel production and gives it a kbodata.app production token
+  demonstrator-asr-api at KvK Basisprofiel production and gives it a kbodata.app production token
   (so KBO goes to the production `api.kbodata.app`, the prod profile's default), both
   from the ExternalSecret `asr-register-credentials` (`register-credentials.yaml`). Every KvK
   lookup there is billed (EUR 0.02/query). preview, dev and tst keep the public KvK test
@@ -929,7 +929,7 @@ the next one is):
      administrator), `acc-kvk-api-key` (the paid KvK Basisprofiel production key) and
      `acc-kbodata-token` (a production token from https://en.login.kbodata.app; a sandbox
      token is not supported, because the sandbox answers in a shape the client does not read). Without them
-     the `asr-register-credentials` Secret is never created and ctn-asr-api cannot start. And
+     the `asr-register-credentials` Secret is never created and demonstrator-asr-api cannot start. And
      `acc-kc-eherkenningsim-external-client-secret`, the client secret of acc's real eHerkenning
      broker at Signicat ([TDR-BDI-DEMONSTRATOR-0031](../09-decisions/tdr/TDR-BDI-DEMONSTRATOR-0031-acc-brokers-the-real-eherkenning-under-the-sim-alias.md)).
      Without it the `keycloak-eherkenning-brokers` Secret is never created and acc's Keycloak cannot
@@ -960,8 +960,8 @@ Roughly in priority order:
    recreation.~~ **Also done 2026-07-29 (COMP-226/COMP-348)**: ESO and cert-manager authenticate
    as their own federated identities, and the kubelet identity's Key Vault and DNS grants have
    been deleted — it now holds `AcrPull` and nothing else. TDR-BDI-DEMONSTRATOR-0007's addendum is spent.
-3. **Least-privilege DB roles** (TDR-BDI-DEMONSTRATOR-0013): separate DDL (`ctn-asr-db-migration`) and DML
-   (`ctn-asr-db-runtime`) roles per app instead of the shared `pgadmin` admin.
+3. **Least-privilege DB roles** (TDR-BDI-DEMONSTRATOR-0013): separate DDL (`demonstrator-asr-db-migration`) and DML
+   (`demonstrator-asr-db-runtime`) roles per app instead of the shared `pgadmin` admin.
 4. ~~**Realm-as-code**~~ — **done 2026-07-28**: the public redirect URIs and the broker
    split-horizon are committed (§4c). What remains is the *drift* problem: the preview realm is
    a hand-copied dev realm, and nothing detects when the two diverge again. A check that
@@ -980,13 +980,13 @@ Roughly in priority order:
 9. ~~**Mail**: no SMTP relay in-cluster — onboarding e-mails fail at runtime until one is wired.~~
    — **done (COMP-945)**: a Mailpit catcher runs in its own `mailpit` namespace, exposed at
    `mail.preview.demonstrator.bdinetwork.org` (public DNS record is manual per CNCL-BDI Inlandbase TDR 0005 (not carried over) — ask the zone owner).
-   Keycloak's realm SMTP block and `ctn-asr-api`'s `QUARKUS_MAILER_HOST/PORT` both point at the
+   Keycloak's realm SMTP block and `demonstrator-asr-api`'s `QUARKUS_MAILER_HOST/PORT` both point at the
    in-cluster `mailpit.mailpit.svc:1025` Service. Caveat: Keycloak's realm import
    (`--import-realm`) only applies on a **fresh** import — an already-provisioned realm needs a
    rebuild or a manual Admin REST/kcadm update to pick up the new SMTP host.
    **Sender (COMP-2148)**: one value, `mailFrom` (`Display Name <address>`, default
    `BDI Demonstrator Association <noreply@demonstrator.bdinetwork.org>`), set per environment in the `bdi-asr` and
-   `bdi-keycloak` values. It renders `ASR_MAIL_FROM` for `ctn-asr-api` and `ASR_MAIL_FROM_ADDRESS` /
+   `bdi-keycloak` values. It renders `ASR_MAIL_FROM` for `demonstrator-asr-api` and `ASR_MAIL_FROM_ADDRESS` /
    `ASR_MAIL_FROM_NAME` for Keycloak, which the realms' `smtpServer.from` / `fromDisplayName`
    placeholders read. The Kustomize tree mirrors them in `keycloak/deployment.yaml` and
    `asr/mailer-env-patch.yaml`. Like the SMTP host, the sender applies on a fresh realm import only.

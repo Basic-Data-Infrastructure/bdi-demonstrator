@@ -66,7 +66,7 @@ files `path:line`; ADRs `ADR-000NN` (`docs/arc42/09-decisions/`); docs by name.
 - **Cost/subscription decision is deferred:** COMP-169 (Prod credentials) requests API keys for
   **KVK and KBO only** — no German register subscription — and Ramon's comment defers all
   register data-subscriptions to "loop van oktober/november 2026", to be arranged by the
-  InlandBase association once it exists. [STATED]
+  BDI Demonstrator Association. [STATED]
 - **PDF integration status:** the kickoff PDF **is integrated** into the repo, as a curated
   extract the former kickoff extract (removed in COMP-2513) (API/module focus, 2026-05-28),
   and its DE content is reflected in the SOLL `ctn-identifier-enrichment-architecture` doc and in
@@ -285,7 +285,7 @@ Per option: what it validates, automation level, cost/constraints, where mention
    assurance value does a manually-reviewed German extract actually confer? Reconcile
    `MANUAL_HIGH` vs IAL2. [INFER contradiction to resolve]
 5. **Subscription timing/cost.** COMP-169 defers *all* register data-subscriptions to
-   Oct/Nov 2026 (InlandBase association), and requests **only KVK+KBO** keys now — so any
+   Oct/Nov 2026 (the demonstrator association), and requests **only KVK+KBO** keys now — so any
    paid/commercial German option is out of scope until then. Confirm DE stays manual for MVP1. [STATED]
 6. **HRB uniqueness / court-code maintenance.** DE EUID + any GLEIF DE lookup depend on the
    court-code table (`BrisCourtCodes`, 116 courts, KoSIT v18) staying current and on the
@@ -315,7 +315,7 @@ Per option: what it validates, automation level, cost/constraints, where mention
 - **COMP-18** (Done) — Evidence aanleveren (document upload machinery).
 - **COMP-140** (Doing) — admin accept/judge; per-country stoplight validator.
 - **COMP-169** (To Do) — Prod credentials **KVK + KBO only**; Ramon comment: register
-  subscriptions deferred to Oct/Nov 2026, arranged by InlandBase.
+  subscriptions deferred to Oct/Nov 2026, arranged by the demonstrator association.
 - **COMP-201** (To Do) — revisit synchronous manual "Enrich now".
 - Enrichment slice built: COMP-183/185/186/187/190/191/192/193/194/195/202/206 (NL/BE only for DE-absent tiers).
 
@@ -332,7 +332,7 @@ Per option: what it validates, automation level, cost/constraints, where mention
   court-code examples, HRB-collision learning, risks.
 - `bdi-core/docs/arc42/05-building-blocks/onboarding-enrichment-seam.md` (IST) — DE EUID ⚪ excluded,
   DE external register enricher ⚪ shape-only (§1, §5).
-- CNCL-BDI Inlandbase `05-building-blocks/member-onboarding-workflow.md:211-214,241-248` — ByAdmin
+- Source `05-building-blocks/member-onboarding-workflow.md:211-214,241-248` (not carried over) — ByAdmin
   `BusinessRegisterExtract`, IAL levels.
 - `docs/ai/research/euid-transformation.md` — DE court-code problem, BrisCourtCodes, KoSIT source,
   UREG alt form (§2 DE, §3, §4, §5).

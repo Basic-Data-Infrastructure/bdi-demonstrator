@@ -60,8 +60,8 @@ ENTRYPOINT ["/opt/keycloak/bin/kc.sh", \
 
 
 # The generic base deliberately has no association theme. Keep this final stage as the default so
-# existing release builds still produce the CTN image with the same tag.
-FROM bdi-base AS ctn
+# the release build produces the demonstrator image.
+FROM bdi-base AS demonstrator
 COPY --from=assets providers/keycloak-theme-for-kc-all-other-versions.jar /opt/keycloak/providers/
 # Work-around for https://github.com/keycloak/keycloak/issues/41268 -- should have been fixed with KC 26.3.3, but seems necessary still
 RUN touch -m --date=@1743465600 /opt/keycloak/providers/keycloak-theme-for-kc-all-other-versions.jar \

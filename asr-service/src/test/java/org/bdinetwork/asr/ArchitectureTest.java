@@ -107,12 +107,12 @@ public class ArchitectureTest {
             .as("Response DTOs should not depend on Request DTOs");
 
     @ArchTest
-    static final ArchRule bdi_core_should_not_access_marketplace_or_ctn = noClasses().that()
+    static final ArchRule bdi_core_should_not_access_marketplace_or_demonstrator = noClasses().that()
             .resideInAPackage("org.bdinetwork.asr..").should().dependOnClassesThat()
             .resideInAnyPackage("org.bdinetwork.marketplace..", "org.bdinetwork.demonstrator..");
 
     @ArchTest
-    static final ArchRule marketplace_should_not_access_ctn = noClasses().that()
+    static final ArchRule marketplace_should_not_access_demonstrator = noClasses().that()
             .resideInAPackage("org.bdinetwork.marketplace..").should().dependOnClassesThat()
             .resideInAPackage("org.bdinetwork.demonstrator..");
 

@@ -7,8 +7,8 @@ user-invocable: true
 # Living architecture docs (as-built / IST)
 
 Authors and maintains **living as-built (IST)** architecture docs — what the code
-actually implements *now* — as the developer-facing companion to the aspirational
-(SOLL) building-block view (CNCL-BDI Inlandbase `05-building-blocks/building-blocks.md`, not carried over).
+actually implements *now* — as the developer-facing companion to the demonstrator's aspirational
+(SOLL) building-block view.
 The worked exemplar is
 [`bdi-spi-seam-architecture.md`](../../../bdi-core/docs/arc42/05-building-blocks/bdi-spi-seam-architecture.md)
 (SPIs & seams) — copy its shape for any new subsystem doc.
