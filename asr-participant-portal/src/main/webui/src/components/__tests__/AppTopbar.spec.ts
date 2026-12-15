@@ -66,7 +66,7 @@ describe('AppTopbar', () => {
     const header = wrapper.get('[data-testid="app-topbar"]')
     expect(header.element.tagName).toBe('HEADER')
     expect(header.classes()).toEqual(expect.arrayContaining(['min-h-[60px]', 'shrink-0', 'border-b']))
-    expect(wrapper.get('[data-testid="nav-brand"]').text()).toBe('Association register')
+    expect(wrapper.get('[data-testid="nav-brand"]').text()).toBe('BDI Demonstrator Association')
   })
 
   /**
@@ -197,7 +197,7 @@ describe('AppTopbar', () => {
 
       const label = wrapper.get('[data-testid="nav-brand"]')
       expectLayoutTiers(label.classes(), { mobile: ['hidden'], tablet: ['inline'] })
-      expect(wrapper.get('[data-testid="app-topbar"]').find('[aria-hidden="true"].rotate-45').exists()).toBe(true)
+      expect(wrapper.get('[data-testid="app-topbar"]').find('[data-testid="brand-mark"]').exists()).toBe(true)
     })
   })
 

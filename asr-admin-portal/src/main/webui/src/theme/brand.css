@@ -1,0 +1,35 @@
+/* The BDI Demonstrator Association brand for the admin portal, inspired by bdinetwork.org.
+   Imported after assets/main.css (main.ts), so these values override the core-ui design tokens; the shared
+   main.css stays byte-identical across both portals.
+
+   Admin and participant share the BDI mark and Poppins, but not their tone: the admin portal sits on a deep BDI
+   navy sidebar with a steel-blue accent, the participant portal on the light content zone with the bright BDI
+   blue (asr-participant-portal/src/main/webui/src/theme/brand.css). `html:root` outranks the `:root` the tokens
+   are declared on, whatever order the stylesheets land in.
+
+   Contrast (WCAG): the accent carries white text at 5.6:1 and shows as a focus ring on the sidebar at 3.1:1;
+   sidebar-ink 8.1:1 and sidebar-ink-dim 6.3:1 on the sidebar, sidebar-ink-faint 3.8:1 for non-text marks. */
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+
+html:root {
+  --font-sans: 'Poppins', system-ui, sans-serif;
+
+  --color-accent: #2c6e91;
+  --color-accent-soft: #f0f5f7;
+  --color-accent-ring: rgba(44, 110, 145, 0.08);
+  --color-accent-dark: #245a77;
+  --color-accent-raised: #1d4960;
+
+  --color-sidebar: #001d2c;
+  --color-sidebar-raised: #0b3049;
+  --color-sidebar-ink: #a3b4c0;
+  --color-sidebar-ink-dim: #8b9fad;
+  --color-sidebar-ink-faint: #5f7a8b;
+  --color-sidebar-ink-active: #f4f5f8;
+  --color-danger-on-dark-soft: #2a1f27;
+
+  --color-overlay: rgb(0 29 44 / 0.5);
+}

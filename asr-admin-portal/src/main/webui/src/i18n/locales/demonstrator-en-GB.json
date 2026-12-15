@@ -14,5 +14,18 @@
       "DemonstratorBeReviewEnricher": "BE review enrichment",
       "DemonstratorNlReviewEnricher": "NL review enrichment"
     }
+  },
+  "adminNav": {
+    "title": "BDI Demonstrator Association"
+  },
+  "applicant": {
+    "brand": "BDI Demonstrator Association"
+  },
+  "public": {
+    "brand": "BDI Demonstrator Association"
+  },
+  "documentTitle": {
+    "admin": "BDI Demonstrator Association — Admin",
+    "participant": "BDI Demonstrator Association — Participant portal"
   }
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import bdiMark from '@/assets/bdi-mark.svg'
 
 import LocaleSelector from '@/components/LocaleSelector.vue'
 
@@ -21,7 +22,7 @@ const { t } = useI18n()
   <div data-testid="public-shell" class="flex min-h-screen flex-col bg-canvas">
     <header class="flex items-center justify-between border-b border-line px-6 py-4">
       <div class="flex items-center gap-[9px]">
-        <div class="h-[18px] w-[18px] rotate-45 rounded-mark bg-accent" aria-hidden="true"></div>
+        <img :src="bdiMark" alt="" aria-hidden="true" data-testid="brand-mark" class="h-[22px] w-[22px] shrink-0" />
         <span class="text-[14px] font-semibold text-ink">{{ t('public.brand') }}</span>
       </div>
       <LocaleSelector />

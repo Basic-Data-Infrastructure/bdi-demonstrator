@@ -83,16 +83,16 @@ describe('AdminNav', () => {
     const wrapper = await mountNav()
 
     const text = wrapper.text()
-    expect(text).toContain('Association register')
+    expect(text).toContain('BDI Demonstrator Association')
     for (const entry of ['Dashboard', 'Onboarding', 'Participants', 'Users', 'Settings']) {
       expect(text).toContain(entry)
     }
   })
 
-  it('brands the rail Association register under an ADMIN overline and names the footer role Administrator', async () => {
+  it('brands the rail BDI Demonstrator Association under an ADMIN overline and names the footer role Administrator', async () => {
     const wrapper = await mountNav()
 
-    expect(wrapper.get('[data-testid="nav-brand"]').text()).toBe('Association register')
+    expect(wrapper.get('[data-testid="nav-brand"]').text()).toBe('BDI Demonstrator Association')
     const overline = wrapper.get('[data-testid="nav-overline"]')
     expect(overline.text().toUpperCase()).toBe('ADMIN')
     expect(overline.classes()).toContain('uppercase')

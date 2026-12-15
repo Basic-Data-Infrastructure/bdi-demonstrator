@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
+import bdiMark from '@/assets/bdi-mark.svg'
 
 import AdminNav from '@/components/AdminNav.vue'
 import ImportProgressPill from '@/components/ImportProgressPill.vue'
@@ -63,7 +64,7 @@ onUnmounted(() => keepAlive.stop())
       class="w-full max-w-[400px] rounded-modal border border-line bg-white px-[38px] py-[40px]"
     >
       <div class="mb-[26px] flex items-center gap-[10px]">
-        <div class="h-[20px] w-[20px] rotate-45 rounded-mark bg-accent" aria-hidden="true"></div>
+        <img :src="bdiMark" alt="" aria-hidden="true" data-testid="brand-mark" class="h-[24px] w-[24px] shrink-0" />
         <span class="text-[15px] font-semibold text-ink">{{ t('adminNav.title') }}</span>
       </div>
       <h1 class="mb-1 text-detail-title font-bold tracking-[-0.02em] text-ink">

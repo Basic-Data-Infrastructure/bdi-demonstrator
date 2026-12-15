@@ -26,7 +26,7 @@ describe('the error card names this portal', () => {
     const card = (await mountErrorRoute(path)).find('[data-testid="app-error-card"]')
 
     expect(card.exists()).toBe(true)
-    expect(card.text()).toContain('Association register')
+    expect(card.text()).toContain('BDI Demonstrator Association')
     expect(card.text()).not.toContain('Admin portal')
   })
 })

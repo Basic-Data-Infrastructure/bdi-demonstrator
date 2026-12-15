@@ -23,12 +23,12 @@ describe('followLocaleInDocument', () => {
 
   it('applies the active locale immediately', () => {
     expect(document.documentElement.lang).toBe('en-GB')
-    expect(document.title).toBe('ASR Portal')
+    expect(document.title).toBe('BDI Demonstrator Association — Participant portal')
   })
 
   it.each([
-    ['nl-NL', 'ASR-portaal'],
-    ['de-DE', 'ASR-Portal'],
+    ['nl-NL', 'BDI Demonstrator Association — Deelnemersportaal'],
+    ['de-DE', 'BDI Demonstrator Association — Teilnehmerportal'],
   ])('follows a switch to %s', async (locale, title) => {
     i18n.global.locale.value = locale as 'nl-NL'
     await nextTick()

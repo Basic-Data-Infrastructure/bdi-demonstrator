@@ -226,7 +226,7 @@ describe('AppShell', () => {
         'Your participation is suspended',
       )
       expect(banner.get('[data-testid="participant-suspended-banner-body"]').text()).toBe(
-        "Your organisation's access to the Connected Trade Network is currently suspended. You are not able to use CTN while the suspension is in place. Contact the ASR team to discuss the next steps for your organisation.",
+        "Your organisation's access to the BDI Demonstrator Association is currently suspended. You are not able to use its services while the suspension is in place. Contact the BDI Demonstrator Association team to discuss the next steps for your organisation.",
       )
     })
 

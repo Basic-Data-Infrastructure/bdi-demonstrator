@@ -455,12 +455,12 @@ describe('ParticipantSystemsView 2026-09-21 drop', () => {
   it('renders the h1 "Systems" with the lead', async () => {
     vi.spyOn(onboardingDataSource, 'listMySystems').mockResolvedValue([system()])
     expect(i18n.global.t('participant.profile.systemsPage.lead')).toBe(
-      'Registered systems that interact with the Connected Trade Network.',
+      'Registered systems that interact with the BDI Demonstrator Association.',
     )
     const wrapper = await mountSystems(PARTICIPANT_ID)
 
     expect(wrapper.get('h1').text()).toBe('Systems')
-    expect(wrapper.text()).toContain('Registered systems that interact with the Connected Trade Network.')
+    expect(wrapper.text()).toContain('Registered systems that interact with the BDI Demonstrator Association.')
   })
 
   it('renders one card per system with its note line, and dims an archived system', async () => {

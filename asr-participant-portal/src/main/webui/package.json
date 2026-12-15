@@ -31,6 +31,7 @@
     "@basic-data-infrastructure/participant-portal": "file:../../../../bdi-core/portal-participant",
     "@fontsource/ibm-plex-mono": "^5.2.5",
     "@fontsource/ibm-plex-sans": "^5.2.5",
+    "@fontsource/poppins": "^5.3.1",
     "@primeuix/themes": "^2.0.3",
     "@tailwindcss/vite": "^4.1.5",
     "openapi-fetch": "^0.17.0",

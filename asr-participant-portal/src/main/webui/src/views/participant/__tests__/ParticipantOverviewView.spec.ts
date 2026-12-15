@@ -65,7 +65,7 @@ describe('ParticipantOverviewView', () => {
 
     expect(wrapper.get('h1').text()).toBe('Welcome back, Acme Logistics B.V.')
     expect(wrapper.get('[data-testid="participant-overview-lead"]').text()).toBe(
-      'Your organisation is an active participant in the Connected Trade Network.',
+      'Your organisation is an active participant in the BDI Demonstrator Association.',
     )
   })
 
@@ -74,7 +74,7 @@ describe('ParticipantOverviewView', () => {
 
     expect(wrapper.get('h1').text()).toBe('Welcome back, Acme Logistics B.V.')
     expect(wrapper.get('[data-testid="participant-overview-lead"]').text()).toBe(
-      "Your organisation's participation in the Connected Trade Network is currently suspended.",
+      "Your organisation's participation in the BDI Demonstrator Association is currently suspended.",
     )
   })
 

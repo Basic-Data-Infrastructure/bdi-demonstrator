@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import bdiMark from '@/assets/bdi-mark.svg'
 
 import { useOnboardingRequestsStore } from '@/stores/onboardingRequests'
 import { useAuthStore } from '@/stores/auth'
@@ -114,14 +115,14 @@ const toggleIconPath = computed(() => (collapsed.value ? 'M9 18l6-6-6-6' : 'M15 
       class="flex items-center pb-[22px]"
       :class="collapsed ? 'justify-center' : 'gap-[9px] px-[10px]'"
     >
-      <div class="h-[18px] w-[18px] rotate-45 rounded-mark bg-accent" aria-hidden="true"></div>
+      <img :src="bdiMark" alt="" aria-hidden="true" data-testid="brand-mark" class="h-[22px] w-[22px] shrink-0" />
       <div v-if="!collapsed" class="leading-[1.2]">
         <div data-testid="nav-brand" class="text-[14px] font-semibold text-sidebar-ink-active">
           {{ t('adminNav.title') }}
         </div>
         <div
           data-testid="nav-overline"
-          class="font-mono text-[10px] uppercase tracking-[0.1em] text-sidebar-ink-dim"
+          class="mt-[3px] inline-block rounded-pill bg-accent px-[7px] py-px font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-white"
         >
           {{ t('adminNav.overline') }}
         </div>

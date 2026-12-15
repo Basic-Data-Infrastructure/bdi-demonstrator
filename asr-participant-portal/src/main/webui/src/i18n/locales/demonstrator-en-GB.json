@@ -2,28 +2,39 @@
   "public": {
     "register": {
       "marketing": {
-        "eyebrow": "Connected Trade Network",
+        "eyebrow": "BDI Demonstrator Association",
         "lead": "Register your organisation to securely share and access trade data with verified partners across the network."
       }
-    }
+    },
+    "brand": "BDI Demonstrator Association"
   },
   "participant": {
     "overview": {
-      "leadActive": "Your organisation is an active participant in the Connected Trade Network.",
-      "leadSuspended": "Your organisation's participation in the Connected Trade Network is currently suspended.",
+      "leadActive": "Your organisation is an active participant in the BDI Demonstrator Association.",
+      "leadSuspended": "Your organisation's participation in the BDI Demonstrator Association is currently suspended.",
       "tiles": {
         "systems": {
-          "body": "Registered systems that interact with the Connected Trade Network."
+          "body": "Registered systems that interact with the BDI Demonstrator Association."
         }
       }
     },
     "profile": {
       "systemsPage": {
-        "lead": "Registered systems that interact with the Connected Trade Network."
+        "lead": "Registered systems that interact with the BDI Demonstrator Association."
       }
     },
     "suspendedBanner": {
-      "body": "Your organisation's access to the Connected Trade Network is currently suspended. You are not able to use CTN while the suspension is in place. Contact the ASR team to discuss the next steps for your organisation."
+      "body": "Your organisation's access to the BDI Demonstrator Association is currently suspended. You are not able to use its services while the suspension is in place. Contact the BDI Demonstrator Association team to discuss the next steps for your organisation."
     }
+  },
+  "adminNav": {
+    "title": "BDI Demonstrator Association"
+  },
+  "applicant": {
+    "brand": "BDI Demonstrator Association"
+  },
+  "documentTitle": {
+    "admin": "BDI Demonstrator Association — Admin",
+    "participant": "BDI Demonstrator Association — Participant portal"
   }
 }

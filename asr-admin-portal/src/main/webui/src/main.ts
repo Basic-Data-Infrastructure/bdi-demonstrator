@@ -1,4 +1,5 @@
 import './assets/main.css'
+import './theme/brand.css'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
@@ -8,7 +9,7 @@ import App from './App.vue'
 import { followLocaleInDocument, i18n } from '@/i18n'
 import '@/i18n/demonstratorMessages'
 import { router } from './router'
-import { AsrPreset } from '@/theme/asrPreset'
+import { BdiAdminPreset } from './theme/bdiPreset'
 import { dataSourceKind } from '@/data'
 
 const app = createApp(App)
@@ -35,7 +36,7 @@ app.use(router)
 // (COMP-511 review finding).
 app.use(PrimeVue, {
   theme: {
-    preset: AsrPreset,
+    preset: BdiAdminPreset,
     options: {
       darkModeSelector: false,
       cssLayer: {

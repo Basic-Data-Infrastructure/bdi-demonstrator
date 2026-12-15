@@ -14,5 +14,18 @@
       "DemonstratorBeReviewEnricher": "BE beoordelingsverrijking",
       "DemonstratorNlReviewEnricher": "NL beoordelingsverrijking"
     }
+  },
+  "adminNav": {
+    "title": "BDI Demonstrator Association"
+  },
+  "applicant": {
+    "brand": "BDI Demonstrator Association"
+  },
+  "public": {
+    "brand": "BDI Demonstrator Association"
+  },
+  "documentTitle": {
+    "admin": "BDI Demonstrator Association — Beheer",
+    "participant": "BDI Demonstrator Association — Deelnemersportaal"
   }
 }

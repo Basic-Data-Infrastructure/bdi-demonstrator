@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import bdiMark from '@/assets/bdi-mark.svg'
 
 import { useAuthStore } from '@/stores/auth'
 import { useDismissable } from '@/composables/useDismissable'
@@ -135,7 +136,7 @@ const requestsLabel = computed(() =>
         </div>
       </div>
       <div class="flex items-center gap-[9px]">
-        <div class="h-[18px] w-[18px] rotate-45 rounded-mark bg-accent" aria-hidden="true"></div>
+        <img :src="bdiMark" alt="" aria-hidden="true" data-testid="brand-mark" class="h-[22px] w-[22px] shrink-0" />
         <span
           data-testid="nav-brand"
           class="hidden text-[14px] font-semibold text-ink desktop:inline"

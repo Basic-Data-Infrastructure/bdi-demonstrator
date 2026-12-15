@@ -1,4 +1,5 @@
 import './assets/main.css'
+import './theme/brand.css'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
@@ -7,7 +8,7 @@ import PrimeVue from 'primevue/config'
 import App from './App.vue'
 import { followLocaleInDocument, i18n } from '@/i18n'
 import { router } from './router'
-import { AsrPreset } from '@/theme/asrPreset'
+import { BdiParticipantPreset } from './theme/bdiPreset'
 import { dataSourceKind } from '@/data'
 import { installWizardDraftHygiene } from '@/auth/wizardDraftHygiene'
 
@@ -36,7 +37,7 @@ app.use(router)
 // (COMP-511 review finding).
 app.use(PrimeVue, {
   theme: {
-    preset: AsrPreset,
+    preset: BdiParticipantPreset,
     options: {
       darkModeSelector: false,
       cssLayer: {
