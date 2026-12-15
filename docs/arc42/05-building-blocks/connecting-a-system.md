@@ -1,15 +1,15 @@
-# Connecting a system to the CTN Association Register
+# Connecting a system to the BDI Demonstrator Association
 
-> Copied verbatim from the CNCL-BDI repository, Inlandbase arc42 `05-building-blocks/connecting-a-system`, on 2026-12-15 (COMP-2513).
-> Only ids and links were adjusted; from here on this document is maintained in the BDI demonstrator.
+> Adapted from the CNCL-BDI repository, Inlandbase arc42 `05-building-blocks/connecting-a-system`, on 2026-12-15 (COMP-2513).
+> Terminology and links were updated for the BDI demonstrator, which maintains this copy.
 
-This guide is for developers who connect an IT system to the Connected Trade Network (CTN): at a terminal, at Portbase, or at any other participant. It covers two roles. A **data consumer** calls another participant's API and has to prove who it is. A **data provider** receives such calls and has to check that proof. Many parties are both.
+This guide is for developers who connect an IT system to the BDI Demonstrator Association: at a terminal, at Portbase, or at any other participant. It covers two roles. A **data consumer** calls another participant's API and has to prove who it is. A **data provider** receives such calls and has to check that proof. Many parties are both.
 
 It describes what runs on the Preview test environment on 12 November 2026. Section 9 lists what is not built yet and what may still change. Read that section before you plan your work.
 
 ## 1. How it works
 
-The Association Register (ASR) knows which organisations are admitted to CTN and which business identifiers have been verified for each of them. A participant registers its IT systems in the ASR. Each system gets its own credentials. With those credentials the system asks the CTN identity provider for an access token. The token is a signed JWT that states which participant the system belongs to. The system sends that token with every call to a data provider. The data provider checks the signature and decides for itself what this participant may see.
+The Association Register (ASR) knows which organisations are admitted to the BDI Demonstrator Association and which business identifiers have been verified for each of them. A participant registers its IT systems in the ASR. Each system gets its own credentials. With those credentials the system asks the demonstrator identity provider for an access token. The token is a signed JWT that states which participant the system belongs to. The system sends that token with every call to a data provider. The data provider checks the signature and decides for itself what this participant may see.
 
 ```mermaid
 sequenceDiagram
@@ -17,7 +17,7 @@ sequenceDiagram
     actor Admin as Participant's administrator
     participant Portal as ASR participant portal
     participant System as Your system (data consumer)
-    participant IdP as CTN identity provider (Keycloak)
+    participant IdP as Demonstrator identity provider (Keycloak)
     participant Provider as Data provider API
 
     Admin->>Portal: Register the system
@@ -45,7 +45,7 @@ Three points follow from this design:
 
 You need:
 
-- An organisation that is admitted as a CTN participant on the environment you use.
+- An organisation that is admitted as a participant on the demonstrator environment you use.
 - A user of that organisation who can sign in to the participant portal.
 - For a data consumer: a place to store a client secret safely, such as a secrets manager.
 - For a data provider: a JWT library that supports RS256 and JWKS. Every mainstream language has one.
@@ -246,7 +246,7 @@ To authorise, keep your own list of which identifiers may see which data, and co
 | Topic | Situation now | What it means for you |
 |---|---|---|
 | Audience | A token names no intended recipient (`aud`). A token you send to one data provider is technically valid at every other data provider until it expires | Data consumer: send a token only to parties you trust. Data provider: never pass a received token on to another party. A per-provider audience is under discussion; if it is introduced, the token request gets one extra parameter and data providers must check `aud` |
-| Token exchange and BVAD tokens | Not built. The only flow is the client credentials flow of this guide | Do not build against token exchange. The discovery document lists the grant type because the identity provider software supports it, not because CTN offers it |
+| Token exchange and BVAD tokens | Not built. The only flow is the client credentials flow of this guide | Do not build against token exchange. The discovery document lists the grant type because the identity provider software supports it, not because the demonstrator offers it |
 | Client authentication | Client ID and secret only. No signed client assertion (`private_key_jwt`) and no mutual TLS for systems | Protect the secret |
 | Secret rotation | A system's secret cannot be replaced. To get a new secret, archive the system and register a new one, which also gives a new client ID | Plan a short changeover, and tell data providers if they log or filter on `azp` |
 | Withdrawal | Suspending or archiving a system stops new tokens at once. A token that was already issued stays valid until it expires, at most 10 minutes later | Data providers that need a faster stop must arrange that with the association |

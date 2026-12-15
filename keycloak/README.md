@@ -11,9 +11,9 @@ From the repository root, no global node or yarn needed (Maven installs pinned o
 ./mvnw -Pimages -pl keycloak-theme,keycloak package   # bdi/keycloak:<keycloak.version>-<revision>
 ```
 
-This remains the CTN image build: the final image includes the CTN theme and is still the default target. To build
-the generic BDI base without an association theme, select the `bdi-base` Docker target and give it a distinct local
-image tag:
+This is the demonstrator image build: the final image includes the demonstrator theme and is still the default target.
+To build the generic BDI base without an association theme, select the `bdi-base` Docker target and give it a distinct
+local image tag:
 
 ```shell
 ./mvnw -Pimages -pl keycloak -am package -DskipTests \
@@ -64,7 +64,7 @@ Directory `localTest` contains a build script and docker-compose to run a test v
 Export a realm from command line
 
 ```shell
-REALM=ctn-o
+REALM=asr-participant
 OUTFILE=realm-${REALM}.json
 POD=pods/keycloak-5fd7b86cdc-2f5wb
 kubectl exec -t $POD -- /opt/keycloak/bin/kc.sh export --optimized --http-management-port 9123 --log-console-level off --file /dev/stdout --realm $REALM >${REALM}

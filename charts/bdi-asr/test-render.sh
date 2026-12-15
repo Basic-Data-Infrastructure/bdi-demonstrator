@@ -785,7 +785,7 @@ for values in ${deployed[@]+"${deployed[@]}"}; do
   #   <demonstrator-asr-api pod list file> [<asr-frontend pod list file>]: 10.1.2.4 and 10.6.6.6 answer 503.
   smoke_routes() {
     printf '%s\n' \
-      "%3Dctn-asr-api $5 $d/$6" \
+      "%3Ddemonstrator-asr-api $5 $d/$6" \
       "%3Dasr-frontend $5 $d/${7:-asr-frontend.json}" \
       "%3Dasr-admin-portal $5 $d/asr-admin-portal.json" \
       "10.1.2.3:9000/q/health/ready $2" \

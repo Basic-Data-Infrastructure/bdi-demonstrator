@@ -159,7 +159,7 @@ The Quarkus health endpoints are on the **management port (9000)**, which the in
 
 Check them through a port-forward:
 ```bash
-kubectl -n asr port-forward deploy/ctn-asr-api 9000:9000
+kubectl -n asr port-forward deploy/demonstrator-asr-api 9000:9000
 curl http://localhost:9000/q/health/ready
 ```
 
@@ -171,7 +171,7 @@ To see **which revision runs**, read the last release commit for the environment
 
 The application uses **Liquibase** (built into Quarkus, [TDR-CORE-0001](../../../bdi-core/docs/arc42/09-decisions/tdr/TDR-CORE-0001-liquibase-owns-schema.md)). The CTN application master at `asr-service/src/main/resources/db/changelog/changelog-master.yaml` aggregates the core master from `bdi-core-runtime` and the selected eHerkenning and document masters from their marketplace artifacts. Liquibase resolves these resources from the assembled application classpath; the seeds remain CTN-owned and are included last.
 
-The **dev and test profiles** (local runs and tests) apply the changelog at application startup (`quarkus.liquibase.migrate-at-start=true`). **A deployed stack never migrates from the serving process** (`%prod.quarkus.liquibase.migrate-at-start=false`): the init container `liquibase-update` of the `ctn-asr-api` pod runs the same backend image (same digest) in Quarkus init-and-exit mode (`QUARKUS_INIT_AND_EXIT=true`, `QUARKUS_LIQUIBASE_MIGRATE_AT_START=true`) before the app container starts; it applies the changelog and exits, and a non-zero exit blocks the app container. Every rollout therefore migrates first.
+The **dev and test profiles** (local runs and tests) apply the changelog at application startup (`quarkus.liquibase.migrate-at-start=true`). **A deployed stack never migrates from the serving process** (`%prod.quarkus.liquibase.migrate-at-start=false`): the init container `liquibase-update` of the `demonstrator-asr-api` pod runs the same backend image (same digest) in Quarkus init-and-exit mode (`QUARKUS_INIT_AND_EXIT=true`, `QUARKUS_LIQUIBASE_MIGRATE_AT_START=true`) before the app container starts; it applies the changelog and exits, and a non-zero exit blocks the app container. Every rollout therefore migrates first.
 
 The Liquibase contexts (`migrations.contexts` in `demonstrator-deploy/envs/<env>/asr.values.yaml`) decide which seed data an environment gets:
 
@@ -208,7 +208,7 @@ liquibase --search-path=<assembled-resource-root> update \
   --contexts=prod
 ```
 
-The deployed databases are private and not reachable from a laptop. `release.sh` runs SQL and Liquibase CLI commands against them from a throwaway pod (`liquibase/liquibase:4.33`, since the backend image carries no CLI) and applies the demo seed from a second throwaway pod on the backend image, both with the same `ctn-asr-db-migration` Secret the init container uses; no credential leaves the cluster.
+The deployed databases are private and not reachable from a laptop. `release.sh` runs SQL and Liquibase CLI commands against them from a throwaway pod (`liquibase/liquibase:4.33`, since the backend image carries no CLI) and applies the demo seed from a second throwaway pod on the backend image, both with the same `demonstrator-asr-db-migration` Secret the init container uses; no credential leaves the cluster.
 
 To verify applied changesets:
 ```sql
@@ -224,13 +224,13 @@ LIMIT 10;
 
 Quarkus resolves configuration in this order: profile-specific properties → `application.properties` → environment variables → command-line. Secrets are injected at runtime from the configured secret store; properties refer to them indirectly (`${...}`).
 
-Environment variables the deployed `ctn-asr-api` gets (from the `bdi-asr` chart's [`backend-deployment.yaml`](../../../charts/bdi-asr/templates/backend-deployment.yaml) and the environment's values file; secret values come from Key Vault through the External Secrets Operator):
+Environment variables the deployed `demonstrator-asr-api` gets (from the `bdi-asr` chart's [`backend-deployment.yaml`](../../../charts/bdi-asr/templates/backend-deployment.yaml) and the environment's values file; secret values come from Key Vault through the External Secrets Operator):
 
 | Variable | Purpose |
 |---|---|
-| `QUARKUS_DATASOURCE_JDBC_URL` | PostgreSQL JDBC URL (Secret `ctn-asr-db-runtime`) |
-| `QUARKUS_DATASOURCE_USERNAME` | DB username (Secret `ctn-asr-db-runtime`) |
-| `QUARKUS_DATASOURCE_PASSWORD` | DB password (Secret `ctn-asr-db-runtime`) |
+| `QUARKUS_DATASOURCE_JDBC_URL` | PostgreSQL JDBC URL (Secret `demonstrator-asr-db-runtime`) |
+| `QUARKUS_DATASOURCE_USERNAME` | DB username (Secret `demonstrator-asr-db-runtime`) |
+| `QUARKUS_DATASOURCE_PASSWORD` | DB password (Secret `demonstrator-asr-db-runtime`) |
 | `QUARKUS_OIDC_AUTH_SERVER_URL` | Keycloak issuer URL of the Participant Realm (`.../realms/asr-participant`) |
 | `QUARKUS_OIDC_CLIENT_ID` | OIDC client ID (`quarkus-app`) |
 | `QUARKUS_OIDC_CREDENTIALS_SECRET` | OIDC client secret (Secret `asr-keycloak-clients`) |
@@ -254,7 +254,7 @@ tofu apply -replace=module.spoke.random_password.postgres_admin
 
 # Wait for the External Secrets Operator to refresh (up to one hour), then restart the consumers:
 # pods read the Secret as environment variables and do not pick up a change live
-kubectl -n asr rollout restart deployment/ctn-asr-api
+kubectl -n asr rollout restart deployment/demonstrator-asr-api
 ```
 
 The two examples below are untested equivalents for other platforms.
@@ -279,8 +279,8 @@ In every case the application picks up the new value on the next restart.
 
 The services log plain text to stdout/stderr (no JSON log extension is installed). No central log platform is connected: the platform stacks declare no Log Analytics workspace or Container Insights. Read logs from the cluster:
 ```bash
-kubectl -n asr logs deploy/ctn-asr-api -c ctn-asr-api -f
-kubectl -n asr logs deploy/ctn-asr-api -c liquibase-update    # the migration init container
+kubectl -n asr logs deploy/demonstrator-asr-api -c demonstrator-asr-api -f
+kubectl -n asr logs deploy/demonstrator-asr-api -c liquibase-update    # the migration init container
 kubectl -n asr logs deploy/asr-frontend
 kubectl -n asr logs deploy/asr-admin-portal
 ```
@@ -308,7 +308,7 @@ No alert rules exist. The table is the intended starting set for when a metric p
 1. Check liveness: `curl /q/health/live` on the management port (see "Verify Deployment").
 2. Check readiness: `curl /q/health/ready` — failed readiness usually means a downstream (database, Keycloak, KvK API) is unreachable.
 3. Pull the recent logs for stack traces.
-4. Verify the running pods and rollout (`kubectl -n asr get pods`; `kubectl -n asr rollout history deployment/ctn-asr-api`). A pod stuck in `Init` means the `liquibase-update` init container failed: read its log.
+4. Verify the running pods and rollout (`kubectl -n asr get pods`; `kubectl -n asr rollout history deployment/demonstrator-asr-api`). A pod stuck in `Init` means the `liquibase-update` init container failed: read its log.
 
 ### Workload not scaling
 
@@ -320,8 +320,8 @@ No autoscaling is configured: every workload runs one replica, set in the manife
 # Are the database Secrets materialised and in sync?
 kubectl -n asr get externalsecret
 # What did the migration and the app say when they connected?
-kubectl -n asr logs deploy/ctn-asr-api -c liquibase-update
-kubectl -n asr logs deploy/ctn-asr-api -c ctn-asr-api
+kubectl -n asr logs deploy/demonstrator-asr-api -c liquibase-update
+kubectl -n asr logs deploy/demonstrator-asr-api -c demonstrator-asr-api
 ```
 
 The database has no public endpoint, so it cannot be probed from a laptop. Common causes: secret rotation not propagated to the workload (restart it), an ExternalSecret that failed to sync, the environment's database missing on the server.
@@ -337,7 +337,7 @@ The database has no public endpoint, so it cannot be probed from a laptop. Commo
 A deploy that "succeeds" but does not change runtime behaviour almost always means the release did not land or the old pods are still serving, not that the build was wrong. Diagnose in order:
 
 1. Compare the deployed revision (the last release commit under `demonstrator-deploy/envs/<env>/` on `main`, or the image label `org.opencontainers.image.revision`) against the commit you built. The image tag is mutable and proves nothing.
-2. Confirm the new pods are actually running the pinned digest and Ready (`./release.sh verify` compares each running image with the digest `main` pins; `kubectl -n asr rollout status deployment/ctn-asr-api`); check that Argo CD shows the app `Synced`/`Healthy`.
+2. Confirm the new pods are actually running the pinned digest and Ready (`./release.sh verify` compares each running image with the digest `main` pins; `kubectl -n asr rollout status deployment/demonstrator-asr-api`); check that Argo CD shows the app `Synced`/`Healthy`.
 3. If Argo CD has not reached the release commit yet, re-sync it; a `rollout restart` does not help, because the pods already run whatever digest is pinned.
 4. If the change is in a manifest or a realm file rather than in an image, check that it is merged to `main`: those reach the cluster through Argo CD, not through `release.sh`. There is no CDN or other cache in front of the ingress.
 
@@ -406,7 +406,7 @@ kubectl -n asr get pods,ingress
 kubectl -n keycloak get pods,ingress
 
 # Health and OpenAPI (management port only; not public)
-kubectl -n asr port-forward deploy/ctn-asr-api 9000:9000
+kubectl -n asr port-forward deploy/demonstrator-asr-api 9000:9000
 curl http://localhost:9000/q/health/ready
 curl http://localhost:9000/q/health/live
 curl http://localhost:9000/q/openapi

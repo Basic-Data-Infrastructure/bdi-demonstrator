@@ -136,7 +136,7 @@ const requestsLabel = computed(() =>
         </div>
       </div>
       <div class="flex items-center gap-[9px]">
-        <img :src="bdiMark" alt="" aria-hidden="true" data-testid="brand-mark" class="h-[22px] w-[22px] shrink-0" />
+        <img :src="bdiMark" alt="" aria-hidden="true" data-testid="brand-mark" class="size-5 shrink-0" />
         <span
           data-testid="nav-brand"
           class="hidden text-[14px] font-semibold text-ink desktop:inline"

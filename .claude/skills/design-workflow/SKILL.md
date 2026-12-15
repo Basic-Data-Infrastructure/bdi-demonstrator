@@ -39,7 +39,7 @@ Visual rules (tokens, radii, ink) live in the `portal-styling` skill and in `bdi
 
 ## Workflow A — design a feature or change
 
-1. **Frame.** Pull the epic and its stories from Jira (`acli-comp`, see the `atlassian-cli` skill). At the start of an epic, check the reference material the team keeps (Poort8 ASR, Ramon's prototype, the iShare onboarding portal). Test the stories against `CONVENTIONS.md` and `status-model.md`; name every mismatch in screen, state or status.
+1. **Frame.** Pull the epic and its stories from Jira (`acli-comp`, see the `atlassian-cli` skill). At the start of an epic, check the reference material the team keeps (Ramon's prototype, the iShare onboarding portal). Test the stories against `CONVENTIONS.md` and `status-model.md`; name every mismatch in screen, state or status.
 2. **Brief.** Write the brief in the shape below and get the designer's yes:
    ```
    Target: <product> — <Page>, <State>, <View: desktop / mobile>

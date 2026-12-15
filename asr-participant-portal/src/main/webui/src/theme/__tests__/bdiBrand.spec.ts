@@ -4,7 +4,6 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { bdiParticipantBlue } from '../bdiPreset'
-import { bdiAdminSteel } from '../../../../../../../asr-admin-portal/src/main/webui/src/theme/bdiPreset'
 
 // The BDI Demonstrator Association brand: one mark and one font for both portals, a different tone for each, so a
 // presenter can tell the admin portal from the participant portal at a glance.
@@ -33,10 +32,10 @@ describe('BDI brand', () => {
     expect(token(admin, 'color-sidebar')).toBe('#001d2c')
   })
 
-  it('anchors each PrimeVue preset on the accent of its own stylesheet', () => {
+  // The admin preset is pinned by the admin portal's own bdiBrand.spec.ts: importing its TypeScript from here makes
+  // Vite resolve the admin tsconfig, whose dependencies are not installed when only this portal is built.
+  it('anchors the participant PrimeVue preset on the accent of its own stylesheet', () => {
     expect(bdiParticipantBlue[600]).toBe(token(participant, 'color-accent'))
     expect(bdiParticipantBlue[50]).toBe(token(participant, 'color-accent-soft'))
-    expect(bdiAdminSteel[600]).toBe(token(admin, 'color-accent'))
-    expect(bdiAdminSteel[50]).toBe(token(admin, 'color-accent-soft'))
   })
 })

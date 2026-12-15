@@ -3,22 +3,22 @@
 #   build-image.sh <docker> <image> <keycloak-version> [<platforms>] [<revision>] [<target>] [<base-image>]
 # No platforms: one image for the host architecture, loaded into the local daemon.
 # Platforms (e.g. linux/amd64,linux/arm64): a multi-arch image pushed to the registry named in
-# <image> for ctn or <base-image> for bdi-base; a manifest list cannot be loaded into the classic
-# image store.
+# <image> for demonstrator or <base-image> for bdi-base; a manifest list cannot be loaded into the
+# classic image store.
 # Revision: the image's org.opencontainers.image.revision label, as the backend images take it
 # from -Dasr.image.revision. Empty: the commit the image is built from.
 set -euo pipefail
 
-docker_bin=$1 image=$2 kc_version=$3 platforms=${4:-} rev=${5:-} image_target=${6:-ctn} base_image=${7:-}
+docker_bin=$1 image=$2 kc_version=$3 platforms=${4:-} rev=${5:-} image_target=${6:-demonstrator} base_image=${7:-}
 
-if [[ $image_target != ctn && $image_target != bdi-base ]]; then
-  echo "error: image target must be 'ctn' or 'bdi-base'; got '$image_target'" >&2
+if [[ $image_target != demonstrator && $image_target != bdi-base ]]; then
+  echo "error: image target must be 'demonstrator' or 'bdi-base'; got '$image_target'" >&2
   exit 2
 fi
 
 if [[ $image_target == bdi-base ]]; then
   if [[ -z $base_image || $base_image == "$image" ]]; then
-    echo "error: bdi-base target requires an image tag distinct from the CTN tag" >&2
+    echo "error: bdi-base target requires an image tag distinct from the demonstrator tag" >&2
     exit 2
   fi
   image=$base_image

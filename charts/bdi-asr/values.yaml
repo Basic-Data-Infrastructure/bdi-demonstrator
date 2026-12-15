@@ -18,7 +18,7 @@ keyVaultPrefix: dev
 # Tag shared by the three images. A tag in imageTags overrides it for that image, and a digest
 # below overrides both: the container then runs repo@sha256:<digest> with IfNotPresent instead
 # of repo:tag with Always.
-# These defaults are CTN's. The chart published to GHCR carries imageTag and images empty (stamped
+# These defaults are the demonstrator's. The chart published to GHCR carries imageTag and images empty (stamped
 # by scripts/publish/stamp-charts.sh --clear-images), and an empty one fails the render, naming the
 # value to set: no image of the backend or the portals is published yet that every association can
 # pull.
