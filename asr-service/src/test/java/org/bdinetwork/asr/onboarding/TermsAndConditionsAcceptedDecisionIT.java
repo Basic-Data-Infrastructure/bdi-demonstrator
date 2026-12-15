@@ -103,7 +103,7 @@ class TermsAndConditionsAcceptedDecisionIT {
                 .body(Map.of("legalName", "Fixture Probe B.V.", "applicantName", "Fiona Fixture", "street", "Kade",
                         "houseNumber", "5", "postalCode", "1011AB", "city", "Amsterdam", "signedTermsAndConditions",
                         true))
-                .when().put("/v1/onboarding/ctn-nl/{requestId}", requestId).then().log().ifValidationFails()
+                .when().put("/v1/onboarding/demonstrator-nl/{requestId}", requestId).then().log().ifValidationFails()
                 .statusCode(204);
         given().when().post(PATH + "/submit", requestId).then().log().ifValidationFails().statusCode(204);
         return requestId;

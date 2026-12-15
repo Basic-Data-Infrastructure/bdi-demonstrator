@@ -1,7 +1,7 @@
 // Splits asr-service's published OpenAPI contract into the Core part, which core-ui types itself from, and the CTN
 // association's part, which each CTN portal types its own endpoints from. The CTN endpoints are the paths with a
-// `ctn-<country>` segment: the anonymous intake and applicant edit (/v1/onboarding/ctn-nl) and the admin single create
-// (/v1/onboarding-requests/single/ctn-nl), whose tag is the generic "Onboarding Requests".
+// `demonstrator-<country>` segment: the anonymous intake and applicant edit (/v1/onboarding/demonstrator-nl) and the admin single create
+// (/v1/onboarding-requests/single/demonstrator-nl), whose tag is the generic "Onboarding Requests".
 //
 // Each part is a self-contained document openapi-typescript can read on its own:
 // - the association part holds its paths and every schema they reach, shared ones included;
@@ -10,7 +10,7 @@
 // - tags follow the operations that use them, and an unused tag stays in Core;
 // - everything else (openapi, info, servers, security schemes) is copied into both.
 
-const ASSOCIATION_SEGMENT = /\/ctn-[a-z]{2}(?:\/|$)/
+const ASSOCIATION_SEGMENT = /\/demonstrator-[a-z]{2}(?:\/|$)/
 
 /** Whether a contract path is one of the CTN association's own endpoints. */
 export function isAssociationPath(path) {

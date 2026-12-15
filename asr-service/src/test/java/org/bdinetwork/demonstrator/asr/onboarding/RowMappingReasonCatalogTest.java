@@ -18,7 +18,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class RowMappingReasonCatalogTest {
 
     private static final List<String> LOCALES = List.of("en-GB", "nl-NL", "de-DE");
-    private static final String LOCALE_PATH_TEMPLATE = "../asr-admin-portal/src/main/webui/src/i18n/locales/ctn-%s.json";
+    private static final String LOCALE_PATH_TEMPLATE = "../asr-admin-portal/src/main/webui/src/i18n/locales/demonstrator-%s.json";
 
     @Test
     @DisplayName("every row mapping reason has sentence in every locale")

@@ -113,14 +113,14 @@ describe('CTN onboarding api — admin-on-behalf intake', () => {
     const result = await demonstratorOnboarding(stub).createOnboardingRequestAsAdmin(NL_INTAKE)
 
     expect(result).toEqual(created)
-    expect(stub.request(0).url).toBe('http://bff.test/api/v1/onboarding-requests/single/ctn-nl')
-    expect(stub.calls.some((call) => call.url.includes('/v1/onboarding/ctn-'))).toBe(false)
+    expect(stub.request(0).url).toBe('http://bff.test/api/v1/onboarding-requests/single/demonstrator-nl')
+    expect(stub.calls.some((call) => call.url.includes('/v1/onboarding/demonstrator-'))).toBe(false)
     expect(JSON.parse(stub.request(0).body!)).toEqual(NL_INTAKE.request)
   })
 
   it.each([
-    ['BE', 'http://bff.test/api/v1/onboarding-requests/single/ctn-be'],
-    ['DE', 'http://bff.test/api/v1/onboarding-requests/single/ctn-de'],
+    ['BE', 'http://bff.test/api/v1/onboarding-requests/single/demonstrator-be'],
+    ['DE', 'http://bff.test/api/v1/onboarding-requests/single/demonstrator-de'],
   ] as const)('routes an admin %s create to its own endpoint', async (country, expectedUrl) => {
     const stub = stubFetch(jsonResponse(201, { id: CREATED_ID }))
 

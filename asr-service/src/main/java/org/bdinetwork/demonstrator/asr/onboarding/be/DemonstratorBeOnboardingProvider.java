@@ -43,7 +43,7 @@ import io.smallrye.common.annotation.RunOnVirtualThread;
 /// @apiNote Each country wizard owns its own identifier scheme, so the Belgian format can change without touching the NL
 ///          or DE siblings. Rate limiting happens at the edge (WAF).
 @Singleton // unproxied: the shared base class has no no-args constructor, which a normal scope's client proxy would need
-@Path("/v1/onboarding/ctn-be")
+@Path("/v1/onboarding/demonstrator-be")
 @Produces(MediaType.APPLICATION_JSON)
 @Tag(name = "CTN Onboarding (BE)", description = "CTN's onboarding wizard for Belgian organisations; anonymous intake, requestor edit.")
 public class DemonstratorBeOnboardingProvider extends DemonstratorCountryOnboardingProvider {

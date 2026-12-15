@@ -753,7 +753,7 @@ describe('api data source — lifecycle transitions', () => {
     expect(note.text).toBe('A new note.')
   })
 
-  it("edits the caller's own request through the country's own edit endpoint (PUT ctn-nl)", async () => {
+  it("edits the caller's own request through the country's own edit endpoint (PUT demonstrator-nl)", async () => {
     const stub = stubFetch(emptyResponse(204))
 
     await demonstratorOnboarding(stub).editMyOnboardingRequest(REQUEST_ID, {
@@ -767,7 +767,7 @@ describe('api data source — lifecycle transitions', () => {
       },
     })
 
-    expect(stub.request(0).url).toBe(`http://bff.test/api/v1/onboarding/ctn-nl/${REQUEST_ID}`)
+    expect(stub.request(0).url).toBe(`http://bff.test/api/v1/onboarding/demonstrator-nl/${REQUEST_ID}`)
     expect(stub.request(0).method).toBe('PUT')
     expect(JSON.parse(stub.request(0).body!)).toEqual({
       legalName: 'Corrected Trade B.V.',
@@ -779,8 +779,8 @@ describe('api data source — lifecycle transitions', () => {
   })
 
   it.each([
-    ['BE', 'http://bff.test/api/v1/onboarding/ctn-be'],
-    ['DE', 'http://bff.test/api/v1/onboarding/ctn-de'],
+    ['BE', 'http://bff.test/api/v1/onboarding/demonstrator-be'],
+    ['DE', 'http://bff.test/api/v1/onboarding/demonstrator-de'],
   ] as const)('routes a %s edit to its own per-country endpoint', async (country, base) => {
     const stub = stubFetch(emptyResponse(204))
 
@@ -1116,13 +1116,13 @@ describe('CTN onboarding api — anonymous intake', () => {
     const created = await demonstratorOnboarding(stub).createOnboardingRequest(ANON_NL_INTAKE)
 
     expect(created).toEqual(SUBMITTED_REQUEST)
-    expect(stub.request(0).url).toBe('http://bff.test/api/v1/onboarding/ctn-nl')
+    expect(stub.request(0).url).toBe('http://bff.test/api/v1/onboarding/demonstrator-nl')
     expect(JSON.parse(stub.request(0).body!)).toEqual(ANON_NL_INTAKE.request)
   })
 
   it.each([
-    ['BE', 'http://bff.test/api/v1/onboarding/ctn-be'],
-    ['DE', 'http://bff.test/api/v1/onboarding/ctn-de'],
+    ['BE', 'http://bff.test/api/v1/onboarding/demonstrator-be'],
+    ['DE', 'http://bff.test/api/v1/onboarding/demonstrator-de'],
   ] as const)('routes a %s intake to its own endpoint', async (country, expectedUrl) => {
     const stub = stubFetch(
       jsonResponse(201, { request: SUBMITTED_REQUEST, continueUrl: 'https://irrelevant.example' }),

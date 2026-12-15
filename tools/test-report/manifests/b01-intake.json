@@ -9,7 +9,7 @@
         {
           "ref": "COMP-15-N01",
           "title": "The intake service itself refuses a malformed or missing identifier and email",
-          "preconditions": "The participant portal on Preview is available. You can send HTTP requests to its anonymous registration endpoints (/api/v1/onboarding/ctn-nl, ctn-be, ctn-de), for example with an API client, without signing in.",
+          "preconditions": "The participant portal on Preview is available. You can send HTTP requests to its anonymous registration endpoints (/api/v1/onboarding/demonstrator-nl, demonstrator-be, demonstrator-de), for example with an API client, without signing in.",
           "steps": [
             {"step": "Post an NL registration with KvK number 1234567 (7 digits) and otherwise valid values.", "result": "The answer is 400 and its errors name kvkNumber. No request is created."},
             {"step": "Post an NL registration with KvK number 1234ABCD.", "result": "The answer is 400 and its errors name kvkNumber."},
@@ -55,7 +55,7 @@
           "steps": [
             {"step": "As the applicant, open the sent-back application in the wizard at Step 1.", "result": "The registry identifier shows the KvK number as read-only text; there is no KvK input."},
             {"step": "Change the representative's full name and save.", "result": "The change is saved; the application stays Sent back."},
-            {"step": "Try to change the KvK number through the edit endpoint (PUT /api/v1/onboarding/ctn-nl/{id}, for example from the browser's developer tools).", "result": "The answer is 409. The application keeps its original KvK number."}
+            {"step": "Try to change the KvK number through the edit endpoint (PUT /api/v1/onboarding/demonstrator-nl/{id}, for example from the browser's developer tools).", "result": "The answer is 409. The application keeps its original KvK number."}
           ]
         },
         {
@@ -73,7 +73,7 @@
           "title": "The admin cannot change the KvK number of a submitted application through the edit API",
           "preconditions": "The admin portal on Preview is available. An applicant has submitted an NL application. You have an admin access token for the ASR API.",
           "steps": [
-            {"step": "As the admin, call the requestor edit endpoint of the application (PUT /v1/onboarding/ctn-nl/{id}) with a different KvK number.", "result": "The call is refused (403 or 409)."},
+            {"step": "As the admin, call the requestor edit endpoint of the application (PUT /v1/onboarding/demonstrator-nl/{id}) with a different KvK number.", "result": "The call is refused (403 or 409)."},
             {"step": "Open the application in the admin portal.", "result": "It still carries its original KvK number."}
           ]
         }

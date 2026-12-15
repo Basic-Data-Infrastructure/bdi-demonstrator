@@ -652,7 +652,7 @@ describe('RegisterView (public registration form)', () => {
 
     expect(submitMock).toHaveBeenCalledOnce()
     const [endpoint, payload] = submitMock.mock.calls[0]
-    expect(endpoint).toBe('/api/v1/onboarding/ctn-nl')
+    expect(endpoint).toBe('/api/v1/onboarding/demonstrator-nl')
     expect(endpoint).not.toContain('/start')
     expect(payload).toMatchObject({
       legalName: 'Acme Logistics B.V.',

@@ -27,7 +27,7 @@ import org.jboss.logging.Logger;
 /**
  * The BFF's anonymous intake proxy (D1, COMP-244 decision 2). A SEPARATE,
  * explicitly {@code @PermitAll} reverse proxy for the four public onboarding
- * intake endpoints only — {@code POST /v1/onboarding/ctn-{nl,de,be}} and
+ * intake endpoints only — {@code POST /v1/onboarding/demonstrator-{nl,de,be}} and
  * {@code GET /v1/onboarding/intake} (the country-keyed intake-route lookup,
  * renamed from {@code /start} by D1/COMP-285), which asr-service itself
  * {@code permit}s. It forwards to asr-service with <strong>no bearer, ever</strong>
@@ -92,21 +92,21 @@ public class AnonymousIntakeProxyResource {
 
     @POST
     @PermitAll
-    @Path("ctn-nl")
+    @Path("demonstrator-nl")
     public Response intakeDemonstratorNl(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
         return relay("POST", uriInfo, headers, body);
     }
 
     @POST
     @PermitAll
-    @Path("ctn-de")
+    @Path("demonstrator-de")
     public Response intakeDemonstratorDe(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
         return relay("POST", uriInfo, headers, body);
     }
 
     @POST
     @PermitAll
-    @Path("ctn-be")
+    @Path("demonstrator-be")
     public Response intakeDemonstratorBe(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
         return relay("POST", uriInfo, headers, body);
     }

@@ -7,8 +7,8 @@ import static io.restassured.RestAssured.given;
 import io.quarkus.test.junit.QuarkusTest;
 
 /// Tests the service-wide HTTP security posture: everything is authenticated-by-default; the anonymous surface is the
-/// explicit permit list (`/hello`, the per-country intake `POST /v1/onboarding/ctn-{cc}` and the intake descriptor `GET
-/// /v1/onboarding/intake`) and nothing else. No ADR records this posture yet; it is configured
+/// explicit permit list (`/hello`, the per-country intake `POST /v1/onboarding/demonstrator-{cc}` and the intake
+/// descriptor `GET /v1/onboarding/intake`) and nothing else. No ADR records this posture yet; it is configured
 /// in `application.properties`.
 @QuarkusTest
 class HttpSecurityDefaultsTest {

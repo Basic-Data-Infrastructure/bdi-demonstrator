@@ -45,12 +45,13 @@ import io.quarkus.test.security.TestSecurity;
 import io.restassured.http.ContentType;
 
 /// HTTP-seam tests of the admin single-request endpoints: the request is created through the bulk intake seam, so the
-/// applicant is an invited applicant and is mailed the invitation (TDR-CORE-0076), unlike the anonymous `ctn-*` intake.
+/// applicant is an invited applicant and is mailed the invitation (TDR-CORE-0076), unlike the anonymous
+/// `demonstrator-*` intake.
 @QuarkusTest
 @Tag("requires-database")
 class AdminSingleRequestResourceTest {
 
-    private static final String NL_PATH = "/v1/onboarding-requests/single/ctn-nl";
+    private static final String NL_PATH = "/v1/onboarding-requests/single/demonstrator-nl";
     private static final String ADMIN_UUID = "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d";
 
     @Inject
@@ -128,7 +129,8 @@ class AdminSingleRequestResourceTest {
         var body = Map.of("legalName", "Single Belgium NV", "enterpriseNumber", "0456.789.133", "applicantName",
                 "Sam Single", "applicantEmail", "active-single-be@single.example");
 
-        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/ctn-be").then()
+        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/demonstrator-be")
+                .then()
                 .statusCode(400)
                 .body("errors.find { it.key == 'onboarding.request.activeParticipantExists' }.params.identifier",
                         equalTo("0456.789.133"))
@@ -146,7 +148,8 @@ class AdminSingleRequestResourceTest {
                 "registerNumber", "77123", "applicantName", "Sam Single", "applicantEmail",
                 "active-single-de@single.example");
 
-        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/ctn-de").then()
+        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/demonstrator-de")
+                .then()
                 .statusCode(400)
                 .body("errors.find { it.key == 'onboarding.request.activeParticipantExists' }.params.identifier",
                         equalTo("München HRB 77123"))
@@ -162,7 +165,8 @@ class AdminSingleRequestResourceTest {
         var body = Map.of("legalName", "Single Belgium NV", "enterpriseNumber", "0456.789.331", "applicantName",
                 "Sam Single", "applicantEmail", "suspended-single-be@single.example");
 
-        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/ctn-be").then()
+        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/demonstrator-be")
+                .then()
                 .statusCode(400)
                 .body("errors.find { it.key == 'onboarding.request.activeParticipantExists' }.message",
                         allOf(containsString("0456.789.331"), not(containsString("urn:"))));
@@ -177,7 +181,8 @@ class AdminSingleRequestResourceTest {
                 "registerNumber", "77124", "applicantName", "Sam Single", "applicantEmail",
                 "suspended-single-de@single.example");
 
-        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/ctn-de").then()
+        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/demonstrator-de")
+                .then()
                 .statusCode(400)
                 .body("errors.find { it.key == 'onboarding.request.activeParticipantExists' }.message",
                         allOf(containsString("München HRB 77124"), not(containsString("euid"))));
@@ -205,10 +210,12 @@ class AdminSingleRequestResourceTest {
     void createBe_secondRequestForSameEnterpriseNumber_warningNamesTheNumberAsTyped() {
         var body = Map.of("legalName", "Single Belgium NV", "enterpriseNumber", "0456.789.232", "applicantName",
                 "Sam Single", "applicantEmail", "dup-single-be@single.example");
-        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/ctn-be").then()
+        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/demonstrator-be")
+                .then()
                 .statusCode(201);
 
-        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/ctn-be").then()
+        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/demonstrator-be")
+                .then()
                 .statusCode(201)
                 .body("warning.message", equalTo(
                         "An onboarding request for KBO 0456.789.232 is already in progress"))
@@ -223,10 +230,12 @@ class AdminSingleRequestResourceTest {
         var body = Map.of("legalName", "Single Deutschland GmbH", "registerCourt", "München", "registerType", "HRB",
                 "registerNumber", "77456", "applicantName", "Sam Single", "applicantEmail",
                 "dup-single-de@single.example");
-        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/ctn-de").then()
+        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/demonstrator-de")
+                .then()
                 .statusCode(201);
 
-        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/ctn-de").then()
+        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/demonstrator-de")
+                .then()
                 .statusCode(201)
                 .body("warning.message", equalTo(
                         "An onboarding request for München HRB 77456 is already in progress"))
@@ -240,11 +249,13 @@ class AdminSingleRequestResourceTest {
         var body = new HashMap<String, Object>(Map.of("legalName", "Padded Deutschland GmbH", "registerCourt",
                 "München", "registerType", "HRB", "registerNumber", "77457", "applicantName", "Sam Single",
                 "applicantEmail", "dup-padded-de@single.example"));
-        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/ctn-de").then()
+        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/demonstrator-de")
+                .then()
                 .statusCode(201);
         body.put("registerCourt", "  München ");
 
-        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/ctn-de").then()
+        given().contentType(ContentType.JSON).body(body).when().post("/v1/onboarding-requests/single/demonstrator-de")
+                .then()
                 .statusCode(201)
                 .body("warning.params.identifier", equalTo("München HRB 77457"))
                 .body("warning.message", equalTo(
@@ -279,7 +290,7 @@ class AdminSingleRequestResourceTest {
         given().contentType(ContentType.JSON)
                 .body(Map.of("legalName", "Single Belgium NV", "enterpriseNumber", "0987.654.394", "applicantName",
                         "Bea Single", "applicantEmail", email))
-                .when().post("/v1/onboarding-requests/single/ctn-be").then().statusCode(201);
+                .when().post("/v1/onboarding-requests/single/demonstrator-be").then().statusCode(201);
 
         await().atMost(Duration.ofSeconds(5)).untilAsserted(() -> assertThat(invitationsTo(email)).hasSize(1));
     }
@@ -303,7 +314,7 @@ class AdminSingleRequestResourceTest {
     @TestSecurity(user = "bob", roles = "user")
     void createBe_withoutAdminRole_forbidden403() {
         given().contentType(ContentType.JSON).body(Map.of("legalName", "x")).when()
-                .post("/v1/onboarding-requests/single/ctn-be").then().statusCode(403);
+                .post("/v1/onboarding-requests/single/demonstrator-be").then().statusCode(403);
     }
 
     @Test
@@ -314,7 +325,7 @@ class AdminSingleRequestResourceTest {
         given().contentType(ContentType.JSON)
                 .body(Map.of("legalName", "Single Deutschland GmbH", "registerCourt", "München", "registerType",
                         "HRB", "registerNumber", "90817", "applicantName", "Dieter Single", "applicantEmail", email))
-                .when().post("/v1/onboarding-requests/single/ctn-de").then().statusCode(201);
+                .when().post("/v1/onboarding-requests/single/demonstrator-de").then().statusCode(201);
 
         await().atMost(Duration.ofSeconds(5)).untilAsserted(() -> assertThat(invitationsTo(email)).hasSize(1));
     }
@@ -323,7 +334,7 @@ class AdminSingleRequestResourceTest {
     @TestSecurity(user = "bob", roles = "user")
     void createDe_withoutAdminRole_forbidden403() {
         given().contentType(ContentType.JSON).body(Map.of("legalName", "x")).when()
-                .post("/v1/onboarding-requests/single/ctn-de").then().statusCode(403);
+                .post("/v1/onboarding-requests/single/demonstrator-de").then().statusCode(403);
     }
 
     /// The acting admin is derived through `RequestorActor`: a UUID principal is that UUID, recorded as `createdBy`.
@@ -354,11 +365,13 @@ class AdminSingleRequestResourceTest {
     }
 
     private static final Map<String, Map<String, Object>> COUNTRY_BODIES = Map.of(
-            "ctn-nl", Map.of("legalName", "Single Logistics B.V.", "kvkNumber", "91234568", "applicantEmail",
+            "demonstrator-nl", Map.of("legalName", "Single Logistics B.V.", "kvkNumber", "91234568", "applicantEmail",
                     "no-name-nl@single.example"),
-            "ctn-be", Map.of("legalName", "Single Belgium NV", "enterpriseNumber", "0987.654.394", "applicantEmail",
+            "demonstrator-be",
+            Map.of("legalName", "Single Belgium NV", "enterpriseNumber", "0987.654.394", "applicantEmail",
                     "no-name-be@single.example"),
-            "ctn-de", Map.of("legalName", "Single Deutschland GmbH", "registerCourt", "München", "registerType", "HRB",
+            "demonstrator-de",
+            Map.of("legalName", "Single Deutschland GmbH", "registerCourt", "München", "registerType", "HRB",
                     "registerNumber", "90818", "applicantEmail", "no-name-de@single.example"));
 
     /// Unlike the anonymous intake, the admin endpoint takes the applicant name from the body and requires it.

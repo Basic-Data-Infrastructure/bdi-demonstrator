@@ -28,7 +28,7 @@ const serviceDir = resolve(repoRoot, 'asr-service')
 const source = resolve(serviceDir, 'target/generated/openapi/openapi.json')
 const coreDestination = resolve(repoRoot, 'bdi-core/portal-shared/openapi/openapi.json')
 const associationDestinations = ['asr-participant-portal', 'asr-admin-portal'].map((portal) =>
-  resolve(repoRoot, portal, 'src/main/webui/openapi/ctn-openapi.json'),
+  resolve(repoRoot, portal, 'src/main/webui/openapi/demonstrator-openapi.json'),
 )
 
 // Outbound @RegisterRestClient interfaces (KVK, VIES, GLEIF). smallrye-openapi

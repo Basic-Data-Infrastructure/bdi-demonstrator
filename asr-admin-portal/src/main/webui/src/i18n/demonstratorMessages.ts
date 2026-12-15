@@ -1,8 +1,8 @@
 import { i18n } from '@/i18n'
 
-import deDE from './locales/ctn-de-DE.json'
-import enGB from './locales/ctn-en-GB.json'
-import nlNL from './locales/ctn-nl-NL.json'
+import deDE from './locales/demonstrator-de-DE.json'
+import enGB from './locales/demonstrator-en-GB.json'
+import nlNL from './locales/demonstrator-nl-NL.json'
 
 /**
  * The CTN-owned sentences, merged into the core-ui i18n instance. The bulk-import row errors name CTN's register

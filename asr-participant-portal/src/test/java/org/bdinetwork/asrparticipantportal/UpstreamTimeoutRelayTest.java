@@ -52,6 +52,6 @@ class UpstreamTimeoutRelayTest {
     void anonymousIntake_slowUpstream_isGatewayTimeout() {
         assertUpstreamTimeout(given().header("X-Requested-With", "JavaScript")
                 .contentType("application/json").body("{}")
-                .when().post("/api/v1/onboarding/ctn-nl").then());
+                .when().post("/api/v1/onboarding/demonstrator-nl").then());
     }
 }

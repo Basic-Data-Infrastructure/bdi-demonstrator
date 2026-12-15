@@ -42,6 +42,6 @@ class UpstreamUnreachableRelayTest {
     void anonymousIntake_refusedConnection_isUnreachable() {
         assertUpstreamUnreachable(given().header("X-Requested-With", "JavaScript")
                 .contentType("application/json").body("{}")
-                .when().post("/api/v1/onboarding/ctn-nl").then());
+                .when().post("/api/v1/onboarding/demonstrator-nl").then());
     }
 }

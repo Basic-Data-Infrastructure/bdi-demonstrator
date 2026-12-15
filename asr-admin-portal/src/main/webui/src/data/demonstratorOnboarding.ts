@@ -10,10 +10,10 @@ import {
   type IntakeCountry,
 } from '@/data'
 import { mockRequestQueue } from '@/data/mock'
-import type { components, paths } from '@/data/ctn-api-types.gen'
+import type { components, paths } from '@/data/demonstrator-api-types.gen'
 
 /**
- * The CTN association's own admin-on-behalf create (/v1/onboarding-requests/single/ctn-nl|-be|-de): one body per
+ * The CTN association's own admin-on-behalf create (/v1/onboarding-requests/single/demonstrator-nl|-be|-de): one body per
  * country, so it lives in this application and not in the shared Core seam. Errors arrive as the seam's error classes.
  */
 
@@ -56,10 +56,10 @@ export function createApiDemonstratorOnboarding(options: ApiDataSourceOptions = 
     async createOnboardingRequestAsAdmin(intake) {
       const { data, error, response } =
         intake.country === 'NL'
-          ? await client.POST('/v1/onboarding-requests/single/ctn-nl', { body: intake.request })
+          ? await client.POST('/v1/onboarding-requests/single/demonstrator-nl', { body: intake.request })
           : intake.country === 'BE'
-            ? await client.POST('/v1/onboarding-requests/single/ctn-be', { body: intake.request })
-            : await client.POST('/v1/onboarding-requests/single/ctn-de', { body: intake.request })
+            ? await client.POST('/v1/onboarding-requests/single/demonstrator-be', { body: intake.request })
+            : await client.POST('/v1/onboarding-requests/single/demonstrator-de', { body: intake.request })
       if (response.status === 400) {
         // The one-row gate reports the country-agnostic `identifiers` list; the form has no such field, only the
         // country's own identifier input(s).

@@ -16,14 +16,14 @@ describe('submitRegistration', () => {
       .mockResolvedValue(jsonResponse(201, { request: { id: 'req-42', applicantUserId: 'sub-7' } }))
 
     const result = await submitRegistration(
-      '/api/v1/onboarding/ctn-nl',
+      '/api/v1/onboarding/demonstrator-nl',
       { legalName: 'Acme B.V.' },
       fetchMock,
     )
 
     expect(fetchMock).toHaveBeenCalledOnce()
     const [url, init] = fetchMock.mock.calls[0]
-    expect(url).toBe('/api/v1/onboarding/ctn-nl')
+    expect(url).toBe('/api/v1/onboarding/demonstrator-nl')
     expect(init.method).toBe('POST')
     expect(JSON.parse(init.body)).toEqual({ legalName: 'Acme B.V.' })
     expect(result).toEqual({ ok: true, id: 'req-42', applicantUserId: 'sub-7' })
@@ -32,7 +32,7 @@ describe('submitRegistration', () => {
   it('marks the POST as the SPA\'s own, which the BFF demands of a state-changing request', async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(201, {}))
 
-    await submitRegistration('/api/v1/onboarding/ctn-nl', {}, fetchMock)
+    await submitRegistration('/api/v1/onboarding/demonstrator-nl', {}, fetchMock)
 
     expect(fetchMock.mock.calls[0][1].headers).toMatchObject({ 'X-Requested-With': 'JavaScript' })
   })
@@ -40,7 +40,7 @@ describe('submitRegistration', () => {
   it('derives no code from an untyped about:blank problem', async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(500, { type: 'about:blank', detail: 'boom' }))
 
-    const result = await submitRegistration('/api/v1/onboarding/ctn-nl', {}, fetchMock)
+    const result = await submitRegistration('/api/v1/onboarding/demonstrator-nl', {}, fetchMock)
 
     expect(result).toMatchObject({ ok: false, code: undefined })
   })
@@ -56,7 +56,7 @@ describe('submitRegistration', () => {
       }),
     )
 
-    const result = await submitRegistration('/api/v1/onboarding/ctn-nl', {}, fetchMock)
+    const result = await submitRegistration('/api/v1/onboarding/demonstrator-nl', {}, fetchMock)
 
     expect(result).toEqual({
       ok: false,
@@ -74,7 +74,7 @@ describe('submitRegistration', () => {
       .fn()
       .mockResolvedValue(jsonResponse(409, { detail: 'An application is already in progress.' }))
 
-    const result = await submitRegistration('/api/v1/onboarding/ctn-be', {}, fetchMock)
+    const result = await submitRegistration('/api/v1/onboarding/demonstrator-be', {}, fetchMock)
 
     expect(result).toEqual({
       ok: false,
@@ -92,7 +92,7 @@ describe('submitRegistration', () => {
       }),
     )
 
-    const result = await submitRegistration('/api/v1/onboarding/ctn-nl', {}, fetchMock)
+    const result = await submitRegistration('/api/v1/onboarding/demonstrator-nl', {}, fetchMock)
 
     expect(result).toMatchObject({
       ok: false,
@@ -104,7 +104,7 @@ describe('submitRegistration', () => {
   it('reports no type when the problem body names none', async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(409, { detail: 'Conflict.' }))
 
-    const result = await submitRegistration('/api/v1/onboarding/ctn-nl', {}, fetchMock)
+    const result = await submitRegistration('/api/v1/onboarding/demonstrator-nl', {}, fetchMock)
 
     expect(result.ok).toBe(false)
     expect(result.ok === false && result.type).toBeUndefined()
@@ -118,7 +118,7 @@ describe('submitRegistration', () => {
       }),
     )
 
-    const result = await submitRegistration('/api/v1/onboarding/ctn-nl', {}, fetchMock)
+    const result = await submitRegistration('/api/v1/onboarding/demonstrator-nl', {}, fetchMock)
 
     expect(result).toMatchObject({
       code: 'validation-failed',

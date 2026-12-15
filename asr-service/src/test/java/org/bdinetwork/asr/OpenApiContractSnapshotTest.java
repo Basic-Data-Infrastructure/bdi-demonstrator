@@ -49,12 +49,12 @@ class OpenApiContractSnapshotTest {
     /// own snapshot is kept in step by the Core repository, not from here.
 
     private static final List<Path> COMMITTED_ASSOCIATION = List.of(
-            ModuleFiles.at("../asr-participant-portal/src/main/webui/openapi/ctn-openapi.json"),
-            ModuleFiles.at("../asr-admin-portal/src/main/webui/openapi/ctn-openapi.json"));
+            ModuleFiles.at("../asr-participant-portal/src/main/webui/openapi/demonstrator-openapi.json"),
+            ModuleFiles.at("../asr-admin-portal/src/main/webui/openapi/demonstrator-openapi.json"));
 
-    /// The CTN association's own endpoints: the paths with a `ctn-<country>` segment, the rule `splitContract.mjs`
-    /// splits by.
-    private static final Pattern ASSOCIATION_PATH = Pattern.compile("/ctn-[a-z]{2}(/|$)");
+    /// The CTN association's own endpoints: the paths with a `demonstrator-<country>` segment, the rule
+    /// `splitContract.mjs` splits by.
+    private static final Pattern ASSOCIATION_PATH = Pattern.compile("/demonstrator-[a-z]{2}(/|$)");
 
     private static final String SCHEMA_REF = "#/components/schemas/";
 

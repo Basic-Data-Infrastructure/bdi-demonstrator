@@ -46,7 +46,7 @@ import io.restassured.http.ContentType;
 @QuarkusTest
 class DemonstratorDeOnboardingProviderTest {
 
-    private static final String PATH = "/v1/onboarding/ctn-de";
+    private static final String PATH = "/v1/onboarding/demonstrator-de";
 
     private static Map<String, Object> validPayload(String registerType, String registerNumber) {
         var body = new HashMap<String, Object>();
@@ -58,8 +58,8 @@ class DemonstratorDeOnboardingProviderTest {
         return body;
     }
 
-    /// Anonymous intake: the DE path needs its OWN permit block — Quarkus most-specific-path matching means the ctn-nl
-    /// permit never covers it.
+    /// Anonymous intake: the DE path needs its OWN permit block — Quarkus most-specific-path matching means the
+    /// demonstrator-nl permit never covers it.
     @Test
     @Tag("requires-database")
     void create_validMinimalPayloadWithoutAuthToken_returns201_ok() {

@@ -27,38 +27,38 @@ import io.quarkus.test.junit.QuarkusTest;
 class AnonymousIntakeProxyResourceTest {
 
     @Test
-    @DisplayName("anonymous POST ctn-nl relays to asr-service with no bearer")
+    @DisplayName("anonymous POST demonstrator-nl relays to asr-service with no bearer")
     void anonymousIntake_demonstratorNl_relaysWithoutBearer() {
         given().header("X-Requested-With", "JavaScript")
                 .contentType("application/json").body("{}")
-                .when().post("/api/v1/onboarding/ctn-nl")
+                .when().post("/api/v1/onboarding/demonstrator-nl")
                 .then()
                 .statusCode(200)
-                .body(containsString("path=/v1/onboarding/ctn-nl"))
+                .body(containsString("path=/v1/onboarding/demonstrator-nl"))
                 .body(containsString("authorization=" + RecordingUpstreamTestResource.NO_AUTHORIZATION));
     }
 
     @Test
-    @DisplayName("anonymous POST ctn-de relays to asr-service with no bearer")
+    @DisplayName("anonymous POST demonstrator-de relays to asr-service with no bearer")
     void anonymousIntake_demonstratorDe_relaysWithoutBearer() {
         given().header("X-Requested-With", "JavaScript")
                 .contentType("application/json").body("{}")
-                .when().post("/api/v1/onboarding/ctn-de")
+                .when().post("/api/v1/onboarding/demonstrator-de")
                 .then()
                 .statusCode(200)
-                .body(containsString("path=/v1/onboarding/ctn-de"))
+                .body(containsString("path=/v1/onboarding/demonstrator-de"))
                 .body(containsString("authorization=" + RecordingUpstreamTestResource.NO_AUTHORIZATION));
     }
 
     @Test
-    @DisplayName("anonymous POST ctn-be relays to asr-service with no bearer")
+    @DisplayName("anonymous POST demonstrator-be relays to asr-service with no bearer")
     void anonymousIntake_demonstratorBe_relaysWithoutBearer() {
         given().header("X-Requested-With", "JavaScript")
                 .contentType("application/json").body("{}")
-                .when().post("/api/v1/onboarding/ctn-be")
+                .when().post("/api/v1/onboarding/demonstrator-be")
                 .then()
                 .statusCode(200)
-                .body(containsString("path=/v1/onboarding/ctn-be"))
+                .body(containsString("path=/v1/onboarding/demonstrator-be"))
                 .body(containsString("authorization=" + RecordingUpstreamTestResource.NO_AUTHORIZATION));
     }
 
@@ -86,13 +86,13 @@ class AnonymousIntakeProxyResourceTest {
     @Test
     @DisplayName("a disallowed method on an intake path is not permitted (not relayed)")
     void wrongMethodOnIntakePath_isNotPermitted() {
-        // The permit block for ctn-nl lists POST only; a GET matches the same
+        // The permit block for demonstrator-nl lists POST only; a GET matches the same
         // most-specific path and is denied rather than relayed — the anonymous
         // surface is a tight, method-scoped allow-list. With no identity the
         // denial surfaces as a 401 challenge (an authenticated-but-wrong caller
         // would get 403); either way it never reaches the token-free relay.
         given()
-                .when().get("/api/v1/onboarding/ctn-nl")
+                .when().get("/api/v1/onboarding/demonstrator-nl")
                 .then()
                 .statusCode(401);
     }

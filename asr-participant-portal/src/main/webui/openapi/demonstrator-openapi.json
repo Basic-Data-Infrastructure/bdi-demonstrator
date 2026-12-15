@@ -881,7 +881,7 @@
     }
   ],
   "paths": {
-    "/v1/onboarding-requests/single/ctn-be": {
+    "/v1/onboarding-requests/single/demonstrator-be": {
       "post": {
         "summary": "Create an onboarding request for a Belgian applicant (admin)",
         "description": "Creates one onboarding request on the applicant's behalf through the intake-grade gate. The\napplicant's account is an admin invitation, so the invitation mail goes out. A request that\nduplicates an open one is still created, with a warning. A failing field is one 400 whose\nerrors[] address it by bare field name.",
@@ -931,7 +931,7 @@
         ]
       }
     },
-    "/v1/onboarding-requests/single/ctn-de": {
+    "/v1/onboarding-requests/single/demonstrator-de": {
       "post": {
         "summary": "Create an onboarding request for a German applicant (admin)",
         "description": "Creates one onboarding request on the applicant's behalf through the intake-grade gate. The\napplicant's account is an admin invitation, so the invitation mail goes out. A request that\nduplicates an open one is still created, with a warning. A failing field is one 400 whose\nerrors[] address it by bare field name.",
@@ -981,7 +981,7 @@
         ]
       }
     },
-    "/v1/onboarding-requests/single/ctn-nl": {
+    "/v1/onboarding-requests/single/demonstrator-nl": {
       "post": {
         "summary": "Create an onboarding request for a Dutch applicant (admin)",
         "description": "Creates one onboarding request on the applicant's behalf through the intake-grade gate. The\napplicant's account is an admin invitation, so the invitation mail goes out. A request that\nduplicates an open one is still created, with a warning. A failing field is one 400 whose\nerrors[] address it by bare field name.",
@@ -1031,7 +1031,7 @@
         ]
       }
     },
-    "/v1/onboarding/ctn-be": {
+    "/v1/onboarding/demonstrator-be": {
       "post": {
         "summary": "Submit an onboarding request (anonymous CTN BE intake)",
         "description": "Public, anonymous intake of CTN's Belgian onboarding wizard. Persists a new\nonboarding request in Created state and returns the confirmation wrapper:\nthe stored request view plus the continueUrl where the applicant proceeds to\ncomplete and submit it. The response is the applicant's only confirmation, as reads\nrequire the association back office. Rejected when an open request (Created, InProgress, SentBack or NeedsReview) already exists for the registry identifier.",
@@ -1071,7 +1071,7 @@
         }
       }
     },
-    "/v1/onboarding/ctn-be/{requestId}": {
+    "/v1/onboarding/demonstrator-be/{requestId}": {
       "put": {
         "summary": "Edit an onboarding request (requestor, CTN BE)",
         "description": "Requestor edit of CTN's Belgian onboarding request: updates the editable subset of the caller's own request. The\nbusiness register identifier (in the national format) is changeable while the request\nis Created or InProgress — re-minted server-side and duplicate-guarded against other open\nrequests — and frozen once submitted; the remaining fields stay editable while Created,\nInProgress or SentBack. This is a data update: status is not touched.",
@@ -1129,7 +1129,7 @@
         ]
       }
     },
-    "/v1/onboarding/ctn-de": {
+    "/v1/onboarding/demonstrator-de": {
       "post": {
         "summary": "Submit an onboarding request (anonymous CTN DE intake)",
         "description": "Public, anonymous intake of CTN's German onboarding wizard. Persists a new\nonboarding request in Created state and returns the confirmation wrapper:\nthe stored request view plus the continueUrl where the applicant proceeds to\ncomplete and submit it. The response is the applicant's only confirmation, as reads\nrequire the association back office. Rejected when an open request (Created, InProgress, SentBack or NeedsReview) already exists for the registry identifier. The registerCourt value is one of the fixed options the anonymous lookup GET /v1/onboarding/intake?country=DE serves under fieldOptions, whose entries read {\"value\": \"München\", \"label\": \"Amtsgericht München\", \"code\": \"D2601V\"}: post the bare value back, never the prefixed label. The code is the court's segment in the minted EUID.",
@@ -1169,7 +1169,7 @@
         }
       }
     },
-    "/v1/onboarding/ctn-de/{requestId}": {
+    "/v1/onboarding/demonstrator-de/{requestId}": {
       "put": {
         "summary": "Edit an onboarding request (requestor, CTN DE)",
         "description": "Requestor edit of CTN's German onboarding request: updates the editable subset of the caller's own request. The\nbusiness register identifier (in the national format) is changeable while the request\nis Created or InProgress — re-minted server-side and duplicate-guarded against other open\nrequests — and frozen once submitted; the remaining fields stay editable while Created,\nInProgress or SentBack. This is a data update: status is not touched.",
@@ -1227,7 +1227,7 @@
         ]
       }
     },
-    "/v1/onboarding/ctn-nl": {
+    "/v1/onboarding/demonstrator-nl": {
       "post": {
         "summary": "Submit an onboarding request (anonymous CTN NL intake)",
         "description": "Public, anonymous intake of CTN's Dutch onboarding wizard. Persists a new\nonboarding request in Created state and returns the confirmation wrapper:\nthe stored request view plus the continueUrl where the applicant proceeds to\ncomplete and submit it. The response is the applicant's only confirmation, as reads\nrequire the association back office. Rejected when an open request (Created, InProgress, SentBack or NeedsReview) already exists for the registry identifier.",
@@ -1267,7 +1267,7 @@
         }
       }
     },
-    "/v1/onboarding/ctn-nl/{requestId}": {
+    "/v1/onboarding/demonstrator-nl/{requestId}": {
       "put": {
         "summary": "Edit an onboarding request (requestor, CTN NL)",
         "description": "Requestor edit of CTN's Dutch onboarding request: updates the editable subset of the caller's own request. The\nbusiness register identifier (in the national format) is changeable while the request\nis Created or InProgress — re-minted server-side and duplicate-guarded against other open\nrequests — and frozen once submitted; the remaining fields stay editable while Created,\nInProgress or SentBack. This is a data update: status is not touched.",

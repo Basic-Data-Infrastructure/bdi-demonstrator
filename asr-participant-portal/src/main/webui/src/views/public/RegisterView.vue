@@ -43,7 +43,7 @@ import ValidationSummary from '@/components/ValidationSummary.vue'
  * defaults to NL.
  *
  * Unauthenticated: it POSTs a single-shot intake to the country-matched
- * @PermitAll no-token BFF proxy (ctn-nl|-de|-be) via the anonymous
+ * @PermitAll no-token BFF proxy (demonstrator-nl|-de|-be) via the anonymous
  * {@link submitRegistration} client — never /v1/onboarding/start, never a
  * bearer. That one call creates the request, the Keycloak account and fires the
  * activation mail server-side.

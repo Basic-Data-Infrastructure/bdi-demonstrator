@@ -55,8 +55,8 @@ The seam interface and its fixtures are typed against the backend's OpenAPI
 contract, so contract drift is a compile error rather than runtime breakage.
 
 - `bdi-core/portal-shared/openapi/openapi.json` — a committed snapshot of the Core part of `asr-service`'s
-  spec; `openapi/ctn-openapi.json` beside this portal's webui (and the admin portal's) holds the
-  CTN part, the `ctn-<country>` endpoints and the schemas they reach. They are checked in (not
+  spec; `openapi/demonstrator-openapi.json` beside this portal's webui (and the admin portal's) holds the
+  CTN part, the `demonstrator-<country>` endpoints and the schemas they reach. They are checked in (not
   generated at build time) so the frontend build stays hermetic and never depends on an
   `asr-service` build (TDR-INLANDBASE-0004).
 - `npm run sync-api` — refreshes and splits (`scripts/splitContract.mjs`) those snapshots from a local `asr-service` build
@@ -64,7 +64,7 @@ contract, so contract drift is a compile error rather than runtime breakage.
   first (e.g. `./mvnw -DskipTests package` in `asr-service`). Refreshing the
   snapshot is a deliberate, reviewed step — the change is visible in the diff of
   the committed spec.
-- `bdi-core/portal-shared/src/data/api-types.gen.d.ts` and `src/data/ctn-api-types.gen.d.ts` — TypeScript types generated
+- `bdi-core/portal-shared/src/data/api-types.gen.d.ts` and `src/data/demonstrator-api-types.gen.d.ts` — TypeScript types generated
   from the two snapshots by `openapi-typescript`; `src/data/demonstratorOnboarding.ts` is the only reader of the CTN types. It is **generated, never hand-edited** (gitignored),
   and regenerated automatically before every `test` and `build` (the `pretest`
   and `prebuild` npm hooks), so `./mvnw verify` always type-checks against fresh

@@ -50,7 +50,7 @@ import io.quarkus.test.security.TestSecurity;
 import io.restassured.http.ContentType;
 
 /// Tests the back-office read API of the Intake module: status codes, role enforcement and RFC 9457 problem shapes.
-/// Intake itself moved to the country providers (`POST /v1/onboarding/ctn-nl`, tested in
+/// Intake itself moved to the country providers (`POST /v1/onboarding/demonstrator-nl`, tested in
 /// [org.bdinetwork.demonstrator.asr.onboarding.DemonstratorNlOnboardingProviderTest]); intake rules are tested at the
 /// service interface in [OnboardingRequestServiceTest].
 @QuarkusTest
@@ -60,7 +60,7 @@ class OnboardingRequestResourceTest {
 
     private static final String MINE_PATH = "/v1/onboarding-requests/mine";
 
-    private static final String INTAKE_PATH = "/v1/onboarding/ctn-nl";
+    private static final String INTAKE_PATH = "/v1/onboarding/demonstrator-nl";
 
     private static final SchemeUri SCHEME_0106 = new SchemeUri("urn:iso6523:0106");
 

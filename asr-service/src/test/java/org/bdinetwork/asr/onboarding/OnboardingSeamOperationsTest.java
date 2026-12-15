@@ -164,7 +164,7 @@ class OnboardingSeamOperationsTest {
         given().contentType(ContentType.JSON)
                 .body(Map.of("legalName", "Eindhoven Logistics Holding B.V.", "applicantName", "Sanne Seam", "street",
                         "Kade", "houseNumber", "5", "postalCode", "1011AB", "city", "Amsterdam", "countryCode", "NL"))
-                .when().put("/v1/onboarding/ctn-nl/" + requestId).then().statusCode(204);
+                .when().put("/v1/onboarding/demonstrator-nl/" + requestId).then().statusCode(204);
 
         given().when().post(PATH + "/" + requestId + "/resubmit").then().statusCode(204);
 

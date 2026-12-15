@@ -125,7 +125,8 @@ class EnrichmentNameLocaleKeysTest {
 
     private static JsonNode enrichmentNamesIn(String locale) {
         var names = (ObjectNode) readNames(CoreUiPackage.locale(locale)).deepCopy();
-        readNames(ModuleFiles.at("../asr-admin-portal/src/main/webui/src/i18n/locales/ctn-" + locale + ".json"))
+        readNames(
+                ModuleFiles.at("../asr-admin-portal/src/main/webui/src/i18n/locales/demonstrator-" + locale + ".json"))
                 .properties().forEach(entry -> names.set(entry.getKey(), entry.getValue()));
         return names;
     }

@@ -49,7 +49,7 @@ import io.smallrye.common.annotation.RunOnVirtualThread;
 /// @apiNote The country wizards coexist as CDI beans and the core picks whichever [#supports] the applicant's country.
 ///          Rate-limiting happens at the edge, in the WAF.
 @Singleton // unproxied: the shared base class has no no-args constructor, which a normal scope's client proxy needs
-@Path("/v1/onboarding/ctn-de")
+@Path("/v1/onboarding/demonstrator-de")
 @Produces(MediaType.APPLICATION_JSON)
 @Tag(name = "CTN Onboarding (DE)", description = "CTN's onboarding wizard for German organisations; anonymous intake, requestor edit.")
 public class DemonstratorDeOnboardingProvider extends DemonstratorCountryOnboardingProvider {

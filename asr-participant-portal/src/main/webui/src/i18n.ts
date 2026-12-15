@@ -1,7 +1,7 @@
 import { i18n } from '@/i18n/index'
-import deDE from './i18n/locales/ctn-de-DE.json'
-import enGB from './i18n/locales/ctn-en-GB.json'
-import nlNL from './i18n/locales/ctn-nl-NL.json'
+import deDE from './i18n/locales/demonstrator-de-DE.json'
+import enGB from './i18n/locales/demonstrator-en-GB.json'
+import nlNL from './i18n/locales/demonstrator-nl-NL.json'
 
 const ASSOCIATION_MESSAGES = {
   'en-GB': enGB,

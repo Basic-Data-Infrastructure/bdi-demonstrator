@@ -142,7 +142,7 @@ const IDENTIFIER_FIELDS: Record<IntakeCountry, readonly string[]> = {
 /**
  * Projects the form onto the country's edit contract (Edit{Nl,De,Be}OnboardingReq,
  * D3/COMP-287), returning the discriminated {@link OnboardingEdit} the seam
- * dispatches to PUT /v1/onboarding/ctn-{cc}/{requestId}. The five address fields
+ * dispatches to PUT /v1/onboarding/demonstrator-{cc}/{requestId}. The five address fields
  * (COMP-425) go through as entered; `countryCode` is explicitly nulled so no stale
  * value lingers from intake. Role and phone (COMP-525) go through as entered too,
  * blank collapsing to `undefined` rather than an empty string. The register

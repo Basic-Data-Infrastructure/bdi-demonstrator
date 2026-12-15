@@ -43,7 +43,7 @@ import io.smallrye.common.annotation.RunOnVirtualThread;
 /// @apiNote Persistence and confirmation building stay in the core behind [OnboardingCallback], edits behind the narrow
 ///          [OnboardingEditor]. Rate limiting belongs to the edge WAF.
 @Singleton // unproxied: the shared base class has no no-args constructor, which a normal scope's client proxy would need
-@Path("/v1/onboarding/ctn-nl")
+@Path("/v1/onboarding/demonstrator-nl")
 @Produces(MediaType.APPLICATION_JSON)
 @Tag(name = "CTN Onboarding (NL)", description = "CTN's onboarding wizard for Dutch (KvK-registered) organisations; anonymous intake, requestor edit.")
 public class DemonstratorNlOnboardingProvider extends DemonstratorCountryOnboardingProvider {

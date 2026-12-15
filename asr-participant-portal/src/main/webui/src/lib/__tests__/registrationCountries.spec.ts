@@ -47,9 +47,9 @@ describe('registrationCountries', () => {
 
   it('keeps the CTN intake endpoints in an exhaustive application-owned map', () => {
     expect(REGISTRATION_INTAKE_ENDPOINTS).toEqual({
-      NL: '/api/v1/onboarding/ctn-nl',
-      DE: '/api/v1/onboarding/ctn-de',
-      BE: '/api/v1/onboarding/ctn-be',
+      NL: '/api/v1/onboarding/demonstrator-nl',
+      DE: '/api/v1/onboarding/demonstrator-de',
+      BE: '/api/v1/onboarding/demonstrator-be',
     })
     expect(REGISTRATION_COUNTRIES.NL).not.toHaveProperty('endpoint')
     expect(REGISTRATION_COUNTRIES.DE).not.toHaveProperty('endpoint')

@@ -43,7 +43,7 @@ import io.restassured.http.ContentType;
 @QuarkusTest
 class DemonstratorBeOnboardingProviderTest {
 
-    private static final String PATH = "/v1/onboarding/ctn-be";
+    private static final String PATH = "/v1/onboarding/demonstrator-be";
 
     private static Map<String, Object> validPayload(String enterpriseNumber) {
         var body = new HashMap<String, Object>();

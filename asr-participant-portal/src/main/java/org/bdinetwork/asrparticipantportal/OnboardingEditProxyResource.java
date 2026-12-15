@@ -31,7 +31,7 @@ import io.quarkus.security.identity.SecurityIdentity;
 /**
  * The BFF's authenticated onboarding-edit proxy (COMP-289). The requestor-scoped
  * descriptor edit lookup ({@code GET /v1/onboarding/edit}) and the per-country
- * applicant edit ({@code PUT /v1/onboarding/ctn-{nl,de,be}/{requestId}}, D3/
+ * applicant edit ({@code PUT /v1/onboarding/demonstrator-{nl,de,be}/{requestId}}, D3/
  * COMP-287) must relay to asr-service <strong>with the session bearer</strong>,
  * exactly like {@link ApiProxyResource}.
  * <p>
@@ -94,21 +94,21 @@ public class OnboardingEditProxyResource {
 
     @PUT
     @Authenticated
-    @Path("ctn-nl/{requestId}")
+    @Path("demonstrator-nl/{requestId}")
     public Response editDemonstratorNl(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
         return relay("PUT", uriInfo, headers, body);
     }
 
     @PUT
     @Authenticated
-    @Path("ctn-de/{requestId}")
+    @Path("demonstrator-de/{requestId}")
     public Response editDemonstratorDe(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
         return relay("PUT", uriInfo, headers, body);
     }
 
     @PUT
     @Authenticated
-    @Path("ctn-be/{requestId}")
+    @Path("demonstrator-be/{requestId}")
     public Response editDemonstratorBe(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
         return relay("PUT", uriInfo, headers, body);
     }

@@ -12,10 +12,10 @@ import {
   ValidationError,
 } from '@/data'
 import { MOCK_REGISTER_COURTS, mockRequestQueue } from '@/data/mock'
-import type { components, paths } from '@/data/ctn-api-types.gen'
+import type { components, paths } from '@/data/demonstrator-api-types.gen'
 
 /**
- * The CTN association's own onboarding endpoints (/v1/onboarding/ctn-nl|-be|-de): one body per country, so they live in
+ * The CTN association's own onboarding endpoints (/v1/onboarding/demonstrator-nl|-be|-de): one body per country, so they live in
  * this application and not in the shared Core seam. Errors arrive as the seam's error classes.
  */
 
@@ -43,7 +43,7 @@ export type AnonymousIntake =
 
 export interface DemonstratorOnboarding {
   /**
-   * Applicant edit of the caller's own request (PUT /v1/onboarding/ctn-{nl,be,de}/{requestId}); allowed while Created,
+   * Applicant edit of the caller's own request (PUT /v1/onboarding/demonstrator-{nl,be,de}/{requestId}); allowed while Created,
    * InProgress or SentBack, otherwise a 409.
    */
   editMyOnboardingRequest(requestId: string, edit: OnboardingEdit): Promise<void>
@@ -62,20 +62,20 @@ export function createApiDemonstratorOnboarding(options: ApiDataSourceOptions = 
       const params = { path: { requestId } }
       const { error, response } =
         edit.country === 'NL'
-          ? await client.PUT('/v1/onboarding/ctn-nl/{requestId}', { params, body: edit.request })
+          ? await client.PUT('/v1/onboarding/demonstrator-nl/{requestId}', { params, body: edit.request })
           : edit.country === 'BE'
-            ? await client.PUT('/v1/onboarding/ctn-be/{requestId}', { params, body: edit.request })
-            : await client.PUT('/v1/onboarding/ctn-de/{requestId}', { params, body: edit.request })
+            ? await client.PUT('/v1/onboarding/demonstrator-be/{requestId}', { params, body: edit.request })
+            : await client.PUT('/v1/onboarding/demonstrator-de/{requestId}', { params, body: edit.request })
       if (!response.ok) fail(response, error)
     },
 
     async createOnboardingRequest(intake) {
       const { data, error, response } =
         intake.country === 'NL'
-          ? await client.POST('/v1/onboarding/ctn-nl', { body: intake.request })
+          ? await client.POST('/v1/onboarding/demonstrator-nl', { body: intake.request })
           : intake.country === 'BE'
-            ? await client.POST('/v1/onboarding/ctn-be', { body: intake.request })
-            : await client.POST('/v1/onboarding/ctn-de', { body: intake.request })
+            ? await client.POST('/v1/onboarding/demonstrator-be', { body: intake.request })
+            : await client.POST('/v1/onboarding/demonstrator-de', { body: intake.request })
       if (!response.ok) fail(response, error)
       if (!data?.request) {
         throw new ApiError(response.status, 'The intake answered 201 without the created request')

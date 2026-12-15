@@ -41,7 +41,7 @@ import ValidationSummary from '@/components/ValidationSummary.vue'
  * DE the register court/type/number triple — and it also requires the
  * contact person's name the design omitted. Countries are the three with an
  * intake provider; the request is created through the association-admin
- * single-request endpoints (/v1/onboarding-requests/single/ctn-*).
+ * single-request endpoints (/v1/onboarding-requests/single/demonstrator-*).
  */
 const { t, te, locale } = useI18n()
 const router = useRouter()

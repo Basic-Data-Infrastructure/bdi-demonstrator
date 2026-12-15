@@ -15,8 +15,8 @@ const CONTRACT = {
   tags: [{ name: 'Onboarding Requests' }, { name: 'CTN Onboarding (NL)' }, { name: 'Unused' }],
   paths: {
     '/v1/onboarding-requests': { get: { tags: ['Onboarding Requests'], responses: { 200: { content: { 'application/json': { schema: ref('RequestResp') } } } } } },
-    '/v1/onboarding/ctn-nl': { post: { tags: ['CTN Onboarding (NL)'], requestBody: { content: { 'application/json': { schema: ref('CreateNlReq') } } }, responses: { 201: { content: { 'application/json': { schema: ref('CreatedResp') } } } } } },
-    '/v1/onboarding-requests/single/ctn-nl': { post: { tags: ['Onboarding Requests'], requestBody: { content: { 'application/json': { schema: ref('CreateNlReq') } } } } },
+    '/v1/onboarding/demonstrator-nl': { post: { tags: ['CTN Onboarding (NL)'], requestBody: { content: { 'application/json': { schema: ref('CreateNlReq') } } }, responses: { 201: { content: { 'application/json': { schema: ref('CreatedResp') } } } } } },
+    '/v1/onboarding-requests/single/demonstrator-nl': { post: { tags: ['Onboarding Requests'], requestBody: { content: { 'application/json': { schema: ref('CreateNlReq') } } } } },
   },
   components: {
     schemas: {
@@ -33,9 +33,9 @@ const CONTRACT = {
 
 describe('isAssociationPath', () => {
   it.each([
-    ['/v1/onboarding/ctn-nl', true],
-    ['/v1/onboarding/ctn-de/{requestId}', true],
-    ['/v1/onboarding-requests/single/ctn-be', true],
+    ['/v1/onboarding/demonstrator-nl', true],
+    ['/v1/onboarding/demonstrator-de/{requestId}', true],
+    ['/v1/onboarding-requests/single/demonstrator-be', true],
     ['/v1/onboarding-requests', false],
     ['/v1/ctn-network-settings', false],
   ])('%s -> %s', (path, expected) => {
@@ -46,8 +46,8 @@ describe('isAssociationPath', () => {
 describe('splitContract', () => {
   const { core, association } = splitContract(CONTRACT)
 
-  it('puts every ctn-xx path in the association part and every other path in Core', () => {
-    expect(Object.keys(association.paths)).toEqual(['/v1/onboarding/ctn-nl', '/v1/onboarding-requests/single/ctn-nl'])
+  it('puts every demonstrator-xx path in the association part and every other path in Core', () => {
+    expect(Object.keys(association.paths)).toEqual(['/v1/onboarding/demonstrator-nl', '/v1/onboarding-requests/single/demonstrator-nl'])
     expect(Object.keys(core.paths)).toEqual(['/v1/onboarding-requests'])
   })
 
@@ -85,7 +85,7 @@ describe('splitContract', () => {
     const committed = JSON.parse(
       readFileSync(resolve(process.cwd(), 'node_modules/@basic-data-infrastructure/core-ui/openapi/openapi.json'), 'utf8'),
     )
-    const association = JSON.parse(readFileSync(resolve(process.cwd(), 'openapi/ctn-openapi.json'), 'utf8'))
+    const association = JSON.parse(readFileSync(resolve(process.cwd(), 'openapi/demonstrator-openapi.json'), 'utf8'))
     const whole = {
       ...committed,
       paths: { ...committed.paths, ...association.paths },

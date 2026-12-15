@@ -204,7 +204,7 @@ class SelfServiceIntakeEmailOtpBrowserE2EIT {
     ///           arrives, and Chromium discards the old page's response bodies on that navigation.
     private JsonPath submitRegistrationForm(Page page, String applicantEmail) {
         var intake = new AtomicReference<APIResponse>();
-        page.route(bffBaseUrl + "/api/v1/onboarding/ctn-nl", route -> {
+        page.route(bffBaseUrl + "/api/v1/onboarding/demonstrator-nl", route -> {
             var response = route.fetch();
             intake.set(response);
             route.fulfill(new Route.FulfillOptions().setResponse(response));

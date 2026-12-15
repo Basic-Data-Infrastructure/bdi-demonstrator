@@ -28,9 +28,9 @@ import io.smallrye.common.annotation.RunOnVirtualThread;
 /// The admin endpoints that create one onboarding request on an applicant's behalf, one per intake country, each taking
 /// the same body as that country's anonymous intake. Association-admin only.
 ///
-/// @apiNote Unlike the anonymous `ctn-*` intakes, which provision a self-service account, these route through the bulk
-///          intake seam with one row, so the account is an admin invitation and the invitation mail goes out. The seam's
-///          `row[2].<field>` errors are surfaced here as bare field names.
+/// @apiNote Unlike the anonymous `demonstrator-*` intakes, which provision a self-service account, these route through
+///          the bulk intake seam with one row, so the account is an admin invitation and the invitation mail goes out.
+///          The seam's `row[2].<field>` errors are surfaced here as bare field names.
 @Path("/v1/onboarding-requests/single")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
@@ -53,7 +53,7 @@ public class AdminSingleRequestResource {
     }
 
     @POST
-    @Path("ctn-nl")
+    @Path("demonstrator-nl")
     @RolesAllowed(Roles.ASSOCIATION_ADMIN)
     @Operation(summary = "Create an onboarding request for a Dutch applicant (admin)", description = DESCRIPTION)
     @APIResponse(responseCode = "201", description = "Request created; body carries its id and any duplicate warning.", content = @Content(schema = @Schema(implementation = SingleRequestResultResp.class)))
@@ -67,7 +67,7 @@ public class AdminSingleRequestResource {
     }
 
     @POST
-    @Path("ctn-be")
+    @Path("demonstrator-be")
     @RolesAllowed(Roles.ASSOCIATION_ADMIN)
     @Operation(summary = "Create an onboarding request for a Belgian applicant (admin)", description = DESCRIPTION)
     @APIResponse(responseCode = "201", description = "Request created; body carries its id and any duplicate warning.", content = @Content(schema = @Schema(implementation = SingleRequestResultResp.class)))
@@ -82,7 +82,7 @@ public class AdminSingleRequestResource {
     }
 
     @POST
-    @Path("ctn-de")
+    @Path("demonstrator-de")
     @RolesAllowed(Roles.ASSOCIATION_ADMIN)
     @Operation(summary = "Create an onboarding request for a German applicant (admin)", description = DESCRIPTION)
     @APIResponse(responseCode = "201", description = "Request created; body carries its id and any duplicate warning.", content = @Content(schema = @Schema(implementation = SingleRequestResultResp.class)))

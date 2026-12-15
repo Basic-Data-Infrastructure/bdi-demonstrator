@@ -54,7 +54,7 @@ import io.restassured.http.ContentType;
 @QuarkusTest
 class DemonstratorNlOnboardingProviderTest {
 
-    private static final String PATH = "/v1/onboarding/ctn-nl";
+    private static final String PATH = "/v1/onboarding/demonstrator-nl";
 
     private static Map<String, Object> validPayload(String kvkNumber) {
         var body = new HashMap<String, Object>();
@@ -159,7 +159,7 @@ class DemonstratorNlOnboardingProviderTest {
     }
 
     /// Regression: the pre-rename path lost its permit block, so the authenticated-by-default policy rejects it before
-    /// routing — intake lives at /v1/onboarding/ctn-nl now.
+    /// routing — intake lives at /v1/onboarding/demonstrator-nl now.
     @Test
     void create_oldDemonstratorPath_noLongerServed_returns401_unauthorized() {
         given().contentType(ContentType.JSON).body(validPayload("70945675")).when().post("/v1/onboarding/ctn").then()

@@ -33,9 +33,9 @@ import io.restassured.http.ContentType;
 class AnonymousIntakeContractTest {
 
     enum Country {
-        NL("/v1/onboarding/ctn-nl", Map.of("kvkNumber", "70145679")),
-        BE("/v1/onboarding/ctn-be", Map.of("enterpriseNumber", "0721456702")),
-        DE("/v1/onboarding/ctn-de",
+        NL("/v1/onboarding/demonstrator-nl", Map.of("kvkNumber", "70145679")),
+        BE("/v1/onboarding/demonstrator-be", Map.of("enterpriseNumber", "0721456702")),
+        DE("/v1/onboarding/demonstrator-de",
                 Map.of("registerCourt", "München", "registerType", "HRB", "registerNumber", "71145"));
 
         final String path;

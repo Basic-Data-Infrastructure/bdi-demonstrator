@@ -38,8 +38,9 @@ class OnboardingRequestOpenApiTest {
     @Test
     void openApi_describesProviderIntakeAndLookupDispatch() {
         given().accept("application/json").when().get(openApiUrl).then().statusCode(200)
-                .body(containsString("/v1/onboarding/ctn-nl")).body(containsString("/v1/onboarding/ctn-de"))
-                .body(containsString("/v1/onboarding/ctn-be")).body(containsString("/v1/onboarding/intake"))
+                .body(containsString("/v1/onboarding/demonstrator-nl"))
+                .body(containsString("/v1/onboarding/demonstrator-de"))
+                .body(containsString("/v1/onboarding/demonstrator-be")).body(containsString("/v1/onboarding/intake"))
                 .body(containsString("/v1/onboarding/edit"));
     }
 
@@ -55,7 +56,7 @@ class OnboardingRequestOpenApiTest {
     @Test
     void openApi_demonstratorDeIntakeOperation_carriesAConcreteFieldOptionsExample() {
         given().accept("application/json").when().get(openApiUrl).then().statusCode(200)
-                .body("paths.'/v1/onboarding/ctn-de'.post.description",
+                .body("paths.'/v1/onboarding/demonstrator-de'.post.description",
                         allOf(containsString("fieldOptions"), containsString("registerCourt"),
                                 containsString("Amtsgericht München")));
     }
@@ -121,8 +122,9 @@ class OnboardingRequestOpenApiTest {
     void openApi_anonymousIntakeBodies_listExactlyTheNarrowedFields() {
         var doc = given().accept("application/json").when().get(openApiUrl).then().statusCode(200).extract()
                 .jsonPath();
-        var expected = Map.of("ctn-nl", Set.of("legalName", "kvkNumber", "applicantEmail", "locale"), "ctn-be",
-                Set.of("legalName", "enterpriseNumber", "applicantEmail", "locale"), "ctn-de",
+        var expected = Map.of("demonstrator-nl", Set.of("legalName", "kvkNumber", "applicantEmail", "locale"),
+                "demonstrator-be",
+                Set.of("legalName", "enterpriseNumber", "applicantEmail", "locale"), "demonstrator-de",
                 Set.of("legalName", "registerCourt", "registerType", "registerNumber", "applicantEmail", "locale"));
         expected.forEach((country, fields) -> {
             String ref = doc

@@ -33,7 +33,7 @@ import io.restassured.http.ContentType;
 public class TermsAndConditionsEvidenceIT {
 
     private static final String ONBOARDING_PATH = "/v1/onboarding-requests";
-    private static final String DEMONSTRATOR_NL_PATH = "/v1/onboarding/ctn-nl";
+    private static final String DEMONSTRATOR_NL_PATH = "/v1/onboarding/demonstrator-nl";
     private static final String TC_PATH = "/v1/terms-and-conditions";
     private static final SchemeUri SCHEME_0106 = new SchemeUri("urn:iso6523:0106");
 
