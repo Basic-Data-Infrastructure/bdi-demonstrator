@@ -66,6 +66,6 @@ class EmailFooterConfiguredIT {
         assertThat(html)
                 .containsPattern("<a[^>]+href=\"" + Pattern.quote(AdminRealmIssuerTestProfile.FOOTER_CONTACT_URL)
                         + "\"[^>]*>\\s*Contact the register team");
-        assertThat(html).contains("Connected Trade Network &middot; " + AdminRealmIssuerTestProfile.FOOTER_ADDRESS);
+        assertThat(html).contains("Basic Data Infrastructure &middot; " + AdminRealmIssuerTestProfile.FOOTER_ADDRESS);
     }
 }

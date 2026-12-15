@@ -19,8 +19,34 @@
 /* The design tokens, the one file both portals import too. */
 @import "../../../bdi-core/portal-shared/src/theme/tokens.css";
 
+/* The BDI Demonstrator Association brand, the same values as the portals' theme/brand.css: Poppins
+   and the bright BDI blue on the Participant Realm (bdi-participant), and on the Admin Realm
+   (bdi-admin, `html.bdiAdmin`, set by Template.tsx) the deep BDI navy page with a steel-blue accent,
+   like the admin portal's sidebar. `html:root` outranks the `:root` the tokens are declared on. */
+html:root {
+    --font-sans: "Poppins", system-ui, sans-serif;
+
+    --color-accent: #1677ad;
+    --color-accent-soft: #eff5f9;
+    --color-accent-ring: rgba(22, 119, 173, 0.08);
+    --color-accent-dark: #12628e;
+    --color-accent-raised: #0f4f72;
+}
+
+html.bdiAdmin:root {
+    --color-accent: #2c6e91;
+    --color-accent-soft: #f0f5f7;
+    --color-accent-ring: rgba(44, 110, 145, 0.08);
+    --color-accent-dark: #245a77;
+    --color-accent-raised: #1d4960;
+
+    --color-sidebar: #001d2c;
+    --color-sidebar-ink: #a3b4c0;
+    --color-sidebar-ink-active: #f4f5f8;
+}
+
 /* PatternFly and Keycloak's login.css carry their own font stack; point it at ours so every
-   element they style (passkey lists, provider buttons) renders in IBM Plex too. */
+   element they style (passkey lists, provider buttons) renders in Poppins too. */
 :root {
     --pf-global--FontFamily--sans-serif: var(--font-sans);
     --pf-global--FontFamily--heading--sans-serif: var(--font-sans);
@@ -37,6 +63,12 @@ html body.oauth {
     @apply bg-canvas bg-none font-sans text-ink;
 }
 
+/* The Admin Realm's page is the admin portal's navy; the card on it stays white. */
+html.bdiAdmin body.kcBodyClass,
+html.bdiAdmin body.oauth {
+    @apply bg-sidebar;
+}
+
 /* Every rule below is scoped under `#asr-login`, the id on Template.tsx's outer div. PatternFly
    and Bootstrap style the same elements with class selectors that are as specific as ours or
    more (`.pf-c-button.pf-m-block`, `.pf-c-form-control`, `.login-pf a:hover`), and whichever
@@ -49,19 +81,15 @@ html body.oauth {
         @apply flex min-h-screen flex-col items-center justify-start px-4 py-12;
     }
 
-    /* Brand row above the card (Template.tsx): accent diamond, register wordmark and, on the
-       Admin Realm, an amber diamond and the admin badge. As wide as the card; the language menu
-       sits on its right. */
+    /* Brand row above the card (Template.tsx): the BDI mark, the association wordmark and, on the
+       Admin Realm, the admin badge on the navy page. As wide as the card; the language menu sits
+       on its right. */
     .asrBrand {
         @apply mb-6 flex w-full max-w-105 items-center gap-2;
     }
 
-    .asrBrandDiamond {
-        @apply size-4 shrink-0 rotate-45 rounded-mark bg-accent;
-    }
-
-    .asrBrandDiamondAdmin {
-        @apply bg-status-review;
+    .asrBrandMark {
+        @apply size-6 shrink-0;
     }
 
     .asrBrandName {
@@ -69,13 +97,30 @@ html body.oauth {
     }
 
     .asrAdminBadge {
-        @apply ml-1 rounded-pill border border-status-review/35 bg-status-review-soft px-2 py-0.5 text-hint font-semibold tracking-wider text-status-review uppercase;
+        @apply ml-1 rounded-pill bg-accent px-2 py-0.5 text-hint font-semibold tracking-wider text-surface uppercase;
     }
 
     .asrFooter {
         @apply m-0 mt-5.5 text-center text-note text-ink-muted;
     }
+}
 
+/* On the navy Admin Realm page, the text that sits on the page itself rather than on the card. */
+html.bdiAdmin #asr-login {
+    .asrBrandName {
+        @apply text-sidebar-ink-active;
+    }
+
+    .asrFooter {
+        @apply text-sidebar-ink;
+    }
+
+    #kc-current-locale-link {
+        @apply text-sidebar-ink;
+    }
+}
+
+#asr-login {
     .kcFormCardClass {
         @apply m-0 w-full max-w-105 rounded-card border border-line bg-surface p-(--card-padding) shadow-none;
     }

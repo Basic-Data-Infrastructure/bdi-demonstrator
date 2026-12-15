@@ -646,7 +646,7 @@ check_mail_from() { # $1: label; $2: render file; $3: expected address; $4: expe
     fail "$1: sender renders as '$name' <$address>, expected '$4' <$3>"
   fi
 }
-check_mail_from "preview" "$WORK/preview-operator.yaml" "noreply@demonstrator.bdinetwork.org" "Connected Trade Network"
+check_mail_from "preview" "$WORK/preview-operator.yaml" "noreply@demonstrator.bdinetwork.org" "BDI Demonstrator Association"
 printf 'mailFrom: "Example Mail <sender@example.org>"\n' >"$WORK/mail-from-values.yaml"
 EXTRA_VALUES="$WORK/mail-from-values.yaml" render preview >"$WORK/mail-from.yaml"
 check_mail_from "mailFrom override" "$WORK/mail-from.yaml" "sender@example.org" "Example Mail"

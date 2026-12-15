@@ -36,14 +36,14 @@ class EmailBrandingE2EIT {
     @Test
     void sendBrandedEmail_rendersCorrectlyInMailpit_EN() throws InterruptedException {
         assertThat(emailProvider).isNotNull();
-        verifyBranding(Locale.ENGLISH, "en", "Association register", "Dear John Doe,",
+        verifyBranding(Locale.ENGLISH, "en", "BDI Demonstrator Association", "Dear John Doe,",
                 "You received this email because you submitted an application for Acme Corp.");
     }
 
     @Test
     void sendBrandedEmail_rendersCorrectlyInMailpit_NL() throws InterruptedException {
         assertThat(emailProvider).isNotNull();
-        verifyBranding(new Locale("nl"), "nl", "Associatieregister", "Beste John Doe,",
+        verifyBranding(new Locale("nl"), "nl", "BDI Demonstrator Association", "Beste John Doe,",
                 "U ontvangt deze e-mail omdat u een aanvraag voor Acme Corp heeft ingediend.");
     }
 

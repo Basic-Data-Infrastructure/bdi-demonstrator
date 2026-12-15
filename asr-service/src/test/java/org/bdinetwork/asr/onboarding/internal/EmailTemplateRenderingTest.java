@@ -92,7 +92,7 @@ class EmailTemplateRenderingTest {
         assertThatResultHasBrandedLayout(result);
         assertThat(result).contains("Dear John Doe,");
         assertThat(result)
-                .contains("Acme Corp is now an active participant in the association register.");
+                .contains("Acme Corp is now an active participant in the BDI Demonstrator Association.");
     }
 
     @Test
@@ -109,7 +109,7 @@ class EmailTemplateRenderingTest {
         assertThat(resultWithNote).contains("Dear John Doe,");
         assertThat(resultWithNote)
                 .contains(
-                        "The application for Acme Corp did not meet the acceptance criteria for the association register.");
+                        "The application for Acme Corp did not meet the acceptance criteria for the BDI Demonstrator Association.");
         assertThat(elementContent(resultWithNote, "data-email-reviewer-reason")).contains("Invalid documents.");
 
         // Without note
@@ -272,9 +272,9 @@ class EmailTemplateRenderingTest {
     /// applicant that a code follows, so the second mail is expected.
     @ParameterizedTest
     @CsvSource(delimiter = '|', value = {
-            "en|You have been invited to the Association register. Activate your account to get started.|Invited|You have been invited to register|Dear Petra de Vries,|An administrator has added Rotterdam Trade B.V. to the Association register so you can take part.|Activate your account, set a password and complete your registration as a participant.|we send you a one-time access code by email|Activate account|You received this email because an administrator added Rotterdam Trade B.V. to the Association register.",
-            "nl|U bent uitgenodigd voor het associatieregister. Activeer uw account om te beginnen.|Uitgenodigd|U bent uitgenodigd om u te registreren|Beste Petra de Vries,|Een beheerder heeft Rotterdam Trade B.V. toegevoegd aan het associatieregister, zodat u kunt deelnemen.|Activeer uw account, stel een wachtwoord in en rond uw registratie als deelnemer af.|een eenmalige toegangscode|Account activeren|U ontvangt deze e-mail omdat een beheerder Rotterdam Trade B.V. heeft toegevoegd aan het associatieregister.",
-            "de|Sie wurden zum Assoziationsregister eingeladen. Aktivieren Sie Ihr Konto, um zu beginnen.|Eingeladen|Sie wurden zur Registrierung eingeladen|Guten Tag Petra de Vries,|Ein Administrator hat Rotterdam Trade B.V. zum Assoziationsregister hinzugef\u00fcgt, damit Sie teilnehmen k\u00f6nnen.|Aktivieren Sie Ihr Konto, legen Sie ein Passwort fest und schlie\u00dfen Sie Ihre Registrierung als Teilnehmer ab.|einen einmaligen Zugangscode|Konto aktivieren|Sie erhalten diese E-Mail, weil ein Administrator Rotterdam Trade B.V. zum Assoziationsregister hinzugef\u00fcgt hat." })
+            "en|You have been invited to the BDI Demonstrator Association. Activate your account to get started.|Invited|You have been invited to register|Dear Petra de Vries,|An administrator has added Rotterdam Trade B.V. to the BDI Demonstrator Association so you can take part.|Activate your account, set a password and complete your registration as a participant.|we send you a one-time access code by email|Activate account|You received this email because an administrator added Rotterdam Trade B.V. to the BDI Demonstrator Association.",
+            "nl|U bent uitgenodigd voor de BDI Demonstrator Association. Activeer uw account om te beginnen.|Uitgenodigd|U bent uitgenodigd om u te registreren|Beste Petra de Vries,|Een beheerder heeft Rotterdam Trade B.V. toegevoegd aan de BDI Demonstrator Association, zodat u kunt deelnemen.|Activeer uw account, stel een wachtwoord in en rond uw registratie als deelnemer af.|een eenmalige toegangscode|Account activeren|U ontvangt deze e-mail omdat een beheerder Rotterdam Trade B.V. heeft toegevoegd aan de BDI Demonstrator Association.",
+            "de|Sie wurden zur BDI Demonstrator Association eingeladen. Aktivieren Sie Ihr Konto, um zu beginnen.|Eingeladen|Sie wurden zur Registrierung eingeladen|Guten Tag Petra de Vries,|Ein Administrator hat Rotterdam Trade B.V. zur BDI Demonstrator Association hinzugef\u00fcgt, damit Sie teilnehmen k\u00f6nnen.|Aktivieren Sie Ihr Konto, legen Sie ein Passwort fest und schlie\u00dfen Sie Ihre Registrierung als Teilnehmer ab.|einen einmaligen Zugangscode|Konto aktivieren|Sie erhalten diese E-Mail, weil ein Administrator Rotterdam Trade B.V. zur BDI Demonstrator Association hinzugef\u00fcgt hat." })
     void invitation_portsTheInvitationCopyAndAnnouncesTheAccessCode(
             String tag,
             String preheader,
@@ -302,9 +302,9 @@ class EmailTemplateRenderingTest {
     /// automated-message line rather than naming nobody.
     @ParameterizedTest
     @CsvSource(delimiter = '|', value = {
-            "en|An administrator has started an application for your organisation in the Association register.",
-            "nl|Een beheerder heeft een aanvraag voor uw organisatie gestart in het associatieregister.",
-            "de|Ein Administrator hat einen Antrag f\u00fcr Ihre Organisation im Assoziationsregister gestartet." })
+            "en|An administrator has started an application for your organisation in the BDI Demonstrator Association.",
+            "nl|Een beheerder heeft een aanvraag voor uw organisatie gestart in de BDI Demonstrator Association.",
+            "de|Ein Administrator hat einen Antrag f\u00fcr Ihre Organisation in der BDI Demonstrator Association gestartet." })
     void invitation_withoutAnOrganisation_rendersTheNoOrganisationSentence(String tag, String sentence) {
         String automated = ResourceBundle.getBundle("messages.msg", Locale.forLanguageTag(tag))
                 .getString("asrEmailAutomatedMessage");
@@ -317,9 +317,9 @@ class EmailTemplateRenderingTest {
 
     /// The subject an invitation is sent with is the invitation wording the Keycloak theme used, in every language.
     @ParameterizedTest
-    @CsvSource({ "en, You have been invited to register in the association register",
-            "nl, U bent uitgenodigd om u te registreren in het associatieregister",
-            "de, 'Sie wurden eingeladen, sich im Assoziationsregister zu registrieren'" })
+    @CsvSource({ "en, You have been invited to register in the BDI Demonstrator Association",
+            "nl, U bent uitgenodigd om u te registreren in de BDI Demonstrator Association",
+            "de, 'Sie wurden eingeladen, sich in der BDI Demonstrator Association zu registrieren'" })
     void invitation_subjectIsTheInvitationWording(String tag, String subject) {
         assertThat(ResourceBundle.getBundle("messages.msg", Locale.forLanguageTag(tag))
                 .getString(ApplicantInvitationListener.INVITATION_SUBJECT_KEY)).isEqualTo(subject);
@@ -327,7 +327,7 @@ class EmailTemplateRenderingTest {
 
     @Test
     void senderCarriesTheNetworkDisplayName() {
-        assertThat(mailerFrom).isEqualTo("Connected Trade Network <noreply@demonstrator.bdinetwork.org>");
+        assertThat(mailerFrom).isEqualTo("BDI Demonstrator Association <noreply@demonstrator.bdinetwork.org>");
     }
 
     /// DESIGN-FEEDBACK item 69: the suspended and reactivated mails keep the admin's reason and motivation.
@@ -349,7 +349,7 @@ class EmailTemplateRenderingTest {
     /// reviewer or a nudge, green for good news, red for a refusal, grey for sent-back and cancelled.
     @ParameterizedTest
     @CsvSource({ "onboarding-approved, Approved, #17864f", "onboarding-declined, Declined, #c33a2e",
-            "onboarding-sent-back, SentBack, #667085", "onboarding-in-progress, InProgress, #2f3ee0",
+            "onboarding-sent-back, SentBack, #667085", "onboarding-in-progress, InProgress, #1677ad",
             "onboarding-needs-review, NeedsReview, #a86400", "onboarding-cancelled, Cancelled, #667085",
             "onboarding-reminder-activate, SentBack, #a86400", "onboarding-reminder-complete, SentBack, #a86400",
             "participant-suspended, , #a86400", "participant-reactivated, , #17864f" })
@@ -439,9 +439,9 @@ class EmailTemplateRenderingTest {
     /// a gap.
     @ParameterizedTest
     @CsvSource(delimiter = '|', value = {
-            "en|Your organisation is now an active participant in the association register.",
-            "nl|Uw organisatie is nu een actieve deelnemer in het associatieregister.",
-            "de|Ihre Organisation ist jetzt ein aktiver Teilnehmer im Assoziationsregister." })
+            "en|Your organisation is now an active participant in the BDI Demonstrator Association.",
+            "nl|Uw organisatie is nu een actieve deelnemer in de BDI Demonstrator Association.",
+            "de|Ihre Organisation ist jetzt ein aktiver Teilnehmer in der BDI Demonstrator Association." })
     void approvedMail_withoutALegalName_opensWithTheNoNameSentence(String tag, String sentence) {
         for (String legalName : new String[] { null, "   " }) {
             String result = qute.getTemplate("marketplace/email/onboarding-approved.html").instance()
@@ -540,8 +540,8 @@ class EmailTemplateRenderingTest {
     @Test
     void frame_putsAHairlineUnderTheBrandRow() {
         assertThat(Jsoup.parse(renderFrame("onboarding-sent-back", "SentBack"))
-                .select("td[style*=\"border-bottom:1px solid #eceef2\"] > span[style*=\"rotate(45deg)\"]:first-child"))
-                .as("the brand row's hairline cell holding the rotated mark").isNotEmpty();
+                .select("td[style*=\"border-bottom:1px solid #eceef2\"] > span[style*=\"border-radius:13px\"]:first-child"))
+                .as("the brand row's hairline cell holding the BDI mark").isNotEmpty();
     }
 
     /// With no footer setting configured the grey band keeps the network name and the reason line and leaves out every
@@ -550,7 +550,7 @@ class EmailTemplateRenderingTest {
     void frame_footerWithNoSettingsLeavesOutAddressAndLinks() {
         Element band = footerBand(renderFrame("onboarding-sent-back", "SentBack"));
 
-        assertThat(band.text()).contains("Connected Trade Network").contains("You received this email because");
+        assertThat(band.text()).contains("Basic Data Infrastructure").contains("You received this email because");
         assertThat(band.text()).doesNotContain("Privacy statement").doesNotContain("Contact the register team")
                 .doesNotContain("Ezelsveldlaan").doesNotContain("inlandbase").doesNotContain("·");
         assertThat(band.outerHtml()).doesNotContain("Ezelsveldlaan").doesNotContain("inlandbase");
@@ -625,7 +625,8 @@ class EmailTemplateRenderingTest {
                 .setLocale(Locale.ENGLISH).data("locale_tag", "en").data("legalName", null)
                 .data("reason", null).data("motivation", null).render();
 
-        assertThat(result).contains("because you are the contact for your organisation in the association register.");
+        assertThat(result)
+                .contains("because you are the contact for your organisation in the BDI Demonstrator Association.");
     }
 
     /// The internal notification is read by register staff, so a missing name is "an unnamed organisation" and never
@@ -773,7 +774,7 @@ class EmailTemplateRenderingTest {
         assertThat(english.getProperty("email_onboarding_subject_reminder_complete"))
                 .isEqualTo("Reminder: complete your application");
         assertThat(english.getProperty("email_onboarding_subject_invitation"))
-                .isEqualTo("You have been invited to register in the association register");
+                .isEqualTo("You have been invited to register in the BDI Demonstrator Association");
         assertThat(english.getProperty("email_participant_subject_suspended"))
                 .isEqualTo("{legalName} has been suspended");
         assertThat(english.getProperty("email_participant_subject_reactivated"))
@@ -889,8 +890,8 @@ class EmailTemplateRenderingTest {
         assertThat(result).contains("<html lang=\"en\">");
         assertThat(result).contains("background-color:#eef0f5"); // canvas background
         assertThat(result).contains("background-color:#ffffff"); // card background
-        assertThat(result).contains("Association register"); // brand name (from messages.properties)
+        assertThat(result).contains("BDI Demonstrator Association"); // brand name (from messages.properties)
         assertThat(result).contains("You received this email because"); // footer reason (from messages.properties)
-        assertThat(result).contains("Connected Trade Network"); // footer network name
+        assertThat(result).contains("Basic Data Infrastructure"); // footer network name
     }
 }

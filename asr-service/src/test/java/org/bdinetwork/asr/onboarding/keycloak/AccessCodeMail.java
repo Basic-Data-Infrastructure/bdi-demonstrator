@@ -10,10 +10,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 final class AccessCodeMail {
 
     /// The subject of the access-code mail in the default (English) locale, naming the product.
-    static final String SUBJECT = "Your access code for the Association register";
+    static final String SUBJECT = "Your access code for the BDI Demonstrator Association";
 
     /// The product name the English access-code mail body carries.
-    static final String PRODUCT_NAME = "the Association register";
+    static final String PRODUCT_NAME = "the BDI Demonstrator Association";
 
     /// The code line of that mail (`otpBody`/`otpBodyHtml`: "Code: {code}").
     private static final Pattern CODE = Pattern.compile("Code:\\s*(\\d{6})");

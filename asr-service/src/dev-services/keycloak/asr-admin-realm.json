@@ -21,8 +21,8 @@
     "de"
   ],
   "defaultLocale": "en",
-  "loginTheme": "asr-admin",
-  "emailTheme": "asr-admin",
+  "loginTheme": "bdi-admin",
+  "emailTheme": "bdi-admin",
   "accessTokenLifespan": 600,
   "ssoSessionIdleTimeout": 1800,
   "ssoSessionMaxLifespan": 36000,
@@ -185,7 +185,7 @@
     "host": "mailpit",
     "port": "1025",
     "from": "noreply@demonstrator.bdinetwork.org",
-    "fromDisplayName": "Connected Trade Network",
+    "fromDisplayName": "BDI Demonstrator Association",
     "ssl": "false",
     "starttls": "false",
     "auth": "false"

@@ -64,7 +64,7 @@ export const SignInParticipantMobile: Story = {
 
 export const SignInAdmin: Story = {
     name: "Sign in — admin",
-    render: () => <Login kcContext={{ themeName: "asr-admin" }} />
+    render: () => <Login kcContext={{ themeName: "bdi-admin" }} />
 };
 
 export const SignInWithEherkenning: Story = {

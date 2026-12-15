@@ -3,8 +3,8 @@
 # keycloak-config-cli applies this file (TDR-INLANDBASE-0090). Variable values: keycloak/realms/env/<environment>.yaml and the secret store.
 ---
 realm: asr-participant
-loginTheme: keycloakify-starter
-emailTheme: keycloakify-starter
+loginTheme: bdi-participant
+emailTheme: bdi-participant
 displayName: ''
 displayNameHtml: ''
 notBefore: 0

@@ -21,6 +21,6 @@ public class DemonstratorAssociationProvider implements AssociationProvider {
 
     @Override
     public String getFriendlyName() {
-        return "Connected Trade Network";
+        return "BDI Demonstrator Association";
     }
 }

@@ -27,7 +27,8 @@ class CoreRealmTemplatesTest {
     private static final Path REALMS = ModuleFiles.at("../keycloak/core-realms");
     private static final ObjectMapper YAML = new ObjectMapper(new YAMLFactory());
     private static final Pattern ENV_SECRET = Pattern.compile("\\$\\(env:[A-Z0-9_]+\\)");
-    private static final Pattern BRANDING = Pattern.compile("ctn|connected[\\s_-]*trade[\\s_-]*network|keycloakify",
+    private static final Pattern BRANDING = Pattern.compile(
+            "ctn|connected[\\s_-]*trade[\\s_-]*network|keycloakify|bdi[\\s_-]*demonstrator|bdi-(admin|participant)",
             Pattern.CASE_INSENSITIVE);
     private static final Pattern EHERKENNING = Pattern.compile("e[\\s_-]*herkenning|urn:etoegang:",
             Pattern.CASE_INSENSITIVE);
@@ -111,7 +112,7 @@ class CoreRealmTemplatesTest {
         assertThatThrownBy(() -> assertGeneric(realm, "", "mutated"))
                 .isInstanceOf(AssertionError.class).hasMessageContaining("organizations");
         realm.remove("organizations");
-        assertThatThrownBy(() -> assertGeneric(realm, "Connected Trade Network", "mutated"))
+        assertThatThrownBy(() -> assertGeneric(realm, "BDI Demonstrator Association", "mutated"))
                 .isInstanceOf(AssertionError.class).hasMessageContaining("branding");
         assertThatThrownBy(() -> assertGeneric(realm, "CTN login", "mutated"))
                 .isInstanceOf(AssertionError.class).hasMessageContaining("branding");
@@ -161,7 +162,7 @@ class CoreRealmTemplatesTest {
         for (var section : List.of("users", "organizations")) {
             assertThat(realm.has(section)).as("%s in %s", section, file).isFalse();
         }
-        assertThat(BRANDING.matcher(text).find()).as("CTN or Keycloakify branding in %s", file).isFalse();
+        assertThat(BRANDING.matcher(text).find()).as("CTN, demonstrator or Keycloakify branding in %s", file).isFalse();
         assertNoEherkenningMappers(realm, file);
         assertSecretsArePlaceholders(realm, file, false);
     }

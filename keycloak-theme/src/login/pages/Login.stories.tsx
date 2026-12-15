@@ -18,7 +18,7 @@ export const Default: Story = {
 
 /** The Admin Realm's login (ADR-00033): the same page, visibly the administrators' door. */
 export const AdminRealm: Story = {
-    render: () => <KcPageStory kcContext={{ themeName: "asr-admin" }} />
+    render: () => <KcPageStory kcContext={{ themeName: "bdi-admin" }} />
 };
 
 export const WithInvalidCredential: Story = {

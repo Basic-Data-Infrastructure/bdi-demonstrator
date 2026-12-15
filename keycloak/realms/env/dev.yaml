@@ -8,4 +8,4 @@ KEYCLOAK_PUBLIC_HOST: id.dev.preview.demonstrator.bdinetwork.org
 DEMONSTRATOR_ASR_API_HOST: demonstrator-asr-api.asr-dev.svc
 SMTP_HOST: mailpit.mailpit-dev.svc
 ASR_MAIL_FROM_ADDRESS: noreply@demonstrator.bdinetwork.org
-ASR_MAIL_FROM_NAME: Connected Trade Network
+ASR_MAIL_FROM_NAME: BDI Demonstrator Association

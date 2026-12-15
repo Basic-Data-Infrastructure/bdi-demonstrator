@@ -640,7 +640,7 @@ done
 # The sender of every mail the register sends: ASR_MAIL_FROM carries mailFrom, defaulting to the network's.
 tool helm template asr "$CHART_DIR" -f "$CHART_DIR/ci/dev-values.yaml" >"$WORK/mail-from-default.yaml"
 tool helm template asr "$CHART_DIR" -f "$CHART_DIR/ci/dev-values.yaml" --set mailFrom='Example Mail <sender@example.org>' >"$WORK/mail-from-set.yaml"
-for case in default:"Connected Trade Network <noreply@demonstrator.bdinetwork.org>" set:"Example Mail <sender@example.org>"; do
+for case in default:"BDI Demonstrator Association <noreply@demonstrator.bdinetwork.org>" set:"Example Mail <sender@example.org>"; do
   got="$(q "$WORK/mail-from-${case%%:*}.yaml" 'select(.kind == "Deployment" and .metadata.name == "demonstrator-asr-api") | .spec.template.spec.containers[] | select(.name == "demonstrator-asr-api") | .env[] | select(.name == "ASR_MAIL_FROM") | .value')"
   if [[ "$got" == "${case#*:}" ]]; then
     pass "mailFrom ${case%%:*}: ASR_MAIL_FROM is '$got'"

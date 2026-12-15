@@ -87,6 +87,6 @@ class RealmSenderPlaceholderIT {
         assertThat(smtp.path("from").asText()).as("smtpServer.from imported from %s", export)
                 .isEqualTo("noreply@demonstrator.bdinetwork.org");
         assertThat(smtp.path("fromDisplayName").asText()).as("smtpServer.fromDisplayName imported from %s", export)
-                .isEqualTo("Connected Trade Network");
+                .isEqualTo("BDI Demonstrator Association");
     }
 }

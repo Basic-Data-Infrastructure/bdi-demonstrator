@@ -72,7 +72,7 @@ class SmtpEmailProviderIT {
         awaitMailFor(dutch);
         assertThat(headerFor(english, "Subject")).isEqualTo("Acme Corp has been suspended");
         assertThat(headerFor(dutch, "Subject")).isEqualTo("Acme Corp is geheractiveerd");
-        assertThat(headerFor(english, "From.Name")).isEqualTo("Connected Trade Network");
+        assertThat(headerFor(english, "From.Name")).isEqualTo("BDI Demonstrator Association");
     }
 
     /// The suspend and reactivate mails render subject and body in German for a German recipient.
@@ -164,7 +164,7 @@ class SmtpEmailProviderIT {
         assertThat(body).contains("Your organisation has been reactivated")
                 .contains("lifted the suspension of your organisation.")
                 .contains(
-                        "You received this email because you are the contact for your organisation in the association register.")
+                        "You received this email because you are the contact for your organisation in the BDI Demonstrator Association.")
                 .doesNotContain("null").doesNotContain("of  ").doesNotContain("  has");
     }
 

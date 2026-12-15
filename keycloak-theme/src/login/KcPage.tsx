@@ -4,11 +4,13 @@ import type { KcContext } from "./KcContext";
 import { useI18n } from "./i18n";
 import DefaultPage from "keycloakify/login/DefaultPage";
 import Template from "./Template";
-// IBM Plex Sans and Mono, self-hosted like the portals (main.css); the Sans weights the theme
-// uses, and the Mono weights the portals load, so `--font-mono` resolves to Plex Mono here too.
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/500.css";
-import "@fontsource/ibm-plex-sans/600.css";
+// Poppins (the BDI brand font) and IBM Plex Mono, self-hosted like the portals (theme/brand.css and
+// main.css); the Poppins weights the theme uses, and the Mono weights the portals load, so
+// `--font-mono` resolves to Plex Mono here too.
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "./main.css";

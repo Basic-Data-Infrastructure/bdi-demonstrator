@@ -44,6 +44,6 @@ class EmailTemplateFooterConfiguredTest {
                 .containsExactly("Privacy statement");
         assertThat(document.select("a[href=\"mailto:team@example.org\"]").eachText())
                 .containsExactly("Contact the register team");
-        assertThat(document.text()).contains("Connected Trade Network · Example Street 1, 1000 AA Example");
+        assertThat(document.text()).contains("Basic Data Infrastructure · Example Street 1, 1000 AA Example");
     }
 }

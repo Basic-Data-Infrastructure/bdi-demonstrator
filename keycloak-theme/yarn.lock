@@ -424,10 +424,10 @@
   resolved "https://registry.npmjs.org/@fontsource/ibm-plex-mono/-/ibm-plex-mono-5.3.0.tgz#1879699d104602d5331e28e103f33c3b1b766b17"
   integrity sha512-eTgnZjZEGk1QtD3ZstF+Vclo2HLAni8YMy34/DxllwZvyz1lR/1RF/xTiAquOBO7MvqBx8D2Ig2WCPMVfdZu7Q==
 
-"@fontsource/ibm-plex-sans@^5.2.5":
-  version "5.3.0"
-  resolved "https://registry.npmjs.org/@fontsource/ibm-plex-sans/-/ibm-plex-sans-5.3.0.tgz#8099950b404e625f65e7bd833bcb84ffe6bcd40c"
-  integrity sha512-CbE4CbbEEZJX860XyUiRpsksXIQR8Rp2XDva2VO53NJox9tVNtusrysd2x5YkUEY3ErQ66W1IiiQL8/wihhw5w==
+"@fontsource/poppins@^5.2.5":
+  version "5.3.1"
+  resolved "https://registry.npmjs.org/@fontsource/poppins/-/poppins-5.3.1.tgz#cadb422cef9c40401b13cb3284dce0a205d43c66"
+  integrity sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A==
 
 "@humanfs/core@^0.19.2":
   version "0.19.2"

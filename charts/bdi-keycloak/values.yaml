@@ -18,7 +18,7 @@ database:
 
 # Sender of every mail Keycloak sends, "Display Name <address>"; the realms' smtpServer.from/fromDisplayName.
 # Same value as the asr chart's mailFrom.
-mailFrom: "Connected Trade Network <noreply@demonstrator.bdinetwork.org>"
+mailFrom: "BDI Demonstrator Association <noreply@demonstrator.bdinetwork.org>"
 
 # Leading segment of every Key Vault key the ExternalSecrets read.
 keyVaultPrefix: dev

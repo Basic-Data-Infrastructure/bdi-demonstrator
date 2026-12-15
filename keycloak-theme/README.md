@@ -1,7 +1,8 @@
-# Provisional home of the Keycloak theme
+# BDI Demonstrator Association Keycloak themes
 
-
-Provisional because it might to be split off into a separate repo.
+One jar, two login and email themes in the BDI Demonstrator Association brand: `bdi-participant` for the
+Participant Realm and `bdi-admin` for the Admin Realm. Both carry the BDI mark and Poppins; the admin theme sits on
+the deep BDI navy with a steel-blue accent and an admin badge, like the admin portal.
 
 Initialized from Keycloakify: `git clone https://github.com/keycloakify/keycloakify-starter` ;
 Removed VCS link back to Keycloakify origin.

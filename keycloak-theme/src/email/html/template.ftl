@@ -6,10 +6,11 @@
 -->
 
 <#--
-  ASR Association-register branded email layout (COMP-257), styled to the portal's
-  "mails" prototype frames: a light card on a muted canvas with the accent-diamond
-  register wordmark, matching the set-password/activation login screen. All styling is
-  inline for mail-client compatibility.
+  BDI Demonstrator Association branded email layout (COMP-257, COMP-2513), styled to the portal's
+  "mails" prototype frames: a light card on a muted canvas with the BDI mark and the association
+  wordmark, matching the set-password/activation login screen. The mark is drawn in CSS, not as an
+  image, because mail clients block SVG and data-URI images. All styling is inline for mail-client
+  compatibility.
 -->
 <#--
   A value a user supplied reaches the inbox as text through asText. Escaping before kcSanitize does not hold:
@@ -25,7 +26,7 @@
 <#-- `preheader` is the hidden inbox-preview line the drop gives every mail. -->
 <#macro emailLayout footer="" preheader="">
 <html lang="${locale}">
-<body style="margin:0; padding:0; background:#eef0f5; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1c1e26;">
+<body style="margin:0; padding:0; background:#eef0f5; font-family:Poppins,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1c1e26;">
   <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#eef0f5;">${preheader}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef0f5; padding:32px 0;">
     <tr>
@@ -33,7 +34,7 @@
         <table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px; width:100%; background:#ffffff; border:1px solid #d9dce5; border-radius:16px; overflow:hidden;">
           <tr>
             <td style="padding:22px 32px; border-bottom:1px solid #eceef2;">
-              <span style="display:inline-block; width:12px; height:12px; background:#2f3ee0; transform:rotate(45deg); vertical-align:middle; margin-right:10px;"></span>
+              <span style="display:inline-block; width:26px; height:26px; border-radius:13px; background:#209bd8; color:#ffffff; font-size:11px; font-weight:700; line-height:26px; text-align:center; vertical-align:middle; margin-right:10px;" aria-hidden="true">bdi</span>
               <span style="font-size:16px; font-weight:700; letter-spacing:-0.01em; vertical-align:middle; color:#1c1e26;">${msg("asrEmailBrandName")}</span>
             </td>
           </tr>

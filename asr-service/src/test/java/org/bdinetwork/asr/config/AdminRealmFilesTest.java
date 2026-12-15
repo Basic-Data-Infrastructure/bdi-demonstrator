@@ -99,9 +99,9 @@ class AdminRealmFilesTest {
     void eachRealm_signsInThroughItsOwnLoginTheme() {
         // One Keycloakify jar builds both (keycloak-theme/vite.config.ts); the admin variant is the visibly
         // different door the ticket asks for.
-        assertThat(read(DEV).get("loginTheme").asText()).isEqualTo("asr-admin");
-        assertThat(read(PREVIEW).get("loginTheme").asText()).isEqualTo("asr-admin");
-        assertThat(read(PARTICIPANT_DEV).get("loginTheme").asText()).isEqualTo("keycloakify-starter");
+        assertThat(read(DEV).get("loginTheme").asText()).isEqualTo("bdi-admin");
+        assertThat(read(PREVIEW).get("loginTheme").asText()).isEqualTo("bdi-admin");
+        assertThat(read(PARTICIPANT_DEV).get("loginTheme").asText()).isEqualTo("bdi-participant");
     }
 
     @EnabledIf("org.bdinetwork.asr.testsupport.DeploymentTree#present")
@@ -303,12 +303,12 @@ class AdminRealmFilesTest {
             assertThat(smtp.path("from").asText()).as("sender placeholder in %s", file)
                     .isEqualTo("${ASR_MAIL_FROM_ADDRESS:noreply@demonstrator.bdinetwork.org}");
             assertThat(smtp.path("fromDisplayName").asText()).as("sender name placeholder in %s", file)
-                    .isEqualTo("${ASR_MAIL_FROM_NAME:Connected Trade Network}");
+                    .isEqualTo("${ASR_MAIL_FROM_NAME:BDI Demonstrator Association}");
         }
         assertThat(rendered(smtp.path("from").asText())).as("rendered sender address in %s", file)
                 .isEqualTo("noreply@demonstrator.bdinetwork.org");
         assertThat(rendered(smtp.path("fromDisplayName").asText())).as("rendered sender name in %s", file)
-                .isEqualTo("Connected Trade Network");
+                .isEqualTo("BDI Demonstrator Association");
     }
 
     /// The kcc realm structure files (TDR-INLANDBASE-0090) and the environment values they are applied with.

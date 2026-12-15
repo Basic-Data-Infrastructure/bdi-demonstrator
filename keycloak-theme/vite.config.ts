@@ -11,10 +11,10 @@ export default defineConfig({
         // (bdi-core/portal-shared/src/theme/tokens.css) instead of keeping a copy of them.
         tailwindcss(),
         keycloakify({
-            // Two login themes in one jar (ADR-00033): the Participant Realm keeps the original
-            // name, the Admin Realm selects "asr-admin". Template.tsx tells them apart by
+            // Two login themes in one jar (ADR-00033): the Participant Realm selects "bdi-participant",
+            // the Admin Realm "bdi-admin". Template.tsx tells them apart by
             // kcContext.themeName, so a demo shows at a glance which portal is signing in.
-            themeName: ["keycloakify-starter", "asr-admin"],
+            themeName: ["bdi-participant", "bdi-admin"],
             accountThemeImplementation: "none",
             keycloakVersion: "26.8.2"
         })

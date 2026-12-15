@@ -15,12 +15,12 @@ const { useI18n, ofTypeI18n } = i18nBuilder
     .withThemeName<ThemeName>()
     .withCustomTranslations({
         en: {
-            asrBrandName: "Association register",
-            asrFooter: "Connected Trade Network · Association register",
+            asrBrandName: "BDI Demonstrator Association",
+            asrFooter: "BDI Demonstrator Association · Basic Data Infrastructure",
             asrAdminBadge: "Administration",
             asrActivateTitle: "Activate your account",
             asrActivateLead:
-                "Choose a password to activate your Association register account. You'll then land straight in your applications.",
+                "Choose a password to activate your BDI Demonstrator Association account. You'll then land straight in your applications.",
             asrLinkExpiredTitle: "This link has expired",
             asrLinkExpiredLead:
                 "For your security this link is only valid for a limited time. Go back to the login page to continue.",
@@ -100,12 +100,12 @@ const { useI18n, ofTypeI18n } = i18nBuilder
                 "WebAuthn is not supported by this browser. Try another one or contact your administrator."
         },
         nl: {
-            asrBrandName: "Associatieregister",
-            asrFooter: "Connected Trade Network · Associatieregister",
+            asrBrandName: "BDI Demonstrator Association",
+            asrFooter: "BDI Demonstrator Association · Basic Data Infrastructure",
             asrAdminBadge: "Beheer",
             asrActivateTitle: "Activeer uw account",
             asrActivateLead:
-                "Kies een wachtwoord om uw account bij het associatieregister te activeren. Daarna komt u direct bij uw aanvragen terecht.",
+                "Kies een wachtwoord om uw account bij de BDI Demonstrator Association te activeren. Daarna komt u direct bij uw aanvragen terecht.",
             asrLinkExpiredTitle: "Deze link is verlopen",
             asrLinkExpiredLead:
                 "Om veiligheidsredenen is deze link beperkte tijd geldig. Ga terug naar de inlogpagina om verder te gaan.",
@@ -185,12 +185,12 @@ const { useI18n, ofTypeI18n } = i18nBuilder
                 "WebAuthn wordt niet ondersteund door deze browser. Probeer een andere browser of neem contact op met uw beheerder."
         },
         de: {
-            asrBrandName: "Assoziationsregister",
-            asrFooter: "Connected Trade Network · Assoziationsregister",
+            asrBrandName: "BDI Demonstrator Association",
+            asrFooter: "BDI Demonstrator Association · Basic Data Infrastructure",
             asrAdminBadge: "Verwaltung",
             asrActivateTitle: "Konto aktivieren",
             asrActivateLead:
-                "Legen Sie ein Passwort fest, um Ihr Assoziationsregister-Konto zu aktivieren. Sie gelangen dann direkt zu Ihren Anwendungen.",
+                "Legen Sie ein Passwort fest, um Ihr Konto bei der BDI Demonstrator Association zu aktivieren. Sie gelangen dann direkt zu Ihren Anwendungen.",
             asrLinkExpiredTitle: "Dieser Link ist abgelaufen",
             asrLinkExpiredLead:
                 "Aus Sicherheitsgründen ist dieser Link nur begrenzte Zeit gültig. Kehren Sie zur Anmeldeseite zurück, um fortzufahren.",

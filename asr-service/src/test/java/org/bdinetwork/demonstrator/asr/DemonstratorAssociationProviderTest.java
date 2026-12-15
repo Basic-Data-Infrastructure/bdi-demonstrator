@@ -20,6 +20,6 @@ class DemonstratorAssociationProviderTest {
     void associationProvider_usesDemonstratorIdentity() {
         assertThat(associationProvider).isInstanceOf(DemonstratorAssociationProvider.class);
         assertThat(associationProvider.getLegalName()).isEqualTo("CTN i.o.");
-        assertThat(associationProvider.getFriendlyName()).isEqualTo("Connected Trade Network");
+        assertThat(associationProvider.getFriendlyName()).isEqualTo("BDI Demonstrator Association");
     }
 }

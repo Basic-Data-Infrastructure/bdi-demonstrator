@@ -8,6 +8,7 @@ import { useInitialize } from "keycloakify/login/Template.useInitialize";
 import type { I18n } from "./i18n";
 import { inPortalOrder } from "./languageOrder";
 import type { KcContext } from "./KcContext";
+import bdiMark from "./assets/bdi-mark.svg";
 
 export default function Template(props: TemplateProps<KcContext, I18n>) {
     const {
@@ -34,8 +35,13 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
 
     const orderedLanguages = inPortalOrder(enabledLanguages);
 
-    // The Admin Realm's variant (ADR-00033): same page, visibly the administrators' door.
-    const isAdminTheme = kcContext.themeName === "asr-admin";
+    // The Admin Realm's variant (ADR-00033): same page, visibly the administrators' door. `bdiAdmin` on
+    // <html> puts the page on the admin portal's navy (main.css).
+    const isAdminTheme = kcContext.themeName === "bdi-admin";
+
+    useEffect(() => {
+        document.documentElement.classList.toggle("bdiAdmin", isAdminTheme);
+    }, [isAdminTheme]);
 
     useEffect(() => {
         document.title = documentTitle ?? msgStr("loginTitle", realm.displayName || realm.name);
@@ -80,12 +86,12 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
     return (
         <div id="asr-login" className={kcClsx("kcLoginClass")}>
             {/* Brand row ABOVE the card, per the auth drop of 2026-08-17 (the login in the
-                portal's visual language, DESIGN-FEEDBACK #1): accent diamond + register
-                wordmark; on the Admin Realm an amber diamond and the admin badge. The language
+                portal's visual language, DESIGN-FEEDBACK #1): the BDI mark + association
+                wordmark; on the Admin Realm the admin badge on the navy page. The language
                 menu sits on the right of this row, as wide as the card, like the portals'
                 public header (PublicShell.vue). */}
             <div className="asrBrand">
-                <span className={clsx("asrBrandDiamond", isAdminTheme && "asrBrandDiamondAdmin")} aria-hidden="true" />
+                <img className="asrBrandMark" src={bdiMark} alt="" aria-hidden="true" data-testid="kc-brand-mark" />
                 <span className="asrBrandName">{msgStr("asrBrandName")}</span>
                 {isAdminTheme && (
                     <span className="asrAdminBadge" data-testid="kc-admin-badge">

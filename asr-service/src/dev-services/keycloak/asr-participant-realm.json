@@ -1,8 +1,8 @@
 {
   "id" : "f048c643-c897-4f00-9339-349dd9b2d4a7",
   "realm" : "asr-participant",
-  "loginTheme" : "keycloakify-starter",
-  "emailTheme" : "keycloakify-starter",
+  "loginTheme" : "bdi-participant",
+  "emailTheme" : "bdi-participant",
   "displayName" : "",
   "displayNameHtml" : "",
   "notBefore" : 0,
@@ -1919,7 +1919,7 @@
     "host" : "mailpit",
     "port" : "1025",
     "from" : "noreply@demonstrator.bdinetwork.org",
-    "fromDisplayName": "Connected Trade Network",
+    "fromDisplayName": "BDI Demonstrator Association",
     "ssl" : "false",
     "starttls" : "false",
     "auth" : "false"

@@ -71,7 +71,7 @@ class InvitedApplicantEmailOtpBrowserE2EIT {
     private static final String NEW_PASSWORD = "Str0ng!Invite-Pw-2026";
 
     /// The subject of the invitation ASR sends, in the default (English) locale.
-    private static final String INVITATION_SUBJECT = "You have been invited to register in the association register";
+    private static final String INVITATION_SUBJECT = "You have been invited to register in the BDI Demonstrator Association";
 
     /// The invitation's call-to-action, as an HTML `href` (its `&` escaped).
     private static final Pattern INVITATION_LINK = Pattern.compile("href=\"([^\"]*/reset-credentials\\?[^\"]*)\"");
@@ -256,10 +256,10 @@ class InvitedApplicantEmailOtpBrowserE2EIT {
     /// renders its pages in: the browser asks for English (`en-US`), the account was invited in `locale`.
     @ParameterizedTest(name = "{0}")
     @CsvSource({
-            "nl, U bent uitgenodigd om u te registreren in het associatieregister, Uw toegangscode voor het associatieregister,"
-                    + " het associatieregister, Verzenden",
-            "de, 'Sie wurden eingeladen, sich im Assoziationsregister zu registrieren', Ihr Zugangscode für das"
-                    + " Assoziationsregister, das Assoziationsregister, Absenden" })
+            "nl, U bent uitgenodigd om u te registreren in de BDI Demonstrator Association, Uw toegangscode voor de BDI Demonstrator Association,"
+                    + " de BDI Demonstrator Association, Verzenden",
+            "de, 'Sie wurden eingeladen, sich in der BDI Demonstrator Association zu registrieren', Ihr Zugangscode für die"
+                    + " BDI Demonstrator Association, die BDI Demonstrator Association, Absenden" })
     void adminInvitation_inApplicantLocale_mailsAndRendersTheAccessCodeStepInIt(
             String locale,
             String invitationSubject,
