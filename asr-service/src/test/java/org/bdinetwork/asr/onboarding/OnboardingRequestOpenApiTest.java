@@ -53,7 +53,7 @@ class OnboardingRequestOpenApiTest {
     /// COMP-866/878: country knowledge is published on the country's own operation. Asserted against the served
     /// document rather than the annotation, which has already drifted from it once.
     @Test
-    void openApi_ctnDeIntakeOperation_carriesAConcreteFieldOptionsExample() {
+    void openApi_demonstratorDeIntakeOperation_carriesAConcreteFieldOptionsExample() {
         given().accept("application/json").when().get(openApiUrl).then().statusCode(200)
                 .body("paths.'/v1/onboarding/ctn-de'.post.description",
                         allOf(containsString("fieldOptions"), containsString("registerCourt"),

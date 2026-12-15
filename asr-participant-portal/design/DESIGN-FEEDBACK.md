@@ -433,10 +433,10 @@ Numbering continues; items 1–29 keep their numbers.
     to Verified only after the approval gate has passed (TDR-CORE-0071). The
     per-scheme identifier checks read that status (TDR-MARKETPLACE-0056), and what breaks
     without the card depends on the intake country's evaluator. In
-    `CtnDeOnboardingEvaluator`, `identifier.euid.verified` is `BLOCKS` on the
+    `DemonstratorDeOnboardingEvaluator`, `identifier.euid.verified` is `BLOCKS` on the
     accept axis and above the evaluator's `ADVISORY` override ceiling, so a
-    German request becomes unapprovable. `CtnBeOnboardingEvaluator` sets
-    `identifier.kbo.verified` to `ADVISORY`, and `CtnNlOnboardingEvaluator`
+    German request becomes unapprovable. `DemonstratorBeOnboardingEvaluator` sets
+    `identifier.kbo.verified` to `ADVISORY`, and `DemonstratorNlOnboardingEvaluator`
     declares no primary identifier-verified check, so Belgian and Dutch
     requests are unaffected. A pass that merges the card into the Decision
     panel's uniform rows, or drops it, therefore silently removes German
@@ -685,8 +685,8 @@ two — so the `(COMP-811)` in the heading is the originating ticket, not a gues
     _Where: prototype `asr-participant-portal/design/public/2026-08-20/public.dc.html`
     (drop 2026-08-20; the same array is in the 2026-08-17 drop
     `asr-participant-portal/design/public/2026-08-17/public.dc.html`); dev side
-    `asr-service/src/main/java/nl/ctn/asr/onboarding/BrisCourtCodes.java` and
-    `asr-service/src/main/resources/nl/ctn/asr/onboarding/bris-court-codes.csv`
+    `asr-service/src/main/java/org/bdinetwork/demonstrator/asr/onboarding/BrisCourtCodes.java` and
+    `asr-service/src/main/resources/org/bdinetwork/demonstrator/asr/onboarding/bris-court-codes.csv`
     (COMP-457, COMP-807). Disposition: **keep — design should absorb it**._
 40. **116 options needs a filter the design does not draw.** The prototype
     draws a plain `Select` whose first option is "Select a court" and whose
@@ -814,9 +814,9 @@ screen.
     tier.
     _Where: prototype `asr-participant-portal/design/admin-portal/2026-08-20/admin-portal.dc.html`
     (`bulkClean`); dev side
-    `asr-service/src/main/java/nl/ctn/asr/onboarding/dto/BulkImportSucceededResp.java`,
-    `asr-service/src/main/java/nl/ctn/asr/onboarding/dto/RowWarningResp.java`,
-    `asr-service/src/main/java/nl/ctn/asr/onboarding/BulkImportService.java`
+    `asr-service/src/main/java/org/bdinetwork/demonstrator/asr/onboarding/dto/BulkImportSucceededResp.java`,
+    `asr-service/src/main/java/org/bdinetwork/demonstrator/asr/onboarding/dto/RowWarningResp.java`,
+    `asr-service/src/main/java/org/bdinetwork/demonstrator/asr/onboarding/BulkImportService.java`
     (`importParsedRows`) and
     `asr-admin-portal/src/main/webui/src/views/admin/BulkUploadPanel.vue` (the
     `import-warnings` block) (COMP-15, COMP-175). Disposition: **keep —

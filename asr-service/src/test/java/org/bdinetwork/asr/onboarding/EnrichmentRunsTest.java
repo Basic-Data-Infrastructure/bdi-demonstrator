@@ -17,8 +17,9 @@ class EnrichmentRunsTest {
     @Test
     void step_sameStepFailedInALaterEnricher_returnsTheFailure() {
         var run = new LatestRun(RunStatus.FAILED, List.of(),
-                List.of(new StepReport("CtnNlSubmissionEnricher", "NlKvkEnricher", StepStatus.OK, null),
-                        new StepReport("CtnNlReviewEnricher", "NlKvkEnricher", StepStatus.FAILED, "register down")));
+                List.of(new StepReport("DemonstratorNlSubmissionEnricher", "NlKvkEnricher", StepStatus.OK, null),
+                        new StepReport("DemonstratorNlReviewEnricher", "NlKvkEnricher", StepStatus.FAILED,
+                                "register down")));
 
         assertThat(run.step("NlKvkEnricher")).map(StepReport::outcome).contains(StepStatus.FAILED);
     }
@@ -26,8 +27,9 @@ class EnrichmentRunsTest {
     @Test
     void step_sameStepTimedOutInALaterEnricher_returnsTheTimeout() {
         var run = new LatestRun(RunStatus.SUCCEEDED, List.of(),
-                List.of(new StepReport("CtnNlSubmissionEnricher", "ViesEnricher", StepStatus.NOTHING_TO_RUN, null),
-                        new StepReport("CtnNlReviewEnricher", "ViesEnricher", StepStatus.TIMED_OUT, null)));
+                List.of(new StepReport("DemonstratorNlSubmissionEnricher", "ViesEnricher", StepStatus.NOTHING_TO_RUN,
+                        null),
+                        new StepReport("DemonstratorNlReviewEnricher", "ViesEnricher", StepStatus.TIMED_OUT, null)));
 
         assertThat(run.step("ViesEnricher")).map(StepReport::outcome).contains(StepStatus.TIMED_OUT);
     }
@@ -35,7 +37,7 @@ class EnrichmentRunsTest {
     @Test
     void step_stepRanOnce_returnsItsReport() {
         var run = new LatestRun(RunStatus.SUCCEEDED, List.of(),
-                List.of(new StepReport("CtnNlReviewEnricher", "NlKvkEnricher", StepStatus.OK, null)));
+                List.of(new StepReport("DemonstratorNlReviewEnricher", "NlKvkEnricher", StepStatus.OK, null)));
 
         assertThat(run.step("NlKvkEnricher")).map(StepReport::outcome).contains(StepStatus.OK);
         assertThat(run.step("ViesEnricher")).isEmpty();

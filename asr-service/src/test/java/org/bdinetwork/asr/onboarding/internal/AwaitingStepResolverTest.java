@@ -15,6 +15,7 @@ import org.bdinetwork.asr.common.SchemeUri;
 import org.bdinetwork.asr.onboarding.CheckOutcome;
 import org.bdinetwork.asr.onboarding.CheckResult;
 import org.bdinetwork.asr.onboarding.entity.OnboardingRequest;
+import org.bdinetwork.demonstrator.asr.onboarding.nl.DemonstratorNlReviewEnricher;
 import org.bdinetwork.marketplace.asr.checks.IdentifierPresentCheck;
 import org.bdinetwork.marketplace.asr.checks.IdentifierVatValidCheck;
 import org.bdinetwork.marketplace.asr.checks.RegisterActiveCheck;
@@ -27,8 +28,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
-
-import nl.ctn.asr.onboarding.nl.CtnNlReviewEnricher;
 
 /// Pins which composed step a `PENDING` check waits for on a Dutch request, and when no composed step can settle it.
 ///
@@ -107,7 +106,7 @@ class AwaitingStepResolverTest {
     }
 
     private AwaitingStepResolver resolver(ListInstance<NlKvkEnricher> kvkInstance) {
-        var review = new CtnNlReviewEnricher(kvkInstance, ListInstance.<GleifEnricher>absent(), vies);
+        var review = new DemonstratorNlReviewEnricher(kvkInstance, ListInstance.<GleifEnricher>absent(), vies);
         return new AwaitingStepResolver(new OnboardingEnrichments(List.of(review)), new DutchAttestationTypes());
     }
 

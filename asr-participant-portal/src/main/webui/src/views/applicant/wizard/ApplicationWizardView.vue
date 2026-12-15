@@ -23,7 +23,7 @@ import {
   writeWizardDraft,
 } from '@/lib/wizardDraftStorage'
 import { useMyRequestsStore } from '@/stores/myRequests'
-import { ctnOnboarding } from '@/data/ctnOnboarding'
+import { demonstratorOnboarding } from '@/data/demonstratorOnboarding'
 import { errorMessage } from '@/lib/errorTranslations'
 import { useAuthStore } from '@/stores/auth'
 import {
@@ -506,7 +506,7 @@ async function onSave() {
   // What the PUT carries, fixed now: the form stays editable while it is in flight.
   const sent = copyOf(form.value)
   const edit = toEditRequest(sent, editCountry.value, { storedIdentifier: storedIdentifier.value })
-  const ok = await store.saveForLater(props.id, (requestId) => ctnOnboarding.editMyOnboardingRequest(requestId, edit))
+  const ok = await store.saveForLater(props.id, (requestId) => demonstratorOnboarding.editMyOnboardingRequest(requestId, edit))
   if (ok) {
     // The server now holds what was sent — no terms, which only Submit signs — and its reloaded
     // identifier. Anything typed during the save is still unsaved, and the flush keeps it mirrored
@@ -573,7 +573,7 @@ async function onSubmit() {
     signedTermsAndConditions: termsAccepted.value,
     storedIdentifier: storedIdentifier.value,
   })
-  const save = (requestId: string) => ctnOnboarding.editMyOnboardingRequest(requestId, edit)
+  const save = (requestId: string) => demonstratorOnboarding.editMyOnboardingRequest(requestId, edit)
   flushDraft()
   const status = current.value?.status
   const ok =

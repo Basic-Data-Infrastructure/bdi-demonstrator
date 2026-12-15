@@ -156,7 +156,7 @@ with a reason. **[IMPL]**
 Reusable checks live in `org.bdinetwork.asr.checks` (e.g. `LeiPresentCheck`, `EuidPresentCheck`,
 `VatPresentCheck`, `RsinPresentCheck`, `RegisterVatValidCheck`, `RegisterNoBlockedWritesCheck`,
 `TermsSignedCheck`, `TermsSignatoryAuthorizedCheck`). Country evaluators live in
-`nl.ctn.asr.onboarding.nl/.be/.de`.
+`org.bdinetwork.demonstrator.asr.onboarding.nl/.be/.de`.
 
 ### 3c. Override mechanism — [IMPL]
 

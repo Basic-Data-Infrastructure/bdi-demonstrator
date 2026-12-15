@@ -500,9 +500,9 @@ class OnboardingEvaluationEndpointTest {
         run.requestId = requestId;
         run.trigger = EnrichmentRunRecord.TriggerKind.MANUAL;
         run.status = EnrichmentRunRecord.Status.FAILED;
-        run.failureReason = "CtnNlReviewEnricher: VIES unavailable";
+        run.failureReason = "DemonstratorNlReviewEnricher: VIES unavailable";
         run.enricherOutcomes = """
-                [{"enricher":"CtnNlReviewEnricher","outcome":"FAILED","failureReason":"VIES unavailable",\
+                [{"enricher":"DemonstratorNlReviewEnricher","outcome":"FAILED","failureReason":"VIES unavailable",\
                 "failedStep":"ViesEnricher","steps":[{"step":"ViesEnricher","outcome":"FAILED",\
                 "failureReason":"VIES unavailable"}]}]""";
         QuarkusTransaction.requiringNew().run(() -> runRecords.persist(run));

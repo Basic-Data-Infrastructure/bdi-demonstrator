@@ -65,7 +65,7 @@ contract, so contract drift is a compile error rather than runtime breakage.
   snapshot is a deliberate, reviewed step — the change is visible in the diff of
   the committed spec.
 - `bdi-core/portal-shared/src/data/api-types.gen.d.ts` and `src/data/ctn-api-types.gen.d.ts` — TypeScript types generated
-  from the two snapshots by `openapi-typescript`; `src/data/ctnOnboarding.ts` is the only reader of the CTN types. It is **generated, never hand-edited** (gitignored),
+  from the two snapshots by `openapi-typescript`; `src/data/demonstratorOnboarding.ts` is the only reader of the CTN types. It is **generated, never hand-edited** (gitignored),
   and regenerated automatically before every `test` and `build` (the `pretest`
   and `prebuild` npm hooks), so `./mvnw verify` always type-checks against fresh
   types.

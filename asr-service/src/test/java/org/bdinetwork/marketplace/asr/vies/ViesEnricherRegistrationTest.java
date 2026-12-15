@@ -14,7 +14,8 @@ import io.quarkus.test.junit.QuarkusTest;
 
 /// VIES is keyless (COMP-195), so — unlike the KVK/CBE credential-gated steps — the [ViesEnricher] is **always**
 /// CDI-discovered as an [EnrichmentStep]; there is no flag to gate it (reshaped by ADR-00030). It is the shared
-/// VAT-validity step both the NL and BE assembled `CtnXxReviewEnricher`s compose into their review-start trigger family.
+/// VAT-validity step both the NL and BE assembled `DemonstratorXxReviewEnricher`s compose into their review-start
+/// trigger family.
 @QuarkusTest
 class ViesEnricherRegistrationTest {
 

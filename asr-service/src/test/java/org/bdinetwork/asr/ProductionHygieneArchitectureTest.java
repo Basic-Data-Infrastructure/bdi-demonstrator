@@ -9,7 +9,7 @@ import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.junit.ArchTests;
 
 /// ArchUnit rules for production-code hygiene and OWASP ASVS 5.0 security compliance.
-@AnalyzeClasses(packages = { "org.bdinetwork", "nl.ctn" }, importOptions = { ImportOption.DoNotIncludeTests.class,
+@AnalyzeClasses(packages = { "org.bdinetwork" }, importOptions = { ImportOption.DoNotIncludeTests.class,
         NotCoreTestFixtures.class })
 public class ProductionHygieneArchitectureTest {
 

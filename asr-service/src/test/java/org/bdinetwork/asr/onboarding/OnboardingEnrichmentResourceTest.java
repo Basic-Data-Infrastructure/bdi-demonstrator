@@ -15,10 +15,10 @@ import io.restassured.http.ContentType;
 
 /// Retirement guard for the generic requestor edit `PUT /v1/onboarding-requests/{id}` (the old `enrich` method): D3
 /// (COMP-287) moved requestor edits to the per-country provider endpoints (`PUT /v1/onboarding/ctn-{nl,de,be}/{id}`, see
-/// the `Ctn*OnboardingProviderTest`s), so the generic PUT no longer exists. An unauthenticated call is still stopped by
-/// the authenticated-by-default policy (401); an authenticated requestor reaches routing and gets 405 Method Not
-/// Allowed, since `{requestId}` now serves GET only. The admin `POST {id}/enrich` (enrichNow) is a different path and is
-/// untouched — covered by the enrichment-run tests.
+/// the `Demonstrator*OnboardingProviderTest`s), so the generic PUT no longer exists. An unauthenticated call is still
+/// stopped by the authenticated-by-default policy (401); an authenticated requestor reaches routing and gets 405 Method
+/// Not Allowed, since `{requestId}` now serves GET only. The admin `POST {id}/enrich` (enrichNow) is a different path
+/// and is untouched — covered by the enrichment-run tests.
 @QuarkusTest
 class OnboardingEnrichmentResourceTest {
 

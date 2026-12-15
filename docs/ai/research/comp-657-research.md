@@ -69,10 +69,10 @@ Checking which checks are actually assigned `BLOCKS_APPROVAL_HARD` today
 (`grep -rn "BLOCKS_APPROVAL_HARD"` across `asr-service/src/main/java`) turns up only
 identifier/register-alias checks — `identifier.available` and the alias-scheme check, in
 `DefaultOnboardingEvaluator.java:44,48` and each country evaluator
-(`CtnNlOnboardingEvaluator.java:88,92`, `CtnBeOnboardingEvaluator.java:71,75`,
-`CtnDeOnboardingEvaluator.java:57,61-62`). None of them are the terms/T&C checks.
+(`DemonstratorNlOnboardingEvaluator.java:88,92`, `DemonstratorBeOnboardingEvaluator.java:71,75`,
+`DemonstratorDeOnboardingEvaluator.java:57,61-62`). None of them are the terms/T&C checks.
 
-For NL specifically (`CtnNlOnboardingEvaluator.java:38-41,108-109`):
+For NL specifically (`DemonstratorNlOnboardingEvaluator.java:38-41,108-109`):
 - `terms.signed` sits at **`BLOCKS_SUBMIT`**, not `BLOCKS_APPROVAL_HARD` — the class Javadoc
   explains why: "accepting the terms is the applicant's own act, and nothing downstream can
   supply it for them." A request with terms not signed cannot be submitted at all, so it

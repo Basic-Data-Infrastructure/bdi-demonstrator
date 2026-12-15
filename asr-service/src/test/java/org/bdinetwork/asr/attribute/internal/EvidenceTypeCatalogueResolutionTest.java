@@ -7,15 +7,14 @@ import org.bdinetwork.asr.attribute.AttestationType;
 import org.bdinetwork.asr.attribute.EvidenceTypeCatalogue;
 import org.bdinetwork.asr.attribute.EvidenceTypes;
 import org.bdinetwork.asr.attribute.entity.OnboardingDecisionAttribute;
+import org.bdinetwork.demonstrator.asr.onboarding.be.DemonstratorBeEvidenceTypeCatalogue;
+import org.bdinetwork.demonstrator.asr.onboarding.de.DemonstratorDeEvidenceTypeCatalogue;
+import org.bdinetwork.demonstrator.asr.onboarding.nl.DemonstratorNlEvidenceTypeCatalogue;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
-
-import nl.ctn.asr.onboarding.be.CtnBeEvidenceTypeCatalogue;
-import nl.ctn.asr.onboarding.de.CtnDeEvidenceTypeCatalogue;
-import nl.ctn.asr.onboarding.nl.CtnNlEvidenceTypeCatalogue;
 
 /// [EvidenceTypeCatalogue] is resolved by Intake Country the same way as
 /// [org.bdinetwork.asr.onboarding.OnboardingEvaluator]: [EvidenceTypeCatalogues] is `@ApplicationScoped` and
@@ -28,9 +27,9 @@ class EvidenceTypeCatalogueResolutionTest {
 
     @Test
     void eachCountryCatalogueSupportsOnlyItsOwnCountry() {
-        var nl = new CtnNlEvidenceTypeCatalogue();
-        var be = new CtnBeEvidenceTypeCatalogue();
-        var de = new CtnDeEvidenceTypeCatalogue();
+        var nl = new DemonstratorNlEvidenceTypeCatalogue();
+        var be = new DemonstratorBeEvidenceTypeCatalogue();
+        var de = new DemonstratorDeEvidenceTypeCatalogue();
 
         assertThat(nl.supports("NL")).isTrue();
         assertThat(nl.supports("BE")).isFalse();
@@ -55,11 +54,11 @@ class EvidenceTypeCatalogueResolutionTest {
 
     @Test
     void nlBeAndDeDeclareDistinguishableRegisterExtractTargets() {
-        var nlTargets = new CtnNlEvidenceTypeCatalogue().declarationsFor(REGISTER_EXTRACT).stream()
+        var nlTargets = new DemonstratorNlEvidenceTypeCatalogue().declarationsFor(REGISTER_EXTRACT).stream()
                 .map(EvidenceTypeCatalogue.AttestationDeclaration::target).toList();
-        var beTargets = new CtnBeEvidenceTypeCatalogue().declarationsFor(REGISTER_EXTRACT).stream()
+        var beTargets = new DemonstratorBeEvidenceTypeCatalogue().declarationsFor(REGISTER_EXTRACT).stream()
                 .map(EvidenceTypeCatalogue.AttestationDeclaration::target).toList();
-        var deTargets = new CtnDeEvidenceTypeCatalogue().declarationsFor(REGISTER_EXTRACT).stream()
+        var deTargets = new DemonstratorDeEvidenceTypeCatalogue().declarationsFor(REGISTER_EXTRACT).stream()
                 .map(EvidenceTypeCatalogue.AttestationDeclaration::target).toList();
 
         assertThat(nlTargets).isNotEmpty().doesNotContainAnyElementsOf(beTargets)
@@ -72,7 +71,7 @@ class EvidenceTypeCatalogueResolutionTest {
     void nlRegisterExtract_declaresNoRsinDerivation() {
         var rsinScheme = new org.bdinetwork.asr.common.SchemeUri("urn:bdi:legal-id:rsin");
 
-        assertThat(new CtnNlEvidenceTypeCatalogue().declarationsFor(REGISTER_EXTRACT))
+        assertThat(new DemonstratorNlEvidenceTypeCatalogue().declarationsFor(REGISTER_EXTRACT))
                 .extracting(EvidenceTypeCatalogue.AttestationDeclaration::target)
                 .doesNotContain(org.bdinetwork.asr.attribute.AttestationTarget.identifierScheme(rsinScheme));
     }
@@ -80,9 +79,9 @@ class EvidenceTypeCatalogueResolutionTest {
     @Test
     void resolverReturnsEachCountrysOwnRegisterExtractDeclarations() {
         var core = new DefaultEvidenceTypeCatalogue();
-        var nl = new CtnNlEvidenceTypeCatalogue();
-        var be = new CtnBeEvidenceTypeCatalogue();
-        var de = new CtnDeEvidenceTypeCatalogue();
+        var nl = new DemonstratorNlEvidenceTypeCatalogue();
+        var be = new DemonstratorBeEvidenceTypeCatalogue();
+        var de = new DemonstratorDeEvidenceTypeCatalogue();
         var resolver = new EvidenceTypeCatalogues(List.of(core, nl, be, de));
 
         // The core default declares nothing for REGISTER_EXTRACT, so the resolved set for each country is exactly
@@ -108,7 +107,8 @@ class EvidenceTypeCatalogueResolutionTest {
             """)
     void signatoryEvidence_declaresSignatoryOnly(String evidenceType, String intakeCountry) {
         var resolver = new EvidenceTypeCatalogues(List.of(new DefaultEvidenceTypeCatalogue(),
-                new CtnNlEvidenceTypeCatalogue(), new CtnBeEvidenceTypeCatalogue(), new CtnDeEvidenceTypeCatalogue()));
+                new DemonstratorNlEvidenceTypeCatalogue(), new DemonstratorBeEvidenceTypeCatalogue(),
+                new DemonstratorDeEvidenceTypeCatalogue()));
 
         var declarations = resolver.declarationsFor(evidenceType, intakeCountry);
 

@@ -10,7 +10,7 @@ grounded-in:
   - asr-frontend/src/main/webui/vite.config.ts, package.json
   - asr-frontend/src/main/webui/src/router/index.ts
   - asr-service .../spi/OnboardingProvider.java, .../onboarding/dto/OnboardingStartResp.java,
-    .../onboarding/rest/OnboardingStartResource.java, .../nl/ctn/asr/onboarding/CtnCountryOnboardingProvider.java
+    .../onboarding/rest/OnboardingStartResource.java, .../nl/ctn/asr/onboarding/DemonstratorCountryOnboardingProvider.java
   - bdi-core/docs/arc42/09-decisions/tdr/TDR-CORE-0109-evolving-to-quarkus-extensions.md
 ---
 
@@ -191,7 +191,7 @@ structurally forecloses the pluggable future; a URL descriptor preserves it.
   route of the provider's wizard entry page, **relative to the frontend's base URL**"*
   (`OnboardingProvider.java`), surfaced as `OnboardingStartResp(String wizardUrl)` with OpenAPI
   example `"wizardUrl": "join-nl.html"` (`OnboardingStartResource.java`). Today's providers
-  (`CtnCountryOnboardingProvider` for NL/DE/BE) just return a constant relative route.
+  (`DemonstratorCountryOnboardingProvider` for NL/DE/BE) just return a constant relative route.
 - The Vue frontend **bakes NL/DE/BE in**: `router/index.ts` hard-codes the routes and even the
   country set — `path: '/register/:country(nl|de|be)'` — with **statically imported** view
   components (`ApplicationWizardView`, etc.). This is the "identifier resolves against baked-in

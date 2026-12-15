@@ -48,7 +48,7 @@ spine and the living-document machinery below.
 1. **Map the code** under `asr-service/src/main/java` (or the subsystem's root).
    Find the seam-bearing parts: SPI interfaces + value types (the contracts),
    their implementors across layers (`org.bdinetwork.asr` core /
-   `org.bdinetwork.marketplace.asr` / `nl.ctn.asr`), state machines, runtime
+   `org.bdinetwork.marketplace.asr` / `org.bdinetwork.demonstrator.asr`), state machines, runtime
    entry points. Grep `implements`, `interface`, `@ApplicationScoped`,
    `@All List`, `@Path`, `transitionTo`.
 2. **For each diagram, derive from its `<!-- derived-from -->` comment.** On a

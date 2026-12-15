@@ -4,7 +4,7 @@ import { i18n } from '@/i18n'
 
 type MessageTree = { [key: string]: string | MessageTree }
 
-const ctnCopy: Record<string, Record<string, string>> = {
+const demonstratorCopy: Record<string, Record<string, string>> = {
   'en-GB': {
     'public.register.marketing.eyebrow': 'Connected Trade Network',
     'public.register.marketing.lead':
@@ -64,10 +64,10 @@ function messageAt(catalog: MessageTree, path: string): string {
 }
 
 describe('participant association locale overrides', () => {
-  it.each(Object.keys(ctnCopy))('%s keeps the existing CTN wording in the participant app', (locale) => {
+  it.each(Object.keys(demonstratorCopy))('%s keeps the existing CTN wording in the participant app', (locale) => {
     const participant = i18n.global.getLocaleMessage(locale) as MessageTree
 
-    for (const [key, expected] of Object.entries(ctnCopy[locale])) {
+    for (const [key, expected] of Object.entries(demonstratorCopy[locale])) {
       expect(messageAt(participant, key), `${locale} CTN override ${key}`).toBe(expected)
     }
   })

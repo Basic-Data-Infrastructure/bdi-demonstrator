@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { onboardingDataSource } from '@/data'
-import { mockCtnOnboarding } from '@/data/ctnOnboarding'
+import { mockDemonstratorOnboarding } from '@/data/demonstratorOnboarding'
 import { ConflictError, ValidationError } from '@/data/api'
 import type { OnboardingStatus } from '@/data'
 import {
@@ -580,7 +580,7 @@ describe('onboarding data seam — applicant owner-scoped reads (mock)', () => {
       (request) => request.status === 'SentBack',
     )!
 
-    await mockCtnOnboarding.editMyOnboardingRequest(changes.id!, {
+    await mockDemonstratorOnboarding.editMyOnboardingRequest(changes.id!, {
       country: 'NL',
       request: {
         legalName: 'Corrected Trade B.V.',
@@ -779,7 +779,7 @@ describe('onboarding data seam — the stub reads a missing signature as the ser
   }
 
   it('reads no signature before submit as MISSING', async () => {
-    const created = await mockCtnOnboarding.createOnboardingRequest({
+    const created = await mockDemonstratorOnboarding.createOnboardingRequest({
       country: 'NL',
       request: {
         legalName: 'Unsigned Ventures B.V.',

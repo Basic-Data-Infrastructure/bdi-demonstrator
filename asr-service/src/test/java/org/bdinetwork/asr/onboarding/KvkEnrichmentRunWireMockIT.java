@@ -18,6 +18,7 @@ import org.bdinetwork.asr.common.SchemeUri;
 import org.bdinetwork.asr.config.Roles;
 import org.bdinetwork.asr.onboarding.entity.OnboardingRequest;
 import org.bdinetwork.asr.testsupport.ModuleFiles;
+import org.bdinetwork.demonstrator.asr.onboarding.ConditionalEnricherGatesOnProfile;
 import org.bdinetwork.marketplace.asr.onboarding.kvk.KvkBasisprofielClient;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 import org.junit.jupiter.api.AfterAll;
@@ -43,7 +44,6 @@ import io.quarkus.rest.client.reactive.QuarkusRestClientBuilder;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
 import io.quarkus.test.security.TestSecurity;
-import nl.ctn.asr.onboarding.ConditionalEnricherGatesOnProfile;
 
 /// The failed and not-found KvK enrichment run, proven over the wire: the **real** KvK REST client talks to a WireMock
 /// server (the stub forwards the two probe numbers to it) and the admin's `GET

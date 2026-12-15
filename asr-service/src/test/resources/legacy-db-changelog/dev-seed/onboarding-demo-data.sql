@@ -352,7 +352,7 @@ values
 
 -- Ready-to-approve demo (a10): the one request whose NL evaluation leaves no
 -- approval blocker standing, so the admin's Approve needs no override and no
--- further data. Under the CtnNlOnboardingEvaluator that takes the following,
+-- further data. Under the DemonstratorNlOnboardingEvaluator that takes the following,
 -- which the rows of this file supply:
 --   identifier.present / address.line1-present -> one identifier, street/house number/postal/city set
 --   identifier.available (BLOCKS_APPROVAL_HARD) -> a KVK number no participant holds
@@ -969,7 +969,7 @@ where r.status = 'Approved' and j.live and r.request_id::text like '%-0000-4000-
 --
 -- The one exception is a04 (Antwerp Freight Analytics), which carries no
 -- signed-terms row at all: `terms.signed` also states `acceptObs=BLOCKS`, and
--- CtnBeOnboardingEvaluator.approvalOverrideCeiling() is raised to
+-- DemonstratorBeOnboardingEvaluator.approvalOverrideCeiling() is raised to
 -- Severity.BLOCKS, so an admin may override that Accept-side block with a reason.
 -- Do not hand a04 a signature; that would delete the test case.
 --

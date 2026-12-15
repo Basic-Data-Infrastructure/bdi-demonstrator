@@ -58,10 +58,11 @@ class CoreRuntimeArtifactBoundaryTest {
     }
 
     @Test
-    void corePackages_areOwnedByTheRuntimeModuleNotTheCtnApplication() {
-        Path ctnSources = ModuleFiles.at("src/main/java/org/bdinetwork/asr");
+    void corePackages_areOwnedByTheRuntimeModuleNotTheDemonstratorApplication() {
+        Path demonstratorSources = ModuleFiles.at("src/main/java/org/bdinetwork/asr");
         for (String packageName : CORE_PACKAGES) {
-            assertThat(ctnSources.resolve(packageName)).as("CTN application must not own core package %s", packageName)
+            assertThat(demonstratorSources.resolve(packageName))
+                    .as("CTN application must not own core package %s", packageName)
                     .doesNotExist();
         }
     }

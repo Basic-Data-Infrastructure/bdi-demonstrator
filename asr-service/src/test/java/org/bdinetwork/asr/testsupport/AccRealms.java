@@ -16,9 +16,9 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 
 /// The difference between preview's realm imports and acc's copies of them (TDR-INLANDBASE-0023): acc carries no demo
 /// data, so its participant realm has no personae, seeded organizations or demo systems, only the real CTN members of
-/// [#CTN_MEMBERS] and brokers the real eHerkenning ([#REAL_EHERKENNING_ISSUER]) in place of preview's simulator, with
-/// that broker's own claim names ([#EHERKENNING_SESSION_NOTES]), its admin realm's one administrator signs in with a
-/// password from Key Vault, and neither realm pins keys.
+/// [#DEMONSTRATOR_MEMBERS] and brokers the real eHerkenning ([#REAL_EHERKENNING_ISSUER]) in place of preview's
+/// simulator, with that broker's own claim names ([#EHERKENNING_SESSION_NOTES]), its admin realm's one administrator
+/// signs in with a password from Key Vault, and neither realm pins keys.
 ///
 /// @apiNote The environment-copy tests derive acc's expected realm from preview's through this class, so any other
 ///          divergence still fails them.
@@ -73,7 +73,7 @@ public final class AccRealms {
 
     /// The users and organizations of acc's CTN members seed, which acc's participant realm carries in place of
     /// preview's personae and organizations.
-    public static final Path CTN_MEMBERS = ModuleFiles
+    public static final Path DEMONSTRATOR_MEMBERS = ModuleFiles
             .at("../infrastructure/azure-cluster/envs/acc/keycloak/ctn-members.json");
 
     private AccRealms() {
@@ -95,10 +95,10 @@ public final class AccRealms {
         ObjectNode realm = previewRealm.deepCopy();
         realm.set("clients", filtered(realm.get("clients"),
                 client -> !client.path("clientId").asText().startsWith(DEMO_SYSTEM_CLIENT_PREFIX)));
-        JsonNode ctnMembers = ctnMembers();
+        JsonNode demonstratorMembers = demonstratorMembers();
         realm.set("users", filtered(realm.get("users"), AccRealms::isNonDemoServiceAccount).addAll(
-                (ArrayNode) ctnMembers.get("users")));
-        realm.set("organizations", ctnMembers.get("organizations").deepCopy());
+                (ArrayNode) demonstratorMembers.get("users")));
+        realm.set("organizations", demonstratorMembers.get("organizations").deepCopy());
         JsonNode accRealm = read(PARTICIPANT_REALM);
         realm.set("identityProviders", accRealm.get("identityProviders").deepCopy());
         realm.set("identityProviderMappers", accRealm.get("identityProviderMappers").deepCopy());
@@ -138,9 +138,9 @@ public final class AccRealms {
         throw new IllegalStateException("acc's " + STEP_UP_CLIENT + " has no mapper " + name);
     }
 
-    /// Returns [#CTN_MEMBERS] as read.
-    public static JsonNode ctnMembers() {
-        return read(CTN_MEMBERS);
+    /// Returns [#DEMONSTRATOR_MEMBERS] as read.
+    public static JsonNode demonstratorMembers() {
+        return read(DEMONSTRATOR_MEMBERS);
     }
 
     private static JsonNode read(Path file) {

@@ -44,7 +44,7 @@ class CoreSpiArtifactBoundaryTest {
     }
 
     @Test
-    void selectedContracts_areNotOwnedByTheCtnApplicationSourceTree() {
+    void selectedContracts_areNotOwnedByTheDemonstratorApplicationSourceTree() {
         for (String sourcePath : List.of(
                 "org/bdinetwork/asr/common/AssociationProvider.java",
                 "org/bdinetwork/asr/attribute/EvidenceVerificationProvider.java",

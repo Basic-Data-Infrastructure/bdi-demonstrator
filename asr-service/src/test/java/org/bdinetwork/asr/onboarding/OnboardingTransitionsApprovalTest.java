@@ -25,7 +25,8 @@ import io.quarkus.test.junit.QuarkusTest;
 /// computed Evaluation has a not-good check above `ADVISORY`. A country without its own evaluator falls to the core
 /// Default Evaluator, whose `register.manual-judgement` check is `AWAITING_JUDGEMENT` at `acceptObs=BLOCKS` — so it
 /// blocks approval until the admin overrides it (a later ticket). An NL request with an address **and a verified
-/// identifier** is judged by the [nl.ctn.asr.onboarding.nl.CtnNlOnboardingEvaluator], whose only checks above `ADVISORY`
+/// identifier** is judged by the
+/// [org.bdinetwork.demonstrator.asr.onboarding.nl.DemonstratorNlOnboardingEvaluator], whose only checks above `ADVISORY`
 /// (`identifier.available`, `identifier.verified`) are then satisfied — its `terms.*` placeholders sit at `ADVISORY`
 /// until COMP-176 — so approve proceeds. The real evaluator beans are discovered via CDI.
 @QuarkusTest

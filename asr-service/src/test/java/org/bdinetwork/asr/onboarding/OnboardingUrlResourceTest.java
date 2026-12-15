@@ -3,6 +3,7 @@ package org.bdinetwork.asr.onboarding;
 import java.util.List;
 
 import org.bdinetwork.asr.config.Roles;
+import org.bdinetwork.demonstrator.asr.onboarding.BrisCourtCodes;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
@@ -19,7 +20,6 @@ import static org.hamcrest.Matchers.startsWith;
 
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.security.TestSecurity;
-import nl.ctn.asr.onboarding.BrisCourtCodes;
 
 /// Tests the two country-dispatching route lookups of
 /// [org.bdinetwork.asr.onboarding.rest.OnboardingUrlResource] (D1/COMP-285): the anonymous `GET /v1/onboarding/intake`
@@ -40,7 +40,7 @@ class OnboardingUrlResourceTest {
     private static final String EDIT_PATH = "/v1/onboarding/edit";
 
     @Test
-    void intake_countryNl_returnsCtnNlEntryUrl() {
+    void intake_countryNl_returnsDemonstratorNlEntryUrl() {
         given().queryParam("country", "NL").when().get(INTAKE_PATH).then().statusCode(200).body("entryUrl",
                 is("/register/nl"));
     }
@@ -51,13 +51,13 @@ class OnboardingUrlResourceTest {
     }
 
     @Test
-    void intake_countryDe_returnsCtnDeEntryUrl() {
+    void intake_countryDe_returnsDemonstratorDeEntryUrl() {
         given().queryParam("country", "DE").when().get(INTAKE_PATH).then().statusCode(200).body("entryUrl",
                 is("/register/de"));
     }
 
     @Test
-    void intake_countryBe_returnsCtnBeEntryUrl() {
+    void intake_countryBe_returnsDemonstratorBeEntryUrl() {
         given().queryParam("country", "BE").when().get(INTAKE_PATH).then().statusCode(200).body("entryUrl",
                 is("/register/be"));
     }

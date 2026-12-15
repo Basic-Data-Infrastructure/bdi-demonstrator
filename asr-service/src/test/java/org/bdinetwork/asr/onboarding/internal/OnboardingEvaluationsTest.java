@@ -24,6 +24,7 @@ import org.bdinetwork.asr.onboarding.OnboardingEvaluator;
 import org.bdinetwork.asr.onboarding.OnboardingRequirement;
 import org.bdinetwork.asr.onboarding.Severity;
 import org.bdinetwork.asr.onboarding.entity.OnboardingRequest;
+import org.bdinetwork.demonstrator.asr.onboarding.nl.DemonstratorNlReviewEnricher;
 import org.bdinetwork.marketplace.asr.checks.RegisterActiveCheck;
 import org.bdinetwork.marketplace.asr.onboarding.gleif.GleifEnricher;
 import org.bdinetwork.marketplace.asr.onboarding.kvk.NlKvkEnricher;
@@ -33,8 +34,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
-
-import nl.ctn.asr.onboarding.nl.CtnNlReviewEnricher;
 
 /// Plain unit test of the core evaluator resolution (COMP-303). Core ships no floor evaluator, so a request whose
 /// Intake Country no discovered evaluator supports must **fail open** to an empty [Evaluation] — no requirements,
@@ -58,7 +57,8 @@ class OnboardingEvaluationsTest {
     @Test
     void evaluateForReview_awaitedStepFailedOnLatestRun_carriesTheFailureAndStaysPending() {
         var runs = EnrichmentRunsStub.runWithSteps(RunStatus.FAILED,
-                new StepReport("CtnNlReviewEnricher", "NlKvkEnricher", StepStatus.FAILED, "register unavailable"));
+                new StepReport("DemonstratorNlReviewEnricher", "NlKvkEnricher", StepStatus.FAILED,
+                        "register unavailable"));
 
         var result = pendingRegisterCheckAgainst(runs);
 
@@ -71,7 +71,7 @@ class OnboardingEvaluationsTest {
     @Test
     void evaluateForReview_awaitedStepTimedOutOnLatestRun_carriesTheTimeout() {
         var runs = EnrichmentRunsStub.runWithSteps(RunStatus.SUCCEEDED,
-                new StepReport("CtnNlReviewEnricher", "NlKvkEnricher", StepStatus.TIMED_OUT, null));
+                new StepReport("DemonstratorNlReviewEnricher", "NlKvkEnricher", StepStatus.TIMED_OUT, null));
 
         var result = pendingRegisterCheckAgainst(runs);
 
@@ -83,7 +83,7 @@ class OnboardingEvaluationsTest {
     @Test
     void evaluateForReview_awaitedStepFoundNothingOnLatestRun_carriesNoFailure() {
         var runs = EnrichmentRunsStub.runWithSteps(RunStatus.SUCCEEDED,
-                new StepReport("CtnNlReviewEnricher", "NlKvkEnricher", StepStatus.NOTHING_TO_RUN, null));
+                new StepReport("DemonstratorNlReviewEnricher", "NlKvkEnricher", StepStatus.NOTHING_TO_RUN, null));
 
         assertThat(pendingRegisterCheckAgainst(runs).awaitingStepOutcome()).isNull();
     }
@@ -94,7 +94,8 @@ class OnboardingEvaluationsTest {
     void evaluate_awaitedStepFailedOnLatestRun_namesTheStepWithoutReadingTheRun() {
         var reads = new AtomicInteger();
         var failed = EnrichmentRunsStub.runWithSteps(RunStatus.FAILED,
-                new StepReport("CtnNlReviewEnricher", "NlKvkEnricher", StepStatus.FAILED, "register unavailable"));
+                new StepReport("DemonstratorNlReviewEnricher", "NlKvkEnricher", StepStatus.FAILED,
+                        "register unavailable"));
         EnrichmentRuns counting = requestId -> {
             reads.incrementAndGet();
             return failed.latestFor(requestId);
@@ -117,7 +118,7 @@ class OnboardingEvaluationsTest {
     private static OnboardingEvaluations dutchEvaluationsOver(EnrichmentRuns runs) {
         var kvk = new NlKvkEnricher(null, null, null, null);
         var vies = new ViesEnricher(null, Optional.empty(), Optional.empty(), 1, Duration.ZERO, null, null);
-        var review = new CtnNlReviewEnricher(ListInstance.of(kvk), ListInstance.<GleifEnricher>absent(), vies);
+        var review = new DemonstratorNlReviewEnricher(ListInstance.of(kvk), ListInstance.<GleifEnricher>absent(), vies);
         var awaitingSteps = new AwaitingStepResolver(new OnboardingEnrichments(List.of(review)),
                 new DutchAttestationTypes());
         var registerActive = new OnboardingRequirement(new RegisterActiveCheck(RegisterExtractsStub.noExtract()),

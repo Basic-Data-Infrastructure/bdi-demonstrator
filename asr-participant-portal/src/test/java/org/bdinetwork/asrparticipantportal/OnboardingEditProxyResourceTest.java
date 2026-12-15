@@ -52,7 +52,7 @@ class OnboardingEditProxyResourceTest {
     @TestSecurity(user = "req", roles = "requestor")
     @OidcSecurity(claims = @Claim(key = "email", value = "requester@inlandbase.com"))
     @DisplayName("authenticated PUT ctn-nl edit relays to asr-service with the session bearer")
-    void editCtnNl_relaysWithBearer() {
+    void editDemonstratorNl_relaysWithBearer() {
         given().header("X-Requested-With", "JavaScript")
                 .contentType("application/json").body("{}")
                 .when().put("/api/v1/onboarding/ctn-nl/" + REQUEST_ID)
@@ -67,7 +67,7 @@ class OnboardingEditProxyResourceTest {
     @TestSecurity(user = "req", roles = "requestor")
     @OidcSecurity(claims = @Claim(key = "email", value = "requester@inlandbase.com"))
     @DisplayName("authenticated PUT ctn-de edit relays to asr-service with the session bearer")
-    void editCtnDe_relaysWithBearer() {
+    void editDemonstratorDe_relaysWithBearer() {
         given().header("X-Requested-With", "JavaScript")
                 .contentType("application/json").body("{}")
                 .when().put("/api/v1/onboarding/ctn-de/" + REQUEST_ID)
@@ -81,7 +81,7 @@ class OnboardingEditProxyResourceTest {
     @TestSecurity(user = "req", roles = "requestor")
     @OidcSecurity(claims = @Claim(key = "email", value = "requester@inlandbase.com"))
     @DisplayName("authenticated PUT ctn-be edit relays to asr-service with the session bearer")
-    void editCtnBe_relaysWithBearer() {
+    void editDemonstratorBe_relaysWithBearer() {
         given().header("X-Requested-With", "JavaScript")
                 .contentType("application/json").body("{}")
                 .when().put("/api/v1/onboarding/ctn-be/" + REQUEST_ID)
@@ -102,7 +102,7 @@ class OnboardingEditProxyResourceTest {
 
     @Test
     @DisplayName("anonymous PUT ctn-nl edit is challenged (401), never relayed token-free")
-    void editCtnNl_anonymous_isUnauthorized() {
+    void editDemonstratorNl_anonymous_isUnauthorized() {
         given().header("X-Requested-With", "JavaScript")
                 .contentType("application/json").body("{}")
                 .when().put("/api/v1/onboarding/ctn-nl/" + REQUEST_ID)

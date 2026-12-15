@@ -10,6 +10,9 @@ import org.bdinetwork.asr.attribute.EvidenceTypes;
 import org.bdinetwork.asr.attribute.entity.LegalEntityIdentifier;
 import org.bdinetwork.asr.common.IdentifierUri;
 import org.bdinetwork.asr.common.SchemeUri;
+import org.bdinetwork.demonstrator.asr.onboarding.be.DemonstratorBeEvidenceTypeCatalogue;
+import org.bdinetwork.demonstrator.asr.onboarding.de.DemonstratorDeEvidenceTypeCatalogue;
+import org.bdinetwork.demonstrator.asr.onboarding.nl.DemonstratorNlEvidenceTypeCatalogue;
 import org.bdinetwork.marketplace.asr.document.DocumentEvidenceTypes;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
@@ -20,10 +23,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
-import nl.ctn.asr.onboarding.be.CtnBeEvidenceTypeCatalogue;
-import nl.ctn.asr.onboarding.de.CtnDeEvidenceTypeCatalogue;
-import nl.ctn.asr.onboarding.nl.CtnNlEvidenceTypeCatalogue;
 
 /// The evidence-type list this test checks is [DeclaredEvidenceTypes], derived reflectively from [EvidenceTypes] and
 /// the marketplace `EVIDENCE_TYPE` constants — never copied from a ticket or a TDR, so this test still catches a type
@@ -39,8 +38,8 @@ class EvidenceTypeCatalogueCoverageTest {
     // proves coverage through the same resolution path the resolver test proves resolution through, rather than
     // re-implementing the union by hand.
     private static final EvidenceTypeCatalogues RESOLVER = new EvidenceTypeCatalogues(
-            List.of(new DefaultEvidenceTypeCatalogue(), new CtnNlEvidenceTypeCatalogue(),
-                    new CtnBeEvidenceTypeCatalogue(), new CtnDeEvidenceTypeCatalogue()));
+            List.of(new DefaultEvidenceTypeCatalogue(), new DemonstratorNlEvidenceTypeCatalogue(),
+                    new DemonstratorBeEvidenceTypeCatalogue(), new DemonstratorDeEvidenceTypeCatalogue()));
 
     /// The evidence types the core default declares, written out rather than read from it: where no country catalogue
     /// applies, these and only these resolve.

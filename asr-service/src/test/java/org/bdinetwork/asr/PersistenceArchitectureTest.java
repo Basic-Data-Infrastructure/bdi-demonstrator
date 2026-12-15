@@ -18,7 +18,7 @@ import com.tngtech.archunit.lang.SimpleConditionEvent;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 
 /// ArchUnit rules that pin the persistence conventions every entity must follow.
-@AnalyzeClasses(packages = { "org.bdinetwork", "nl.ctn" })
+@AnalyzeClasses(packages = { "org.bdinetwork" })
 public class PersistenceArchitectureTest {
 
     /// An entity that publishes a static factory owns an invariant its no-arg constructor cannot uphold, so that

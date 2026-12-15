@@ -58,7 +58,7 @@ class KubernetesManifestIT {
     }
 
     @Test
-    void deployment_name_matchesDocumentedCtnAsrApi() {
+    void deployment_name_matchesDocumentedDemonstratorAsrApi() {
         assertThat(deployment.path("metadata").path("name").asText()).isEqualTo("ctn-asr-api");
     }
 

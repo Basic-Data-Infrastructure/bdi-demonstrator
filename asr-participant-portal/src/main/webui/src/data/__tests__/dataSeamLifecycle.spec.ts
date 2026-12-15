@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import { ImportFileError, ImportValidationError, onboardingDataSource } from '@/data'
-import { mockCtnOnboarding } from '@/data/ctnOnboarding'
+import { mockDemonstratorOnboarding } from '@/data/demonstratorOnboarding'
 import { importResultOf } from '@/lib/bulkImportOutcome'
 import { resetMockOnboardingData, seedMockAwaitingHolderRequests } from '@/data/mock'
 import { overridableApprovalBlocks } from '@/lib/checkSeverityRules'
@@ -96,7 +96,7 @@ describe('mock seam lifecycle and intake', () => {
     // A cancelled request is terminal-but-non-blocking: a fresh intake for the
     // same identifier still succeeds, unlike the open siblings the seam's own
     // duplicate warning covers.
-    const created = await mockCtnOnboarding.createOnboardingRequest({
+    const created = await mockDemonstratorOnboarding.createOnboardingRequest({
       country: 'NL',
       request: {
         legalName: 'Restarted Ventures B.V.',
@@ -208,7 +208,7 @@ describe('mock seam lifecycle and intake', () => {
   })
 
   it('creates a Created request from a country intake', async () => {
-    const created = await mockCtnOnboarding.createOnboardingRequest({
+    const created = await mockDemonstratorOnboarding.createOnboardingRequest({
       country: 'NL',
       request: {
         legalName: 'Nieuwe Handel B.V.',

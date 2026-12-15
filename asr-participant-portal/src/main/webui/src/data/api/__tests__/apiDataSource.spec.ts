@@ -16,7 +16,7 @@ import {
 } from '@/data/api'
 import { ImportFileError, ImportValidationError } from '@/data'
 import type { OnboardingRequest } from '@/data'
-import { createApiCtnOnboarding, type AnonymousIntake, type CtnOnboarding } from '@/data/ctnOnboarding'
+import { createApiDemonstratorOnboarding, type AnonymousIntake, type DemonstratorOnboarding } from '@/data/demonstratorOnboarding'
 
 /**
  * The api seam implementation is tested at the OnboardingDataSource interface
@@ -127,11 +127,11 @@ function dataSource(
 }
 
 /** The CTN association's own per-country endpoints, over the same stubbed fetch. */
-function ctnOnboarding(
+function demonstratorOnboarding(
   stub: ReturnType<typeof stubFetch>,
   onSessionExpired: () => void = () => {},
 ) {
-  return createApiCtnOnboarding({
+  return createApiDemonstratorOnboarding({
     baseUrl: 'http://bff.test/api',
     fetch: stub.fetchStub as unknown as typeof fetch,
     onSessionExpired,
@@ -756,7 +756,7 @@ describe('api data source — lifecycle transitions', () => {
   it("edits the caller's own request through the country's own edit endpoint (PUT ctn-nl)", async () => {
     const stub = stubFetch(emptyResponse(204))
 
-    await ctnOnboarding(stub).editMyOnboardingRequest(REQUEST_ID, {
+    await demonstratorOnboarding(stub).editMyOnboardingRequest(REQUEST_ID, {
       country: 'NL',
       request: {
         legalName: 'Corrected Trade B.V.',
@@ -784,7 +784,7 @@ describe('api data source — lifecycle transitions', () => {
   ] as const)('routes a %s edit to its own per-country endpoint', async (country, base) => {
     const stub = stubFetch(emptyResponse(204))
 
-    await ctnOnboarding(stub).editMyOnboardingRequest(REQUEST_ID, {
+    await demonstratorOnboarding(stub).editMyOnboardingRequest(REQUEST_ID, {
       country,
       request: { legalName: 'X B.V.', applicantName: 'Y' },
     } as never)
@@ -802,7 +802,7 @@ describe('api data source — lifecycle transitions', () => {
       ),
     )
 
-    const failure = ctnOnboarding(stub).editMyOnboardingRequest(REQUEST_ID, {
+    const failure = demonstratorOnboarding(stub).editMyOnboardingRequest(REQUEST_ID, {
       country: 'NL',
       request: { legalName: 'X B.V.', applicantName: 'Y' },
     })
@@ -830,7 +830,7 @@ describe('api data source — lifecycle transitions', () => {
       ),
     )
 
-    const failure = ctnOnboarding(stub).editMyOnboardingRequest(REQUEST_ID, {
+    const failure = demonstratorOnboarding(stub).editMyOnboardingRequest(REQUEST_ID, {
       country: 'NL',
       request: { legalName: '', applicantName: '' },
     })
@@ -859,7 +859,7 @@ describe('api data source — lifecycle transitions', () => {
       jsonResponse(400, problem(400, 'Bad Request', 'Validation failed'), 'application/problem+json'),
     )
 
-    const failure = ctnOnboarding(stub).editMyOnboardingRequest(REQUEST_ID, {
+    const failure = demonstratorOnboarding(stub).editMyOnboardingRequest(REQUEST_ID, {
       country: 'NL',
       request: { legalName: 'X B.V.', applicantName: 'Y' },
     })
@@ -1113,7 +1113,7 @@ describe('CTN onboarding api — anonymous intake', () => {
       jsonResponse(201, { request: SUBMITTED_REQUEST, continueUrl: 'https://irrelevant.example' }),
     )
 
-    const created = await ctnOnboarding(stub).createOnboardingRequest(ANON_NL_INTAKE)
+    const created = await demonstratorOnboarding(stub).createOnboardingRequest(ANON_NL_INTAKE)
 
     expect(created).toEqual(SUBMITTED_REQUEST)
     expect(stub.request(0).url).toBe('http://bff.test/api/v1/onboarding/ctn-nl')
@@ -1128,14 +1128,14 @@ describe('CTN onboarding api — anonymous intake', () => {
       jsonResponse(201, { request: SUBMITTED_REQUEST, continueUrl: 'https://irrelevant.example' }),
     )
 
-    await ctnOnboarding(stub).createOnboardingRequest(ANON_COUNTRY_INTAKES[country])
+    await demonstratorOnboarding(stub).createOnboardingRequest(ANON_COUNTRY_INTAKES[country])
 
     expect(stub.request(0).url).toBe(expectedUrl)
     expect(JSON.parse(stub.request(0).body!)).toEqual(ANON_COUNTRY_INTAKES[country].request)
   })
 
   it('rejects, at type level, an anonymous body carrying the applicant name or an address field', () => {
-    type CreateBody = Parameters<CtnOnboarding['createOnboardingRequest']>[0]
+    type CreateBody = Parameters<DemonstratorOnboarding['createOnboardingRequest']>[0]
     const accept = (intake: CreateBody): CreateBody => intake
     accept({
       country: 'NL',
@@ -1164,7 +1164,7 @@ describe('CTN onboarding api — anonymous intake', () => {
       ),
     )
 
-    const failure = ctnOnboarding(stub).createOnboardingRequest(ANON_NL_INTAKE)
+    const failure = demonstratorOnboarding(stub).createOnboardingRequest(ANON_NL_INTAKE)
 
     await expect(failure).rejects.toThrow(ConflictError)
     await expect(failure).rejects.toThrow('already exists for KvK 68750110')

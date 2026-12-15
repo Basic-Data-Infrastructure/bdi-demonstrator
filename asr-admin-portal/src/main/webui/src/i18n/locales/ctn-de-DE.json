@@ -9,10 +9,10 @@
   },
   "enrichment": {
     "names": {
-      "CtnBeSubmissionEnricher": "BE-Einreichungsanreicherung",
-      "CtnNlSubmissionEnricher": "NL-Einreichungsanreicherung",
-      "CtnBeReviewEnricher": "BE-Prüfungsanreicherung",
-      "CtnNlReviewEnricher": "NL-Prüfungsanreicherung"
+      "DemonstratorBeSubmissionEnricher": "BE-Einreichungsanreicherung",
+      "DemonstratorNlSubmissionEnricher": "NL-Einreichungsanreicherung",
+      "DemonstratorBeReviewEnricher": "BE-Prüfungsanreicherung",
+      "DemonstratorNlReviewEnricher": "NL-Prüfungsanreicherung"
     }
   }
 }

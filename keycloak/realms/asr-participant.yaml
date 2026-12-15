@@ -768,7 +768,7 @@ clientScopes:
       access.token.claim: 'true'
       failOnError: 'false'
       jsonType.label: JSON
-      remoteEndpoint: http://$(env:CTN_ASR_API_HOST):80/v1/participantinfo
+      remoteEndpoint: http://$(env:DEMONSTRATOR_ASR_API_HOST):80/v1/participantinfo
       ignoreScopes: openid, email, profile
       introspection.token.claim: 'false'
       insertGroups: 'true'

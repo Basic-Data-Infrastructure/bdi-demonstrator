@@ -1,7 +1,7 @@
 import { vi } from 'vitest'
 
 // The CTN-owned sentences (import.row.*) the specs render, merged as main.ts does.
-import '@/i18n/ctnMessages'
+import '@/i18n/demonstratorMessages'
 
 if (typeof window !== 'undefined') {
   // A plain function, not a `vi.fn()` implementation, so the stub stays

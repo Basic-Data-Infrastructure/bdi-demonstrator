@@ -26,9 +26,10 @@ import io.quarkus.test.junit.QuarkusTest;
 
 /// DB-backed test that the transition shell honours the resolved [org.bdinetwork.asr.onboarding.OnboardingEvaluator] on
 /// resubmit (ADR-00024): resubmit is blocked when the request's Evaluation has a not-good check at `submitObs=BLOCKS`.
-/// For an NL request the [nl.ctn.asr.onboarding.nl.CtnNlOnboardingEvaluator] requires an address line; a country without
-/// its own evaluator or an unstamped country falls to the core Default Evaluator, whose universal floor requires at
-/// least an identifier (the former fail-open hole is now closed). The real evaluator beans are discovered via CDI.
+/// For an NL request the [org.bdinetwork.demonstrator.asr.onboarding.nl.DemonstratorNlOnboardingEvaluator] requires an
+/// address line; a country without its own evaluator or an unstamped country falls to the core Default Evaluator, whose
+/// universal floor requires at least an identifier (the former fail-open hole is now closed). The real evaluator beans
+/// are discovered via CDI.
 @QuarkusTest
 @Tag("requires-database")
 class OnboardingTransitionsEnrichmentTest {

@@ -93,21 +93,21 @@ public class AnonymousIntakeProxyResource {
     @POST
     @PermitAll
     @Path("ctn-nl")
-    public Response intakeCtnNl(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
+    public Response intakeDemonstratorNl(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
         return relay("POST", uriInfo, headers, body);
     }
 
     @POST
     @PermitAll
     @Path("ctn-de")
-    public Response intakeCtnDe(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
+    public Response intakeDemonstratorDe(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
         return relay("POST", uriInfo, headers, body);
     }
 
     @POST
     @PermitAll
     @Path("ctn-be")
-    public Response intakeCtnBe(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
+    public Response intakeDemonstratorBe(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
         return relay("POST", uriInfo, headers, body);
     }
 

@@ -5,7 +5,7 @@ devOnlyRealms: true
 ASR_PORTAL_HOST: asr.dev.preview.inlandbase.com
 ASR_ADMIN_PORTAL_HOST: asr-admin.dev.preview.inlandbase.com
 KEYCLOAK_PUBLIC_HOST: id.dev.preview.inlandbase.com
-CTN_ASR_API_HOST: ctn-asr-api.asr-dev.svc
+DEMONSTRATOR_ASR_API_HOST: ctn-asr-api.asr-dev.svc
 SMTP_HOST: mailpit.mailpit-dev.svc
 ASR_MAIL_FROM_ADDRESS: noreply@inlandbase.com
 ASR_MAIL_FROM_NAME: Connected Trade Network

@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.bdinetwork.asr.RestArchRules.restEndpoints;
 
 /// ArchUnit rules that pin the REST-boundary conventions, so every endpoint declares its own authorization.
-@AnalyzeClasses(packages = { "org.bdinetwork", "nl.ctn" })
+@AnalyzeClasses(packages = { "org.bdinetwork" })
 public class RestArchitectureTest {
 
     private static final Set<String> TRIVIAL_TYPES = Set.of(String.class.getName(), UUID.class.getName(),

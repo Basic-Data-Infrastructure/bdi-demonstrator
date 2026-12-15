@@ -34,7 +34,7 @@ defaults in the other reference files, CTN rules win.
 path params `camelCase` (`{legalEntityId}`); query params `snake_case`
 (`?task_type=...&assigned_to=...`).
 
-**Java** — packages lowercase dotted (`nl.ctn.asr.participant`); classes/records/
+**Java** — packages lowercase dotted (`org.bdinetwork.demonstrator.asr.participant`); classes/records/
 sealed interfaces `PascalCase`; methods/variables `camelCase`; constants
 `UPPER_SNAKE_CASE`; file name matches the public type inside.
 

@@ -8,7 +8,7 @@ import SingleRequestPanel from '@/views/admin/SingleRequestPanel.vue'
 import { routes } from '@/router'
 import { i18n } from '@/i18n'
 import { UpstreamTimeoutError, ValidationError, onboardingDataSource } from '@/data'
-import { ctnOnboarding } from '@/data/ctnOnboarding'
+import { demonstratorOnboarding } from '@/data/demonstratorOnboarding'
 import { resetMockOnboardingData } from '@/data/mock'
 import { useOnboardingRequestsStore } from '@/stores/onboardingRequests'
 
@@ -92,7 +92,7 @@ describe('SingleRequestPanel', () => {
 
   // The admin app's CTN module has no anonymous intake at all, so the admin create is the only path left to assert.
   it('submits through the admin create', async () => {
-    const admin = vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin')
+    const admin = vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin')
     const wrapper = await mountPanel()
 
     await fillAndSubmit(wrapper)
@@ -108,7 +108,7 @@ describe('SingleRequestPanel', () => {
   it.each(['NL', 'BE', 'DE'] as const)(
     '%s: sends no locale, so the mail follows the organisation country and not the admin portal language',
     async (country) => {
-      const admin = vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin')
+      const admin = vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin')
       const wrapper = await mountPanel()
       await fillAndSubmitIn(wrapper, country)
 
@@ -119,7 +119,7 @@ describe('SingleRequestPanel', () => {
   )
 
   it('shows an applicantEmail field error under the email field, never as a row address', async () => {
-    vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
+    vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
       new ValidationError('Validation failed', [
         {
           checkId: 'applicantEmail',
@@ -152,7 +152,7 @@ describe('SingleRequestPanel', () => {
       ['de-DE', 'DE', 'registerNumber', 'München HRB 98765', 'Ein Teilnehmer mit Registereintrag München HRB 98765 existiert bereits.'],
     ] as const)('%s, %s: words it in the portal language under the identifier field', async (locale, country, field, identifier, expected) => {
       i18n.global.locale.value = locale
-      vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
+      vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
         new ValidationError('Validation failed', [
           {
             checkId: field,
@@ -172,7 +172,7 @@ describe('SingleRequestPanel', () => {
 
   it('words every violation in the portal language, never the backend English', async () => {
     i18n.global.locale.value = 'nl-NL'
-    vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
+    vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
       new ValidationError('Validation failed', [
         { checkId: 'kvkNumber', message: 'must be 8 digits', messageKey: 'onboarding.validation.kvkNumber.pattern' },
         { checkId: 'applicantEmail', message: 'some new rule', messageKey: 'onboarding.validation.somethingNew' },
@@ -190,7 +190,7 @@ describe('SingleRequestPanel', () => {
   })
 
   it('clears a field error from the previous attempt when the next submit succeeds', async () => {
-    vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
+    vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
       new ValidationError('Validation failed', [
         { checkId: 'kvkNumber', message: 'bad KvK', messageKey: 'onboarding.validation.kvkNumber.pattern' },
       ]),
@@ -208,7 +208,7 @@ describe('SingleRequestPanel', () => {
   })
 
   it('shows the duplicate-open-request warning and waits for the admin before leaving', async () => {
-    vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockResolvedValueOnce({
+    vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockResolvedValueOnce({
       id: '11111111-1111-4111-8111-111111111111',
       warning: {
         message: 'An onboarding request for KvK 55555555 is already in progress',
@@ -251,7 +251,7 @@ describe('SingleRequestPanel', () => {
 
     it('navigates to the queue while the list call is still pending', async () => {
       stubSlowListAndFastRow()
-      vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockResolvedValueOnce({ id: createdId })
+      vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockResolvedValueOnce({ id: createdId })
       const wrapper = await mountPanel()
 
       await fillAndSubmit(wrapper)
@@ -261,7 +261,7 @@ describe('SingleRequestPanel', () => {
 
     it('puts the created request into the store by id while the list call is still pending', async () => {
       stubSlowListAndFastRow()
-      vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockResolvedValueOnce({ id: createdId })
+      vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockResolvedValueOnce({ id: createdId })
       const wrapper = await mountPanel()
       await fillAndSubmit(wrapper)
 
@@ -271,7 +271,7 @@ describe('SingleRequestPanel', () => {
 
     it('shows the warning without waiting for the list call', async () => {
       stubSlowListAndFastRow()
-      vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockResolvedValueOnce({
+      vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockResolvedValueOnce({
         id: createdId,
         warning: {
           message: 'An onboarding request for KvK 55555555 is already in progress',
@@ -289,7 +289,7 @@ describe('SingleRequestPanel', () => {
   })
 
   it('says the request has a warning, in the portal language, where the catalog does not know the key', async () => {
-    vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockResolvedValueOnce({
+    vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockResolvedValueOnce({
       id: '11111111-1111-4111-8111-111111111111',
       warning: { message: 'Some other soft rule fired', key: 'onboarding.request.somethingElse' },
     })
@@ -302,7 +302,7 @@ describe('SingleRequestPanel', () => {
     expect(warning).not.toContain('Some other soft rule fired')
   })
   it('says the outcome is unknown when the server did not confirm the create in time, in every language', async () => {
-    vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
+    vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
       new UpstreamTimeoutError('The backend did not answer in time'),
     )
     const wrapper = await mountPanel()
@@ -358,7 +358,7 @@ describe('SingleRequestPanel', () => {
     })
 
     it('sends the bare court name when "Amtsgericht München" is chosen', async () => {
-      const admin = vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin')
+      const admin = vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin')
       const wrapper = await mountPanel()
 
       await fillAndSubmitIn(wrapper, 'DE')
@@ -371,7 +371,7 @@ describe('SingleRequestPanel', () => {
     })
 
     it('after switching away from DE and back, shows the earlier picks and sends exactly those', async () => {
-      const admin = vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin')
+      const admin = vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin')
       const wrapper = await mountPanel()
       await wrapper.get('[data-testid="field-country"]').setValue('DE')
       await flushPromises()
@@ -400,7 +400,7 @@ describe('SingleRequestPanel', () => {
     })
 
     it('sends no DE register fields once the country is switched from DE to NL', async () => {
-      const admin = vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin')
+      const admin = vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin')
       const wrapper = await mountPanel()
       await wrapper.get('[data-testid="field-country"]').setValue('DE')
       await flushPromises()

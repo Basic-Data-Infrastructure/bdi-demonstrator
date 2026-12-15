@@ -89,7 +89,7 @@ class GleifEnrichmentRunIT {
         assertThat(run.status()).isEqualTo("SUCCEEDED");
         // GLEIF is now a step of the assembled BE review enricher (ADR-00030); the run outcome is keyed by that
         // enricher's name, not the individual step's.
-        assertThat(outcomeOf(run, "CtnBeReviewEnricher").outcome()).isEqualTo("OK");
+        assertThat(outcomeOf(run, "DemonstratorBeReviewEnricher").outcome()).isEqualTo("OK");
         // The dotted form missed, the bare form hit: the one logical lookup spent exactly two HTTP calls, and every
         // later read (evaluations, run report) is offline (TDR-CORE-0008 A2).
         assertThat(gleif.invocations()).isEqualTo(2);
@@ -187,7 +187,7 @@ class GleifEnrichmentRunIT {
         var run = service.latestEnrichmentRun(requestId).orElseThrow();
         assertThat(run.status()).isEqualTo("SUCCEEDED");
         assertThat(run.failureReason()).isNull();
-        assertThat(outcomeOf(run, "CtnBeReviewEnricher").outcome()).isEqualTo("NOTHING_TO_RUN");
+        assertThat(outcomeOf(run, "DemonstratorBeReviewEnricher").outcome()).isEqualTo("NOTHING_TO_RUN");
         assertThat(identifierUris(requestId)).noneMatch(uri -> uri.scheme().equals(LEI));
     }
 

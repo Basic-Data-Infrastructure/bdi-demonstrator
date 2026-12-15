@@ -32,7 +32,7 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 ///
 /// Constraints on record components reach the generated field, which is what this walks. A constraint nested in a type
 /// argument (`List<@NotNull Foo>`) is a type-use annotation and is not visible here.
-@AnalyzeClasses(packages = { "org.bdinetwork", "nl.ctn" }, importOptions = { ImportOption.DoNotIncludeTests.class,
+@AnalyzeClasses(packages = { "org.bdinetwork" }, importOptions = { ImportOption.DoNotIncludeTests.class,
         NotCoreTestFixtures.class })
 public class ValidationArchitectureTest {
 

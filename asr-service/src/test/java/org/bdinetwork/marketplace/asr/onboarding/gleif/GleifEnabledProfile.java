@@ -9,7 +9,7 @@ import io.quarkus.test.junit.QuarkusTestProfile;
 /// review enricher reports `NOTHING_TO_RUN` when GLEIF finds no LEI. With the CBE token also set, the KBO step of that
 /// enricher receives the stub client's default snapshot and produces register facts, which the run's outcome accumulator
 /// counts as `OK`. Every other test that wants the gates on uses
-/// [nl.ctn.asr.onboarding.ConditionalEnricherGatesOnProfile].
+/// [org.bdinetwork.demonstrator.asr.onboarding.ConditionalEnricherGatesOnProfile].
 public class GleifEnabledProfile implements QuarkusTestProfile {
 
     @Override

@@ -19,6 +19,7 @@ import org.bdinetwork.asr.common.IdentifierUri;
 import org.bdinetwork.asr.common.SchemeUri;
 import org.bdinetwork.asr.onboarding.entity.OnboardingRequest;
 import org.bdinetwork.asr.onboarding.internal.persistence.OnboardingRequestRepository;
+import org.bdinetwork.demonstrator.asr.onboarding.ConditionalEnricherGatesOnProfile;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
@@ -29,15 +30,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.quarkus.narayana.jta.QuarkusTransaction;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
-import nl.ctn.asr.onboarding.ConditionalEnricherGatesOnProfile;
 
 /// End-to-end verification of the Review KVK Enrichment Run (TDR-CORE-0008) against the real database, mirroring
-/// [nl.ctn.asr.onboarding.EuidEnrichmentRunIT] at the orchestrator/transition seam. `startReview` of an NL request
-/// dispatches the run strictly **after** the transition commits (the async observer reloads the committed row); the
-/// effect is observable as persisted RegisterExtract Evidence (no RSIN identifier) + the `register.*` checks flipping
-/// PENDING → real outcomes. The counting stub proves the TDR-CORE-0008 one-call invariant — the count stays 1 across
-/// getAttributeRequirements()/checklist reads — and the failure path lands a FAILED run record that the manual "Enrich
-/// now" trigger recovers from.
+/// [org.bdinetwork.demonstrator.asr.onboarding.EuidEnrichmentRunIT] at the orchestrator/transition seam. `startReview`
+/// of an NL request dispatches the run strictly **after** the transition commits (the async observer reloads the
+/// committed row); the effect is observable as persisted RegisterExtract Evidence (no RSIN identifier) + the
+/// `register.*` checks flipping PENDING → real outcomes. The counting stub proves the TDR-CORE-0008 one-call invariant —
+/// the count stays 1 across getAttributeRequirements()/checklist reads — and the failure path lands a FAILED run record
+/// that the manual "Enrich now" trigger recovers from.
 @QuarkusTest
 @TestProfile(ConditionalEnricherGatesOnProfile.class)
 @Tag("requires-database")

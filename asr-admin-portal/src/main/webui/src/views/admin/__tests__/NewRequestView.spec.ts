@@ -8,7 +8,7 @@ import NewRequestView from '../NewRequestView.vue'
 import { routes } from '@/router'
 import { i18n } from '@/i18n'
 import { onboardingDataSource, ValidationError } from '@/data'
-import { ctnOnboarding } from '@/data/ctnOnboarding'
+import { demonstratorOnboarding } from '@/data/demonstratorOnboarding'
 import { resetMockOnboardingData } from '@/data/mock'
 import { LEGAL_NAME_MAX_LENGTH } from '@/lib/validationLimits'
 
@@ -153,7 +153,7 @@ describe('NewRequestView', () => {
   })
 
   it('Submit is reachable with every required field empty (COMP-792); a press produces errors and a summary', async () => {
-    const create = vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin')
+    const create = vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin')
     const wrapper = await mountForm()
 
     expect(wrapper.find('[data-testid="submit"]').attributes('disabled')).toBeUndefined()
@@ -179,7 +179,7 @@ describe('NewRequestView', () => {
   })
 
   it('rejects a domain-less applicant email with an inline message, and a press posts nothing', async () => {
-    const create = vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin')
+    const create = vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin')
     const wrapper = await mountForm()
 
     await wrapper.find('[data-testid="field-legalName"]').setValue('Nieuwe Handel B.V.')
@@ -206,7 +206,7 @@ describe('NewRequestView', () => {
   })
 
   it('a blank applicant email is required-but-empty, so a press posts nothing even though every other field is filled', async () => {
-    const create = vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin')
+    const create = vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin')
     const wrapper = await mountForm()
 
     await wrapper.find('[data-testid="field-legalName"]').setValue('Nieuwe Handel B.V.')
@@ -243,7 +243,7 @@ describe('NewRequestView', () => {
   }
 
   it('a 201 carrying a duplicate warning shows the warning and stays on the form', async () => {
-    vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockResolvedValueOnce({
+    vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockResolvedValueOnce({
       id: '11111111-1111-1111-1111-111111111111',
       warning: {
         message: 'Another request is open for this KvK',
@@ -265,7 +265,7 @@ describe('NewRequestView', () => {
 
   it('a 400 on identifiers shows on the KvK field, not in the submit-error banner', async () => {
     // The api layer has already rewritten `identifiers` to the country's identifier input.
-    vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
+    vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
       new ValidationError('Validation failed', [
         {
           checkId: 'kvkNumber',
@@ -288,7 +288,7 @@ describe('NewRequestView', () => {
   })
 
   it('a 400 on identifiers shows on the register number field for a German request', async () => {
-    vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
+    vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
       new ValidationError('Validation failed', [
         {
           checkId: 'registerNumber',
@@ -331,7 +331,7 @@ describe('NewRequestView', () => {
   })
 
   it('rejects an over-cap legal name with an inline message, reachable Submit still posts nothing', async () => {
-    const create = vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin')
+    const create = vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin')
     const wrapper = await mountForm()
 
     await wrapper.find('[data-testid="field-legalName"]').setValue('A'.repeat(LEGAL_NAME_MAX_LENGTH + 1))
@@ -367,7 +367,7 @@ describe('NewRequestView', () => {
   })
 
   it('falls back to a translated message when the failure carries no detail', async () => {
-    vi.spyOn(ctnOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
+    vi.spyOn(demonstratorOnboarding, 'createOnboardingRequestAsAdmin').mockRejectedValueOnce(
       new TypeError('fetch failed'),
     )
     const wrapper = await mountForm()

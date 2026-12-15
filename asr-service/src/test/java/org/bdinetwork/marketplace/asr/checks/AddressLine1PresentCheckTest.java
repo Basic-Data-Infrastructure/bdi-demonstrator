@@ -14,9 +14,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /// Plain POJO unit test of the NL-local, severity-blind `address.line1-present` check (ADR-00024): a non-blank
 /// registered street, house number, postal code and city (COMP-425: the single free-text address line split into
-/// discrete fields). Carries over the sole systematic requirement the retired `CtnNlOnboardingEnrichmentPolicy` enforced
-/// (behaviour-preserving); the composing NL evaluator assigns its severity. `addition` is optional and plays no part in
-/// this check.
+/// discrete fields). Carries over the sole systematic requirement the retired `DemonstratorNlOnboardingEnrichmentPolicy`
+/// enforced (behaviour-preserving); the composing NL evaluator assigns its severity. `addition` is optional and plays no
+/// part in this check.
 class AddressLine1PresentCheckTest {
 
     private final AddressLine1PresentCheck check = new AddressLine1PresentCheck();

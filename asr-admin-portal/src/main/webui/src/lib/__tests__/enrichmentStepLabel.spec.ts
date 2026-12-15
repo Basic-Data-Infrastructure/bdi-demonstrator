@@ -14,7 +14,7 @@ describe('enrichmentStepLabel', () => {
 
   it('resolves the failing step name when it has a mapped label', () => {
     const label = enrichmentStepLabel(i18n.global.t, i18n.global.te, {
-      enricher: 'CtnNlSubmissionEnricher',
+      enricher: 'DemonstratorNlSubmissionEnricher',
       failedStep: 'NlKvkEnricher',
     })
 

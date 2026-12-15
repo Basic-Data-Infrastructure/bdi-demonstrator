@@ -22,7 +22,7 @@ import io.smallrye.common.annotation.RunOnVirtualThread;
 
 /// ArchUnit rules that pin the REST execution model: resources are imperative boundary adapters, made scalable with
 /// virtual threads rather than reactive endpoint signatures.
-@AnalyzeClasses(packages = { "org.bdinetwork", "nl.ctn" }, importOptions = { ImportOption.DoNotIncludeTests.class,
+@AnalyzeClasses(packages = { "org.bdinetwork" }, importOptions = { ImportOption.DoNotIncludeTests.class,
         NotCoreTestFixtures.class })
 public class RestExecutionArchitectureTest {
 

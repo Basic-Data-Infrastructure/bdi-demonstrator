@@ -89,7 +89,7 @@ class ModuleDependencyGraphReport {
     private static void report() throws ReflectiveOperationException {
         var zones = new BoundaryZones();
         JavaClasses production = new ClassFileImporter().withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)
-                .importPackages("org.bdinetwork", "nl.ctn");
+                .importPackages("org.bdinetwork");
 
         System.out.println();
         System.out.println("=== Module dependency graphs (production classes only) ===");

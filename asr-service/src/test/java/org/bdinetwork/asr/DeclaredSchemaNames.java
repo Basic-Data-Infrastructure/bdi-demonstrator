@@ -32,7 +32,7 @@ record DeclaredSchemaNames(Map<String, String> pinByType, Set<String> simpleName
     /// Every production type in the packages the architecture tests analyse, tests excluded.
     static DeclaredSchemaNames ofProductionCode() {
         return of(new ClassFileImporter().withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)
-                .importPackages("org.bdinetwork", "nl.ctn"));
+                .importPackages("org.bdinetwork"));
     }
 
     static DeclaredSchemaNames of(JavaClasses classes) {

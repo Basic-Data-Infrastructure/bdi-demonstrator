@@ -40,7 +40,7 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods;
 
 /// ArchUnit rules that pin the test conventions, so an empty or assertion-free test fails the build.
-@AnalyzeClasses(packages = { "org.bdinetwork", "nl.ctn" })
+@AnalyzeClasses(packages = { "org.bdinetwork" })
 public class TestConventionTest {
 
     private static final String DB_TAG = "requires-database";

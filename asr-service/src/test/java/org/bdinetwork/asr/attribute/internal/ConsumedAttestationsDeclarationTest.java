@@ -168,7 +168,7 @@ class ConsumedAttestationsDeclarationTest {
     /// the countries the catalogues claim.
     private static Set<ConsumedAttestation> producedPairs() {
         var steps = new ClassFileImporter().withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)
-                .importPackages("org.bdinetwork.marketplace", "nl.ctn").stream()
+                .importPackages("org.bdinetwork.marketplace", "org.bdinetwork.demonstrator").stream()
                 .filter(javaClass -> javaClass.isAssignableTo(EnrichmentStep.class))
                 .filter(javaClass -> !javaClass.isInterface()
                         && !javaClass.getModifiers().contains(JavaModifier.ABSTRACT))

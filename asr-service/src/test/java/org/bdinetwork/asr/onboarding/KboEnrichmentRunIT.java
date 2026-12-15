@@ -17,6 +17,7 @@ import org.bdinetwork.asr.common.IdentifierUri;
 import org.bdinetwork.asr.common.SchemeUri;
 import org.bdinetwork.asr.onboarding.entity.OnboardingRequest;
 import org.bdinetwork.asr.onboarding.internal.persistence.OnboardingRequestRepository;
+import org.bdinetwork.demonstrator.asr.onboarding.ConditionalEnricherGatesOnProfile;
 import org.bdinetwork.marketplace.asr.onboarding.kbo.EnterpriseSnapshot;
 import org.bdinetwork.marketplace.asr.onboarding.kbo.EnterpriseSnapshot.Denomination;
 import org.junit.jupiter.api.BeforeEach;
@@ -31,7 +32,6 @@ import io.quarkus.narayana.jta.QuarkusTransaction;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
 import io.quarkus.test.security.TestSecurity;
-import nl.ctn.asr.onboarding.ConditionalEnricherGatesOnProfile;
 
 /// End-to-end verification of the Review CBE register Enrichment Run (TDR-MARKETPLACE-0097) against the real database,
 /// mirroring [KvkEnrichmentRunIT] for Belgium. `startReview` of a BE request dispatches the run strictly **after** the

@@ -50,7 +50,7 @@ import io.restassured.http.ContentType;
 /// assertion here must stay unchanged and green.
 ///
 /// Sibling coverage (already HTTP-level on main): intake create/duplicate-warning/participant-exists-409 in
-/// [nl.ctn.asr.onboarding.CtnNlOnboardingProviderTest], enrichment + not-editable-409 in
+/// [org.bdinetwork.demonstrator.asr.onboarding.DemonstratorNlOnboardingProviderTest], enrichment + not-editable-409 in
 /// [OnboardingEnrichmentResourceTest], document-evidence upload/list in [EvidenceIT] / [EvidenceEndToEndIT], eHerkenning
 /// attestation recording in [EHerkenningTokenStepUpTest].
 @QuarkusTest

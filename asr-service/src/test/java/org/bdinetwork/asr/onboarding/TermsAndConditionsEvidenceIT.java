@@ -33,7 +33,7 @@ import io.restassured.http.ContentType;
 public class TermsAndConditionsEvidenceIT {
 
     private static final String ONBOARDING_PATH = "/v1/onboarding-requests";
-    private static final String CTN_NL_PATH = "/v1/onboarding/ctn-nl";
+    private static final String DEMONSTRATOR_NL_PATH = "/v1/onboarding/ctn-nl";
     private static final String TC_PATH = "/v1/terms-and-conditions";
     private static final SchemeUri SCHEME_0106 = new SchemeUri("urn:iso6523:0106");
 
@@ -103,7 +103,7 @@ public class TermsAndConditionsEvidenceIT {
         body.put("applicantName", "Alice Owner");
         body.put("signedTermsAndConditions", true);
 
-        given().contentType(ContentType.JSON).body(body).when().put(CTN_NL_PATH + "/" + requestId).then()
+        given().contentType(ContentType.JSON).body(body).when().put(DEMONSTRATOR_NL_PATH + "/" + requestId).then()
                 .statusCode(204);
 
         // 4. Verify evidence exists and is linked to document
@@ -183,7 +183,7 @@ public class TermsAndConditionsEvidenceIT {
         body.put("applicantName", "Alice Owner");
         body.put("signedTermsAndConditions", true);
 
-        given().contentType(ContentType.JSON).body(body).when().put(CTN_NL_PATH + "/" + requestId).then()
+        given().contentType(ContentType.JSON).body(body).when().put(DEMONSTRATOR_NL_PATH + "/" + requestId).then()
                 .statusCode(204);
 
         QuarkusTransaction.requiringNew().run(() -> {
@@ -268,7 +268,7 @@ public class TermsAndConditionsEvidenceIT {
         body.put("applicantName", "Bob Owner");
         body.put("signedTermsAndConditions", true);
 
-        given().contentType(ContentType.JSON).body(body).when().put(CTN_NL_PATH + "/" + requestId).then()
+        given().contentType(ContentType.JSON).body(body).when().put(DEMONSTRATOR_NL_PATH + "/" + requestId).then()
                 .statusCode(204);
 
         QuarkusTransaction.requiringNew().run(() -> {

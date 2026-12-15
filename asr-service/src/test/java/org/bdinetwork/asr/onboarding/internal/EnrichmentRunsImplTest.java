@@ -87,7 +87,7 @@ class EnrichmentRunsImplTest {
                 EnricherOutcome.failed("NlKvkEnricher", "register unavailable", "NlKvkEnricher",
                         List.of(new StepOutcome("NlKvkEnricher", EnricherOutcome.Outcome.FAILED,
                                 "register unavailable"))),
-                EnricherOutcome.timedOut("CtnNlReviewEnricher",
+                EnricherOutcome.timedOut("DemonstratorNlReviewEnricher",
                         List.of(new StepOutcome("ViesEnricher", EnricherOutcome.Outcome.TIMED_OUT, null))));
         var record = record(EnrichmentRunRecord.Status.FAILED);
         record.enricherOutcomes = new ObjectMapper().writeValueAsString(outcomes);
@@ -98,7 +98,7 @@ class EnrichmentRunsImplTest {
         assertThat(view.status()).isEqualTo(RunStatus.FAILED);
         assertThat(view.steps()).containsExactly(
                 new StepReport("NlKvkEnricher", "NlKvkEnricher", StepStatus.FAILED, "register unavailable"),
-                new StepReport("CtnNlReviewEnricher", "ViesEnricher", StepStatus.TIMED_OUT, null));
+                new StepReport("DemonstratorNlReviewEnricher", "ViesEnricher", StepStatus.TIMED_OUT, null));
         assertThat(view.step("ViesEnricher")).map(StepReport::outcome).contains(StepStatus.TIMED_OUT);
     }
 

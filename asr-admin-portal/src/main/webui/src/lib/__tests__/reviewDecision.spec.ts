@@ -5,7 +5,7 @@ import { evaluateReview } from '@basic-data-infrastructure/admin-portal/lib/revi
 
 /**
  * COMP-776: the review rules `DecisionPanel.vue` reads, proven through the pure `evaluateReview`
- * interface alone — no mounting, no Pinia, no i18n. Mirrors `CtnNlOnboardingEvaluator`'s
+ * interface alone — no mounting, no Pinia, no i18n. Mirrors `DemonstratorNlOnboardingEvaluator`'s
  * four-decision NL shape, the same fixture pattern `DecisionPanel.spec.ts` already used,
  * kept local to this file rather than shared: a pure-function fixture module has no reason to also
  * carry mounting/Pinia concerns.

@@ -57,7 +57,7 @@ import io.quarkus.arc.profile.IfBuildProfile;
 ///           `rule_flagsACompletionReachedThroughALocatorReturningAnInterface` red; replacing the `Class<…>` branch
 ///           with `return true` turns `rule_ignoresAClassLocatorWhoseBoundTheServingClassDoesNotImplement` and
 ///           `rule_ignoresAClassLocatorWhoseTypeArgumentIsUnrelatedToTheServingClass` red.
-@AnalyzeClasses(packages = { "org.bdinetwork", "nl.ctn" }, importOptions = { ImportOption.DoNotIncludeTests.class,
+@AnalyzeClasses(packages = { "org.bdinetwork" }, importOptions = { ImportOption.DoNotIncludeTests.class,
         NotCoreTestFixtures.class })
 public class StepUpCompleteRouteArchitectureTest {
 

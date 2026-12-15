@@ -31,7 +31,7 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
 /// ArchUnit rules that pin the layering and null-safety conventions of the production packages.
-@AnalyzeClasses(packages = { "org.bdinetwork", "nl.ctn" }, importOptions = { ImportOption.DoNotIncludeTests.class,
+@AnalyzeClasses(packages = { "org.bdinetwork" }, importOptions = { ImportOption.DoNotIncludeTests.class,
         NotCoreTestFixtures.class })
 public class ArchitectureTest {
 
@@ -42,7 +42,7 @@ public class ArchitectureTest {
                 public void check(JavaClass item, ConditionEvents events) {
                     JavaPackage pkg = item.getPackage();
                     // We only check packages within our own code
-                    if (!pkg.getName().startsWith("org.bdinetwork") && !pkg.getName().startsWith("nl.ctn")) {
+                    if (!pkg.getName().startsWith("org.bdinetwork")) {
                         return;
                     }
                     boolean isMarked = pkg.isAnnotatedWith(NullMarked.class) || pkg.isAnnotatedWith(NullUnmarked.class);
@@ -109,12 +109,12 @@ public class ArchitectureTest {
     @ArchTest
     static final ArchRule bdi_core_should_not_access_marketplace_or_ctn = noClasses().that()
             .resideInAPackage("org.bdinetwork.asr..").should().dependOnClassesThat()
-            .resideInAnyPackage("org.bdinetwork.marketplace..", "nl.ctn..");
+            .resideInAnyPackage("org.bdinetwork.marketplace..", "org.bdinetwork.demonstrator..");
 
     @ArchTest
     static final ArchRule marketplace_should_not_access_ctn = noClasses().that()
             .resideInAPackage("org.bdinetwork.marketplace..").should().dependOnClassesThat()
-            .resideInAPackage("nl.ctn..");
+            .resideInAPackage("org.bdinetwork.demonstrator..");
 
     /// We prefer plugins instead of hard-coded implementations in the core. While this rule might be too strict in the
     /// future, for now we keep it as a warning sign. Disabling or limiting it later is always an option.
@@ -132,7 +132,7 @@ public class ArchitectureTest {
             .areAssignableTo(OnboardingEnricher.class).and().areNotInterfaces().should()
             .resideInAPackage("org.bdinetwork.asr..")
             .as("Core (org.bdinetwork.asr) must carry no concrete OnboardingEnricher/SubmissionEnricher/ReviewEnricher "
-                    + "implementation; enrichers live in the marketplace or nl.ctn (ADR-00026/ADR-00030, COMP-305)");
+                    + "implementation; enrichers live in the marketplace or org.bdinetwork.demonstrator (ADR-00026/ADR-00030, COMP-305)");
 
     /// The onboarding SPI hands a check, a guard and a step a read-only view, never the entity (TDR-CORE-0099): a
     /// method taking the request or one of its identifiers would let an implementation reach the persistence model

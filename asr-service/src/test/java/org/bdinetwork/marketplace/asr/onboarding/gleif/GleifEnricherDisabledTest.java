@@ -5,6 +5,7 @@ import java.util.List;
 import jakarta.inject.Inject;
 
 import org.bdinetwork.asr.onboarding.EnrichmentStep;
+import org.bdinetwork.demonstrator.asr.onboarding.ConditionalEnricherGatesOffProfile;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -13,7 +14,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.quarkus.arc.All;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
-import nl.ctn.asr.onboarding.ConditionalEnricherGatesOffProfile;
 
 /// With `gleif.enabled=false` the [GleifEnricher] step bean is inactive, so a deployment that opts out composes no LEI
 /// step and never calls the GLEIF API. The flag-on half lives in [GleifEnricherRegistrationTest].

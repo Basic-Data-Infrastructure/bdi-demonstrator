@@ -47,11 +47,13 @@ class EnrichmentStepWriteConventionTest {
     }
 
     /// The concrete [EnrichmentStep] implementations in **main** sources — the production atoms — across the relocated
-    /// `org.bdinetwork.marketplace.asr.onboarding` atoms (COMP-304) and the `nl.ctn.asr.onboarding` assemblies, with the
-    /// test spies (a different output location) excluded by [ImportOption].
+    /// `org.bdinetwork.marketplace.asr.onboarding` atoms (COMP-304) and the `org.bdinetwork.demonstrator.asr.onboarding`
+    /// assemblies, with the test spies (a different output location) excluded by [ImportOption].
     private static List<Class<?>> productionSteps() {
         return new ClassFileImporter().withImportOption(new ImportOption.DoNotIncludeTests())
-                .importPackages("org.bdinetwork.marketplace.asr.onboarding", "nl.ctn.asr.onboarding").stream()
+                .importPackages("org.bdinetwork.marketplace.asr.onboarding",
+                        "org.bdinetwork.demonstrator.asr.onboarding")
+                .stream()
                 .filter(javaClass -> javaClass.isAssignableTo(EnrichmentStep.class))
                 .filter(javaClass -> !javaClass.isInterface())
                 .filter(javaClass -> !javaClass.getModifiers().contains(JavaModifier.ABSTRACT)).map(JavaClass::reflect)

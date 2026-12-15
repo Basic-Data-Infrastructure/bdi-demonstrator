@@ -6,7 +6,7 @@ import PrimeVue from 'primevue/config'
 
 import App from './App.vue'
 import { followLocaleInDocument, i18n } from '@/i18n'
-import '@/i18n/ctnMessages'
+import '@/i18n/demonstratorMessages'
 import { router } from './router'
 import { AsrPreset } from '@/theme/asrPreset'
 import { dataSourceKind } from '@/data'

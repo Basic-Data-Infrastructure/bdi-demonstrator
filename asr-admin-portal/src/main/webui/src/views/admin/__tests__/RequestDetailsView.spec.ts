@@ -1494,11 +1494,11 @@ describe('RequestDetailsView — mount-time enrichment', () => {
       id: '55555555-0000-4000-8000-000000000098',
       trigger: 'MANUAL',
       status: 'FAILED',
-      failureReason: 'CtnNlSubmissionEnricher: register unreachable',
+      failureReason: 'DemonstratorNlSubmissionEnricher: register unreachable',
       blockedWrites: [],
       enricherOutcomes: [
         {
-          enricher: 'CtnNlSubmissionEnricher',
+          enricher: 'DemonstratorNlSubmissionEnricher',
           outcome: 'FAILED',
           failureReason: 'register unreachable',
           failedStep: 'NlKvkEnricher',
@@ -1513,7 +1513,7 @@ describe('RequestDetailsView — mount-time enrichment', () => {
     const failure = wrapper.find('[data-testid="enrichment-run-failure"]')
     expect(failure.text()).toContain('KvK register lookup: This step could not be completed.')
     expect(failure.text()).not.toContain('NlKvkEnricher')
-    expect(failure.text()).not.toContain('CtnNlSubmissionEnricher')
+    expect(failure.text()).not.toContain('DemonstratorNlSubmissionEnricher')
   })
 
   // The fixture is the backend's own FAILED response for a KvK 503 (KvkEnrichmentRunWireMockIT checks the same file
@@ -1531,7 +1531,7 @@ describe('RequestDetailsView — mount-time enrichment', () => {
     expect(failure.exists()).toBe(true)
     expect(failure.text()).toContain('KvK register lookup: This step could not be completed.')
     expect(failure.text()).not.toContain('NlKvkEnricher')
-    expect(failure.text()).not.toContain('CtnNlReviewEnricher')
+    expect(failure.text()).not.toContain('DemonstratorNlReviewEnricher')
   })
 
   it('translates known failure reasons in the enrichment error banner', async () => {
@@ -1539,11 +1539,11 @@ describe('RequestDetailsView — mount-time enrichment', () => {
       id: '55555555-0000-4000-8000-000000000095',
       trigger: 'MANUAL',
       status: 'FAILED',
-      failureReason: 'CtnBeReviewEnricher: vies-service-busy',
+      failureReason: 'DemonstratorBeReviewEnricher: vies-service-busy',
       blockedWrites: [],
       enricherOutcomes: [
         {
-          enricher: 'CtnBeReviewEnricher',
+          enricher: 'DemonstratorBeReviewEnricher',
           outcome: 'FAILED',
           failureReason: 'vies-service-busy',
           failedStep: 'ViesEnricher',
@@ -1565,11 +1565,11 @@ describe('RequestDetailsView — mount-time enrichment', () => {
       id: '55555555-0000-4000-8000-000000000095',
       trigger: 'MANUAL',
       status: 'FAILED',
-      failureReason: 'CtnBeReviewEnricher: vies-service-busy',
+      failureReason: 'DemonstratorBeReviewEnricher: vies-service-busy',
       blockedWrites: [],
       enricherOutcomes: [
         {
-          enricher: 'CtnBeReviewEnricher',
+          enricher: 'DemonstratorBeReviewEnricher',
           outcome: 'FAILED',
           failureReason: 'vies-service-busy',
           failedStep: 'ViesEnricher',
@@ -1590,11 +1590,11 @@ describe('RequestDetailsView — mount-time enrichment', () => {
       id: '55555555-0000-4000-8000-000000000091',
       trigger: 'MANUAL',
       status: 'FAILED',
-      failureReason: 'CtnBeReviewEnricher: vies-http-502',
+      failureReason: 'DemonstratorBeReviewEnricher: vies-http-502',
       blockedWrites: [],
       enricherOutcomes: [
         {
-          enricher: 'CtnBeReviewEnricher',
+          enricher: 'DemonstratorBeReviewEnricher',
           outcome: 'FAILED',
           failureReason: 'vies-http-502',
           failedStep: 'ViesEnricher',
@@ -1669,7 +1669,7 @@ describe('RequestDetailsView — mount-time enrichment', () => {
       blockedWrites: [],
       enricherOutcomes: [
         {
-          enricher: 'CtnNlSubmissionEnricher',
+          enricher: 'DemonstratorNlSubmissionEnricher',
           outcome: 'FAILED',
           failureReason: 'register unreachable',
           failedStep: 'NlKvkEnricher',
@@ -1693,7 +1693,7 @@ describe('RequestDetailsView — mount-time enrichment', () => {
       status: 'CONFLICT',
       failureReason: 'guard conflict in NlKvkEnricher',
       blockedWrites: [],
-      enricherOutcomes: [{ enricher: 'CtnNlSubmissionEnricher', outcome: 'OK' }],
+      enricherOutcomes: [{ enricher: 'DemonstratorNlSubmissionEnricher', outcome: 'OK' }],
       ranAt: '2026-07-05T00:00:00Z',
     })
     vi.spyOn(onboardingDataSource, 'enrichNow').mockResolvedValue(undefined)
@@ -1714,7 +1714,7 @@ describe('RequestDetailsView — mount-time enrichment', () => {
       trigger: 'MANUAL',
       status: 'SUCCEEDED',
       blockedWrites: [],
-      enricherOutcomes: [{ enricher: 'CtnNlSubmissionEnricher', outcome: 'OK' }],
+      enricherOutcomes: [{ enricher: 'DemonstratorNlSubmissionEnricher', outcome: 'OK' }],
       ranAt: '2026-07-05T00:00:00Z',
     })
     vi.spyOn(onboardingDataSource, 'enrichNow').mockResolvedValue(undefined)
@@ -1729,7 +1729,7 @@ describe('RequestDetailsView — mount-time enrichment', () => {
       id: '55555555-0000-4000-8000-000000000095',
       trigger: 'MANUAL',
       status: 'FAILED',
-      failureReason: 'CtnNlSubmissionEnricher: register unreachable',
+      failureReason: 'DemonstratorNlSubmissionEnricher: register unreachable',
       blockedWrites: [],
       enricherOutcomes: [],
       ranAt: '2026-07-05T00:00:00Z',
@@ -1742,7 +1742,7 @@ describe('RequestDetailsView — mount-time enrichment', () => {
     expect(failure.exists()).toBe(true)
     expect(failure.text().length).toBeGreaterThan(0)
     expect(failure.text()).not.toContain('register unreachable')
-    expect(failure.text()).not.toContain('CtnNlSubmissionEnricher')
+    expect(failure.text()).not.toContain('DemonstratorNlSubmissionEnricher')
   })
 
   it('builds no in-flight/"still checking" indicator (explicit non-goal)', async () => {

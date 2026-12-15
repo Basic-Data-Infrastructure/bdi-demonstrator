@@ -154,7 +154,7 @@ class AttributeLifecycleIT {
     }
 
     /// Like [#createRequest], but intake-countried BE and carrying a pending EUID beside the pending KBO number, so
-    /// `CtnBeOnboardingEvaluator` applies and `identifier.euid.verified` appears on the checklist — the Default
+    /// `DemonstratorBeOnboardingEvaluator` applies and `identifier.euid.verified` appears on the checklist — the Default
     /// Evaluator (no country) does not carry that check.
     private OnboardingRequest createBeRequest(String identifierValue) {
         var request = new OnboardingRequest();

@@ -42,9 +42,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 ///
 /// Only the modules listed in [#MODULES] are enforced. Extend the list as each module migrates to the seam pattern.
 /// Boundary rules apply to production code only ([ImportOption.DoNotIncludeTests]); a module's own tests may touch its
-/// internals. The analyzed scope spans all production roots (`org.bdinetwork` plus the `nl.ctn` tenant code), matching
-/// [ArchitectureTest]: marketplace and tenant code are exactly the outside-module consumers the seam exists to
-/// constrain, so a narrower scope would silently exempt them.
+/// internals. The analyzed scope spans all production roots (`org.bdinetwork` plus the `org.bdinetwork.demonstrator`
+/// tenant code), matching [ArchitectureTest]: marketplace and tenant code are exactly the outside-module consumers the
+/// seam exists to constrain, so a narrower scope would silently exempt them.
 ///
 /// ## Two-graph cycle freedom (ADR-00022 Amendment 1)
 ///
@@ -90,7 +90,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 /// edge — the other three were query strings the data graph could not see at all. The graph under-counted that one
 /// coupling **3-to-1**. The detection machinery for cycles themselves (as opposed to the query-string guard) is
 /// exercised by [#cycleRuleRejectsSingleGraphCycle].
-@AnalyzeClasses(packages = { "org.bdinetwork", "nl.ctn" }, importOptions = { ImportOption.DoNotIncludeTests.class,
+@AnalyzeClasses(packages = { "org.bdinetwork" }, importOptions = { ImportOption.DoNotIncludeTests.class,
         NotCoreTestFixtures.class })
 class ModuleBoundaryTest {
 
@@ -388,13 +388,13 @@ class ModuleBoundaryTest {
     /// Migrate by seeding through [org.bdinetwork.asr.onboarding.OnboardingFixtures] (or a sibling fixture module) and
     /// delete the entry.
     private static final Set<String> FROZEN_TEST_OFFENDERS = Set.of( // frozen 2026-08-01, 50 classes
-            "nl.ctn.asr.onboarding.BulkImportResourceTest", //
-            "nl.ctn.asr.onboarding.BulkImportServiceTest", //
-            "nl.ctn.asr.onboarding.CtnBeOnboardingProviderTest", //
-            "nl.ctn.asr.onboarding.CtnDeOnboardingProviderTest", //
-            "nl.ctn.asr.onboarding.CtnNlOnboardingProviderTest", //
-            "nl.ctn.asr.onboarding.EuidEnrichmentRunIT", //
-            "nl.ctn.asr.onboarding.VatEnrichmentRunIT", //
+            "org.bdinetwork.demonstrator.asr.onboarding.BulkImportResourceTest", //
+            "org.bdinetwork.demonstrator.asr.onboarding.BulkImportServiceTest", //
+            "org.bdinetwork.demonstrator.asr.onboarding.DemonstratorBeOnboardingProviderTest", //
+            "org.bdinetwork.demonstrator.asr.onboarding.DemonstratorDeOnboardingProviderTest", //
+            "org.bdinetwork.demonstrator.asr.onboarding.DemonstratorNlOnboardingProviderTest", //
+            "org.bdinetwork.demonstrator.asr.onboarding.EuidEnrichmentRunIT", //
+            "org.bdinetwork.demonstrator.asr.onboarding.VatEnrichmentRunIT", //
             "org.bdinetwork.asr.document.DocumentExpiryPolicyTest", //
             "org.bdinetwork.asr.onboarding.AttributeLifecycleIT", //
             "org.bdinetwork.asr.onboarding.DevSeedAbsenceTest", //
@@ -435,7 +435,7 @@ class ModuleBoundaryTest {
     @Test
     void testClassesFixtureThroughTheSeamNotTheInternals() {
         JavaClasses tests = new ClassFileImporter().withImportOption(ImportOption.Predefined.ONLY_INCLUDE_TESTS)
-                .importPackages("org.bdinetwork", "nl.ctn");
+                .importPackages("org.bdinetwork");
 
         Set<String> offenders = internalZoneOffenders(tests, MODULES, SANCTIONED_FIXTURES);
 

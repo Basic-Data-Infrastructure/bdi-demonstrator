@@ -9,10 +9,10 @@
   },
   "enrichment": {
     "names": {
-      "CtnBeSubmissionEnricher": "BE submission enrichment",
-      "CtnNlSubmissionEnricher": "NL submission enrichment",
-      "CtnBeReviewEnricher": "BE review enrichment",
-      "CtnNlReviewEnricher": "NL review enrichment"
+      "DemonstratorBeSubmissionEnricher": "BE submission enrichment",
+      "DemonstratorNlSubmissionEnricher": "NL submission enrichment",
+      "DemonstratorBeReviewEnricher": "BE review enrichment",
+      "DemonstratorNlReviewEnricher": "NL review enrichment"
     }
   }
 }

@@ -9,7 +9,7 @@ import { i18n } from '@/i18n'
 import { ApiError, ConflictError, UpstreamTimeoutError, ValidationError, onboardingDataSource } from '@/data'
 import type { OnboardingRequest } from '@/data'
 import { resetMockOnboardingData } from '@/data/mock'
-import { ctnOnboarding } from '@/data/ctnOnboarding'
+import { demonstratorOnboarding } from '@/data/demonstratorOnboarding'
 import { buildOnboardingRequestFixtures } from '@/data/mock/fixtures'
 import { HOUSE_NUMBER_MAX_LENGTH, LEGAL_NAME_MAX_LENGTH } from '@/lib/validationLimits'
 import { KNOWN_BLOCKERS, type BlockerField } from '@/lib/submitBlockers'
@@ -178,7 +178,7 @@ describe('ApplicationWizardView', () => {
 
     // Most wizard tests expect an editable request. Force the main fixture into
     // InProgress status so the redirect guard doesn't trigger, and mock edit to succeed.
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockImplementation(async (id) => {
       const requests = buildOnboardingRequestFixtures()
       const request = structuredClone(requests.find((r) => r.id === id))
@@ -339,7 +339,7 @@ describe('ApplicationWizardView', () => {
   })
 
   it('Step 1 Cancel autosaves with a per-country PUT with the five discrete address fields', async () => {
-    const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest')
+    const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest')
     const wrapper = await mountAt(applyPath(SUBMITTED_ID))
 
     await wrapper.get('[data-testid="field-legal-name"]').setValue('Acme Renamed B.V.')
@@ -372,7 +372,7 @@ describe('ApplicationWizardView', () => {
   })
 
   it('Step 1 renders a Website input and sends its value when it autosaves, blank collapsing to undefined', async () => {
-    const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest')
+    const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest')
     const wrapper = await mountAt(applyPath(SUBMITTED_ID))
 
     expect(wrapper.find('[data-testid="field-website"]').exists()).toBe(true)
@@ -386,7 +386,7 @@ describe('ApplicationWizardView', () => {
   })
 
   it('Step 1 autosave omits website when left blank', async () => {
-    const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest')
+    const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest')
     const wrapper = await mountAt(applyPath(SUBMITTED_ID))
 
     await wrapper.get('[data-testid="wizard-cancel"]').trigger('click')
@@ -597,7 +597,7 @@ describe('ApplicationWizardView', () => {
   })
 
   it('auto-saves Step 1 to backend on forward transition to Step 2 (TDR-CORE-0057)', async () => {
-    const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest')
+    const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest')
     const wrapper = await mountAt(applyPath(SUBMITTED_ID))
 
     await wrapper.get('[data-testid="field-legal-name"]').setValue('Acme Auto-Save B.V.')
@@ -623,7 +623,7 @@ describe('ApplicationWizardView', () => {
     const savePromise = new Promise<void>((resolve) => {
       resolveSave = resolve
     })
-    const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockImplementation(async () => {
+    const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockImplementation(async () => {
       await savePromise
     })
     const wrapper = await mountAt(applyPath(SUBMITTED_ID))
@@ -654,7 +654,7 @@ describe('ApplicationWizardView', () => {
 
   it('aborts forward navigation and remains on Step 1 if auto-save fails (TDR-CORE-0057)', async () => {
     // The seam rejects with an ApiError; an uncoded one shows its own detail (errorMessage's fallback).
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockRejectedValue(
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockRejectedValue(
       new ApiError(500, 'Backend auto-save failure'),
     )
     const wrapper = await mountAt(applyPath(SUBMITTED_ID))
@@ -886,7 +886,7 @@ describe('ApplicationWizardView', () => {
   })
 
   it('Step 1 Cancel stays permissive with the required fields empty — a Draft may be incomplete', async () => {
-    const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest')
+    const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest')
     const wrapper = await mountAt(applyPath(SUBMITTED_ID))
 
     await wrapper.get('[data-testid="field-street"]').setValue('')
@@ -905,7 +905,7 @@ describe('ApplicationWizardView', () => {
   })
 
   it('Step 1 rejects an over-cap legalName with an inline message and refuses both Save and Next (TDR-CORE-0057)', async () => {
-    const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest')
+    const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest')
     const wrapper = await mountAt(applyPath(SUBMITTED_ID))
 
     await wrapper.get('[data-testid="field-legal-name"]').setValue('A'.repeat(LEGAL_NAME_MAX_LENGTH + 1))
@@ -1105,7 +1105,7 @@ describe('ApplicationWizardView', () => {
           identifiers: [euidIdentifier('DED2601V.HRB12345')],
         }),
       )
-      const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+      const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
       const wrapper = await mountAt(applyPath('draft-1'))
 
       const court = wrapper.get('[data-testid="field-registerCourt"]')
@@ -1132,7 +1132,7 @@ describe('ApplicationWizardView', () => {
       vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(
         editableRequest({ identifiers: [kvkIdentifier('11112222')] }),
       )
-      const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+      const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
       const wrapper = await mountAt(applyPath('draft-1'))
 
       await wrapper.get('[data-testid="field-kvkNumber"]').setValue('87654321')
@@ -1149,7 +1149,7 @@ describe('ApplicationWizardView', () => {
       vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(
         editableRequest({ identifiers: [kvkIdentifier('11112222')] }),
       )
-      const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+      const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
       const wrapper = await mountAt(applyPath('draft-1'))
 
       await wrapper.get('[data-testid="field-legal-name"]').setValue('Nieuwe Vaart B.V.')
@@ -1232,7 +1232,7 @@ describe('ApplicationWizardView', () => {
             evidenceDetails: verificationOnFile({ matched: true }),
           }),
         )
-        const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+        const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
         const submit = vi
           .spyOn(onboardingDataSource, 'submitMyOnboardingRequest')
           .mockResolvedValue()
@@ -1429,7 +1429,7 @@ describe('ApplicationWizardView', () => {
       evidenceDetails: verificationOnFile({ matched: true }),
     })
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(sentBackWithVerification)
-    const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     const submitTransition = vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest')
     const resubmit = vi.spyOn(onboardingDataSource, 'resubmitMyOnboardingRequest').mockResolvedValue()
     const wrapper = await mountAt(applyPath(SENT_BACK_ID))
@@ -1705,7 +1705,7 @@ describe('ApplicationWizardView', () => {
       identifiers: [kvkIdentifier('11112222')],
     }
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draft)
-    const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     const submitTransition = vi
       .spyOn(onboardingDataSource, 'submitMyOnboardingRequest')
       .mockResolvedValue()
@@ -1739,7 +1739,7 @@ describe('ApplicationWizardView', () => {
       identifiers: [kvkIdentifier('11112222')],
     }
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(created)
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockResolvedValue()
     const wrapper = await mountAt(applyPath('created-1'))
 
@@ -1752,7 +1752,7 @@ describe('ApplicationWizardView', () => {
   })
 
   it('stays on the wizard when Submit fails so the error is visible', async () => {
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockRejectedValueOnce(
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockRejectedValueOnce(
       new Error('boom'),
     )
     const wrapper = await mountAt(applyPath(SUBMITTED_ID))
@@ -1795,7 +1795,7 @@ describe('ApplicationWizardView', () => {
 
   it('renders each named submit blocker as its own list item, no UUID visible', async () => {
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draftRequest)
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockRejectedValueOnce(
       new ConflictError('Submit is blocked by unmet onboarding requirements', [
         {
@@ -1827,7 +1827,7 @@ describe('ApplicationWizardView', () => {
 
   it('renders three simultaneous blockers as three distinct list items, never merged', async () => {
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draftRequest)
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockRejectedValueOnce(
       new ConflictError('Submit is blocked by unmet onboarding requirements', [
         {
@@ -1863,7 +1863,7 @@ describe('ApplicationWizardView', () => {
   it('words a blocker the wizard has no sentence for from the catalog, not the backend English', async () => {
     i18n.global.locale.value = 'nl-NL'
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draftRequest)
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockRejectedValueOnce(
       new ConflictError('Submit is blocked by unmet onboarding requirements', [
         {
@@ -1886,7 +1886,7 @@ describe('ApplicationWizardView', () => {
 
   it('renders a Save rejected on field constraints (400) as the same named list, not "Validation failed"', async () => {
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draftRequest)
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockRejectedValueOnce(
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockRejectedValueOnce(
       new ValidationError('Validation failed', [
         {
           checkId: 'legalName',
@@ -1909,7 +1909,7 @@ describe('ApplicationWizardView', () => {
 
   it('renders a website refused on Save (400) as a translated sentence in every locale', async () => {
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draftRequest)
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockRejectedValueOnce(
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockRejectedValueOnce(
       new ValidationError('Validation failed', [
         {
           checkId: 'website',
@@ -1949,7 +1949,7 @@ describe('ApplicationWizardView', () => {
 
   it('falls back to the server default message for an unrecognised check id', async () => {
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draftRequest)
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockRejectedValueOnce(
       new ConflictError('Submit is blocked by unmet onboarding requirements', [
         { checkId: 'some.future-check', message: 'Something new asr-service added is missing.' },
@@ -1966,7 +1966,7 @@ describe('ApplicationWizardView', () => {
 
   it('links the registered-address blocker to Step 1', async () => {
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draftRequest)
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockRejectedValueOnce(
       new ConflictError('blocked', [
         { checkId: 'address.line1-present', message: 'A registered office address line is required.' },
@@ -1988,7 +1988,7 @@ describe('ApplicationWizardView', () => {
     'renders the verification-on-file blocker as the %s sentence and links it to Step 2',
     async (locale, sentence) => {
       vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draftRequest)
-      vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+      vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
       vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockRejectedValueOnce(
         new ConflictError('Submit is blocked by unmet onboarding requirements', [
           {
@@ -2044,7 +2044,7 @@ describe('ApplicationWizardView', () => {
 
     beforeEach(() => {
       vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draftRequest)
-      vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+      vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     })
 
     it('removes the terms blocker once the terms are accepted', async () => {
@@ -2145,7 +2145,7 @@ describe('ApplicationWizardView', () => {
     // blocker for it comes back — no navigation is needed to see it, so it
     // renders inline rather than as a jump link (COMP-791).
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draftRequest)
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockRejectedValueOnce(
       new ConflictError('blocked', [
         { checkId: 'terms.signed', message: 'The consortium terms must be accepted.' },
@@ -2168,7 +2168,7 @@ describe('ApplicationWizardView', () => {
     const submitTransition = vi
       .spyOn(onboardingDataSource, 'submitMyOnboardingRequest')
       .mockResolvedValue()
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     const wrapper = await mountAt(applyPath(DRAFT_ID))
 
     // Reach Step 3
@@ -2195,7 +2195,7 @@ describe('ApplicationWizardView', () => {
 
   it('renders the translated generic sentence, not the backend detail, when a 409 carries no named blockers', async () => {
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draftRequest)
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockRejectedValueOnce(
       new ConflictError('Cannot submit a request in status Submitted'),
     )
@@ -2209,7 +2209,7 @@ describe('ApplicationWizardView', () => {
 
   it('shows a submit refused by an unreachable backend in Dutch, not the backend\'s detail', async () => {
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draftRequest)
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockRejectedValueOnce(
       new ApiError(502, UNREACHABLE_DETAIL, 'upstream-unreachable'),
     )
@@ -2225,7 +2225,7 @@ describe('ApplicationWizardView', () => {
 
   it('shows a submit that timed out in English, not the backend\'s detail', async () => {
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue(draftRequest)
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockRejectedValueOnce(
       new UpstreamTimeoutError(TIMEOUT_DETAIL),
     )
@@ -2404,7 +2404,7 @@ describe('ApplicationWizardView', () => {
     })
 
     it('Cancel keeps what was entered, saving it before returning to the list', async () => {
-      const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest')
+      const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest')
       const wrapper = await mountAt(applyPath(SUBMITTED_ID), false, seedUser)
 
       await wrapper.get('[data-testid="field-street"]').setValue('Kade')
@@ -2490,7 +2490,7 @@ describe('ApplicationWizardView', () => {
     it('saves the edits before a breadcrumb click leaves the wizard', async () => {
       let routeAtSave = ''
       const put = vi
-        .spyOn(ctnOnboarding, 'editMyOnboardingRequest')
+        .spyOn(demonstratorOnboarding, 'editMyOnboardingRequest')
         .mockImplementation(async () => {
           routeAtSave = router.currentRoute.value.path
         })
@@ -2507,7 +2507,7 @@ describe('ApplicationWizardView', () => {
     })
 
     it('keeps the applicant on the wizard with the inline error when the leave-save fails', async () => {
-      vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockRejectedValue(
+      vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockRejectedValue(
         new ApiError(500, 'Save failed'),
       )
       const wrapper = await mountAt(applyPath(SUBMITTED_ID), false, seedUser)
@@ -2521,7 +2521,7 @@ describe('ApplicationWizardView', () => {
     })
 
     it('does not save a second time when Cancel already did', async () => {
-      const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest')
+      const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest')
       const wrapper = await mountAt(applyPath(SUBMITTED_ID), false, seedUser)
 
       await wrapper.get('[data-testid="wizard-cancel"]').trigger('click')
@@ -2796,7 +2796,7 @@ describe('MyRequestsView application card', () => {
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest')
       .mockResolvedValueOnce(created)
       .mockResolvedValue(submitted)
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockResolvedValue()
 
     // The applicant arrives from the list, so it is already cached and loaded.
@@ -2835,7 +2835,7 @@ describe('ApplicationWizardView unsaved answers mirrored to localStorage', () =>
     router = createRouter({ history: createMemoryHistory(), routes })
     i18n.global.locale.value = 'en-GB'
     vi.restoreAllMocks()
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     // Built once: the fixtures stamp updatedAt from the clock, and a draft is only restored against an equal one.
     const fixtures = buildOnboardingRequestFixtures()
     fixtures.forEach((fixture) => (fixture.updatedAt = BASE))
@@ -2934,7 +2934,7 @@ describe('ApplicationWizardView unsaved answers mirrored to localStorage', () =>
   })
 
   it('restores every Step 1 field, the invalid one included, after a save the server refused', async () => {
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockRejectedValue(
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockRejectedValue(
       new ValidationError('Validation failed', [
         { checkId: 'postalCode', messageKey: 'onboarding.validation.postalCode', message: 'invalid' },
       ]),
@@ -2987,7 +2987,7 @@ describe('ApplicationWizardView unsaved answers mirrored to localStorage', () =>
     await wrapper.get('[data-testid="wizard-next"]').trigger('click')
     await flushPromises()
 
-    expect(ctnOnboarding.editMyOnboardingRequest).toHaveBeenCalled()
+    expect(demonstratorOnboarding.editMyOnboardingRequest).toHaveBeenCalled()
     expect(draftOf()).toBeNull()
   })
 
@@ -3031,7 +3031,7 @@ describe('ApplicationWizardView unsaved answers mirrored to localStorage', () =>
   })
 
   it('keeps the entry when the save fails', async () => {
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockRejectedValue(new ApiError(500, 'Save failed'))
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockRejectedValue(new ApiError(500, 'Save failed'))
     seedDraft()
     const wrapper = await mountAt(applyPath(SUBMITTED_ID), false, seedUser)
 
@@ -3065,7 +3065,7 @@ describe('ApplicationWizardView unsaved answers mirrored to localStorage', () =>
     vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
       throw new Error('denied')
     })
-    const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     const wrapper = await mountAt(applyPath(SUBMITTED_ID), false, seedUser)
 
     await wrapper.get(`[data-testid="${FIELDS.street}"]`).setValue('Typed Kade')
@@ -3079,7 +3079,7 @@ describe('ApplicationWizardView unsaved answers mirrored to localStorage', () =>
   })
   it('keeps answers typed while a save is in flight, mirrored against the version the save made', async () => {
     let finishPut: () => void = () => {}
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockImplementation(
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockImplementation(
       () => new Promise<void>((resolve) => (finishPut = resolve)),
     )
     seedDraft()

@@ -13,7 +13,7 @@ import {
   type IntakeCountry,
   type SubmitBlocker,
 } from '@/data'
-import { ctnOnboarding, type OnboardingIntake, type SingleRequestResult } from '@/data/ctnOnboarding'
+import { demonstratorOnboarding, type OnboardingIntake, type SingleRequestResult } from '@/data/demonstratorOnboarding'
 import { regionName } from '@/lib/format'
 import { DE_REGISTER_TYPES } from '@/lib/registrationCountries'
 import { FIELD_SELECT_PT } from '@/lib/fieldSelect'
@@ -299,7 +299,7 @@ async function submit() {
   createdWarning.value = null
   for (const name of Object.keys(serverFieldErrors)) delete serverFieldErrors[name]
   try {
-    const created = await ctnOnboarding.createOnboardingRequestAsAdmin(buildIntake())
+    const created = await demonstratorOnboarding.createOnboardingRequestAsAdmin(buildIntake())
     // The new row goes into the store by id; the queue screen loads the full list itself once it opens.
     // A failed single read must not read as a failed create, so the queue's own load covers for it.
     if (created.id) await requests.refreshOne(created.id).catch(() => undefined)

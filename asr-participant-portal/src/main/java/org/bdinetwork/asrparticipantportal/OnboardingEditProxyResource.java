@@ -95,21 +95,21 @@ public class OnboardingEditProxyResource {
     @PUT
     @Authenticated
     @Path("ctn-nl/{requestId}")
-    public Response editCtnNl(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
+    public Response editDemonstratorNl(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
         return relay("PUT", uriInfo, headers, body);
     }
 
     @PUT
     @Authenticated
     @Path("ctn-de/{requestId}")
-    public Response editCtnDe(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
+    public Response editDemonstratorDe(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
         return relay("PUT", uriInfo, headers, body);
     }
 
     @PUT
     @Authenticated
     @Path("ctn-be/{requestId}")
-    public Response editCtnBe(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
+    public Response editDemonstratorBe(@Context UriInfo uriInfo, @Context HttpHeaders headers, byte[] body) {
         return relay("PUT", uriInfo, headers, body);
     }
 

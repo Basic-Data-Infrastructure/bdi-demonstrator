@@ -440,21 +440,22 @@ class DevPreviewRealmSyncTest {
 
     @Test
     @DisplayName("acc's participant realm holds only service accounts and the CTN members, none of whom can sign in")
-    void accParticipantRealm_holdsOnlyServiceAccountsAndTheCtnMembers() {
+    void accParticipantRealm_holdsOnlyServiceAccountsAndTheDemonstratorMembers() {
         JsonNode acc = readJson(
                 ModuleFiles.at("../infrastructure/azure-cluster/envs/acc/keycloak/realms/asr-participant-realm.json"));
-        JsonNode ctnMembers = AccRealms.ctnMembers();
-        Set<String> ctnUsernames = toMapByField(ctnMembers.get("users"), "username").keySet();
+        JsonNode demonstratorMembers = AccRealms.demonstratorMembers();
+        Set<String> demonstratorUsernames = toMapByField(demonstratorMembers.get("users"), "username").keySet();
 
         assertThat(toMapByField(acc.get("users"), "username").values())
                 .as("acc users")
                 .isNotEmpty()
                 .allMatch(user -> user.has("serviceAccountClientId")
-                        || ctnUsernames.contains(user.get("username").asText()));
-        assertThat(ctnMembers.get("users"))
+                        || demonstratorUsernames.contains(user.get("username").asText()));
+        assertThat(demonstratorMembers.get("users"))
                 .as("CTN members' credentials")
                 .allMatch(user -> user.path("credentials").isEmpty());
-        assertThat(acc.get("organizations")).as("acc organizations").isEqualTo(ctnMembers.get("organizations"));
+        assertThat(acc.get("organizations")).as("acc organizations")
+                .isEqualTo(demonstratorMembers.get("organizations"));
         assertThat(toMapByField(acc.get("clients"), "clientId").keySet())
                 .as("acc clients")
                 .noneMatch(clientId -> clientId.startsWith("system-"));

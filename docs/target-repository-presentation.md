@@ -216,10 +216,10 @@ flowchart TD
         direction TB
         subgraph ctn_asr ["ctn-asr"]
             direction TB
-            CTN_Admin["🐳 ctn-admin-portal"]
-            CTN_Part["🐳 ctn-participant-portal"]
-            CTN_Back["🐳 ctn-asr-backend"]
-            CTN_KC["🐳 ctn-keycloak"]
+            DEMONSTRATOR_Admin["🐳 ctn-admin-portal"]
+            DEMONSTRATOR_Part["🐳 ctn-participant-portal"]
+            DEMONSTRATOR_Back["🐳 ctn-asr-backend"]
+            DEMONSTRATOR_KC["🐳 ctn-keycloak"]
             CTNDocs["📄 Solution Strategy"]
         end
 
@@ -246,8 +246,8 @@ flowchart TD
     %% VERTICAL RANK ENFORCERS (HIDDEN)
     Realms ==> UILib
     AdminBase ==> VIES
-    MarketDocs ==> CTN_Admin
-    CTN_Back ==> MoD_Admin
+    MarketDocs ==> DEMONSTRATOR_Admin
+    DEMONSTRATOR_Back ==> MoD_Admin
     MoD_Back ==> Demo_Admin
     linkStyle 0,1,2,3,4 stroke:none,stroke-width:0;
 
@@ -261,41 +261,41 @@ flowchart TD
     SPI -.-> TL
     SPI -.-> LOG
     SPI -.-> SCH
-    SPI -.-> CTN_Back
+    SPI -.-> DEMONSTRATOR_Back
     SPI -.-> MoD_Back
     SPI -.-> Demo_Back
-    Runtime -.-> CTN_Back
+    Runtime -.-> DEMONSTRATOR_Back
     Runtime -.-> MoD_Back
     Runtime -.-> Demo_Back
-    VIES -.-> CTN_Back
-    KVK -.-> CTN_Back
-    GLEIF -.-> CTN_Back
-    IIDE -.-> CTN_Back
-    TL -.-> CTN_Back
-    LOG -.-> CTN_Back
-    SCH -.-> CTN_Back
+    VIES -.-> DEMONSTRATOR_Back
+    KVK -.-> DEMONSTRATOR_Back
+    GLEIF -.-> DEMONSTRATOR_Back
+    IIDE -.-> DEMONSTRATOR_Back
+    TL -.-> DEMONSTRATOR_Back
+    LOG -.-> DEMONSTRATOR_Back
+    SCH -.-> DEMONSTRATOR_Back
     EBSI -.-> Demo_Back
     EIDAS -.-> MoD_Back
     UILib -.-> AdminBase
     UILib -.-> PartBase
-    AdminBase -.-> CTN_Admin
+    AdminBase -.-> DEMONSTRATOR_Admin
     AdminBase -.-> MoD_Admin
     AdminBase -.-> Demo_Admin
-    PartBase -.-> CTN_Part
+    PartBase -.-> DEMONSTRATOR_Part
     PartBase -.-> MoD_Part
     PartBase -.-> Demo_Part
-    Realms -.-> CTN_KC
+    Realms -.-> DEMONSTRATOR_KC
     SPI -.-> BILL
     SPI -.-> REP
     SPI -.-> DASH
     SPI -.-> SRCH
     SPI -.-> FILT
-    BILL -.-> CTN_Back
-    REP -.-> CTN_Back
-    DASH -.-> CTN_Back
+    BILL -.-> DEMONSTRATOR_Back
+    REP -.-> DEMONSTRATOR_Back
+    DASH -.-> DEMONSTRATOR_Back
     SRCH -.-> MoD_Back
     FILT -.-> Demo_Back
-    Realms -.-> CTN_KC
+    Realms -.-> DEMONSTRATOR_KC
     Realms -.-> MoD_KC
     Realms -.-> Demo_KC
     CoreDocs -.-> MarketDocs
@@ -312,7 +312,7 @@ flowchart TD
 
     class SPI,Runtime,Realms,UILib,AdminBase,PartBase,CoreDocs blue;
     class VIES,KVK,GLEIF,IIDE,EBSI,EIDAS,TL,LOG,SCH,BILL,REP,DASH,SRCH,FILT,MarketDocs blue;
-    class CTN_Admin,CTN_Part,CTN_Back,CTN_KC,CTNDocs orange;
+    class DEMONSTRATOR_Admin,DEMONSTRATOR_Part,DEMONSTRATOR_Back,DEMONSTRATOR_KC,CTNDocs orange;
     class MoD_Admin,MoD_Part,MoD_Back,MoD_KC,MoDDocs purple;
     class Demo_Admin,Demo_Part,Demo_Back,Demo_KC,DemoDocs blue;
     class L1,L2,L3 grey;

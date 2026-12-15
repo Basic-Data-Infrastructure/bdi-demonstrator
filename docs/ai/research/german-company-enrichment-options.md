@@ -220,7 +220,7 @@ Per option: what it validates, automation level, cost/constraints, where mention
    (`RegisterManualJudgementCheck.java:7-11`, `BLOCKS_APPROVAL`, admin-overridable with a reason).
    **Caveat / drift (see §7):** this check is composed **only by the core
    `DefaultOnboardingEvaluator`** (the mostly-manual route for countries with no evaluator),
-   **not by `CtnDeOnboardingEvaluator`**. [IMPL]
+   **not by `DemonstratorDeOnboardingEvaluator`**. [IMPL]
 4. **Admin "Enrich now" + override-with-reason** — the admin can trigger enrichment manually
    (COMP-189, [IMPL]) and clear a blocking check with a recorded reason at approve time
    (ADR-00024 override path). Every manual judgement records a reason, audit-visible (COMP-20
@@ -231,15 +231,15 @@ Per option: what it validates, automation level, cost/constraints, where mention
 ## 5. What is implemented today for DE
 
 ### 5a. asr-service (branch feat/t206)
-- **DE intake wizard exists and mints the EUID offline.** `CtnDeOnboardingProvider` +
+- **DE intake wizard exists and mints the EUID offline.** `DemonstratorDeOnboardingProvider` +
   `CreateDeOnboardingReq` take `(registerCourt, registerType∈{HRA,HRB,GnR,PR,VR,GsR},
   registerNumber)` and build `DE<courtCode>.<type><number>` via `BrisCourtCodes`
   (116 courts); unresolvable court is rejected at intake. [IMPL]
-- **DE evaluator exists but adds no DE-local check.** `CtnDeOnboardingEvaluator` composes only
+- **DE evaluator exists but adds no DE-local check.** `DemonstratorDeOnboardingEvaluator` composes only
   the reusable floor checks — `identifier.present` (BLOCKS_SUBMIT), `identifier.available` and
   **`identifier.verified` (BLOCKS_APPROVAL_HARD — the value that differs per country)**, plus
   two ADVISORY `terms.*` placeholders. "Germany adds no country-local check"
-  (`CtnDeOnboardingEvaluator.java:18-46`). [IMPL]
+  (`DemonstratorDeOnboardingEvaluator.java:18-46`). [IMPL]
 - **No DE enricher of any kind.** The DE EUID enricher is ⚪ excluded from the demo; the DE
   external register enricher is ⚪ shape-only ("reuse the TDR-CORE-0113 split + `register.*` checks",
   `ctn-onboarding-enrichment-seam.md §5`). No `handelsregister`, `OffeneRegister`, `BundesAPI`,
@@ -291,7 +291,7 @@ Per option: what it validates, automation level, cost/constraints, where mention
 
 ## 7. Open questions for the upcoming conversation
 
-1. **Does DE get its own manual-judgement gate?** Today `CtnDeOnboardingEvaluator` uses only
+1. **Does DE get its own manual-judgement gate?** Today `DemonstratorDeOnboardingEvaluator` uses only
    `identifier.verified (BLOCKS_APPROVAL_HARD)` and does **not** compose
    `register.manual-judgement` (that check is core/Default-only). COMP-20's "DE = vaak
    ByAdmin-review" intent is therefore **not reflected** in the DE evaluator — is the DE route
@@ -364,7 +364,7 @@ Per option: what it validates, automation level, cost/constraints, where mention
   notes (accept flow, Poort8 DE handling).
 
 ### Code
-- `asr-service/.../nl/ctn/asr/onboarding/de/CtnDeOnboardingEvaluator.java` (floor checks, no DE-local).
+- `asr-service/.../nl/ctn/asr/onboarding/de/DemonstratorDeOnboardingEvaluator.java` (floor checks, no DE-local).
 - `asr-service/.../de/dto/CreateDeOnboardingReq.java:28-68` (DE intake → EUID via BrisCourtCodes).
 - `asr-service/.../nl/ctn/asr/onboarding/BrisCourtCodes.java` + `bris-court-codes.csv` (116 courts).
 - `asr-service/.../onboarding/internal/RegisterManualJudgementCheck.java` (Default-only manual gate).

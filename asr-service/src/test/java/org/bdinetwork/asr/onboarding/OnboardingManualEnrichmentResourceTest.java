@@ -31,7 +31,7 @@ import io.quarkus.test.security.TestSecurity;
 /// trigger, COMP-189): admin-only access, the bare-array EvaluationDelta body (a real change and the nothing-changed
 /// empty array), and the 404 an unknown or soft-deleted request yields. The bean-level MANUAL trigger admission is
 /// pinned in [org.bdinetwork.asr.onboarding.internal.EnrichmentRunTest]; the full Submission-EUID run is pinned in
-/// [nl.ctn.asr.onboarding.EuidEnrichmentRunIT].
+/// [org.bdinetwork.demonstrator.asr.onboarding.EuidEnrichmentRunIT].
 @QuarkusTest
 class OnboardingManualEnrichmentResourceTest {
 

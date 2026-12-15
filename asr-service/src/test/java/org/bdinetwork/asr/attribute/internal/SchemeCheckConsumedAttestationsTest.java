@@ -6,6 +6,9 @@ import org.bdinetwork.asr.attribute.AttestationType;
 import org.bdinetwork.asr.attribute.EvidenceTypeCatalogue;
 import org.bdinetwork.asr.common.SchemeUri;
 import org.bdinetwork.asr.onboarding.ConsumedAttestation;
+import org.bdinetwork.demonstrator.asr.onboarding.be.DemonstratorBeEvidenceTypeCatalogue;
+import org.bdinetwork.demonstrator.asr.onboarding.de.DemonstratorDeEvidenceTypeCatalogue;
+import org.bdinetwork.demonstrator.asr.onboarding.nl.DemonstratorNlEvidenceTypeCatalogue;
 import org.bdinetwork.marketplace.asr.checks.IdentifierEuidVerifiedCheck;
 import org.bdinetwork.marketplace.asr.checks.IdentifierKboVerifiedCheck;
 import org.bdinetwork.marketplace.asr.checks.IdentifierKvkVerifiedCheck;
@@ -15,10 +18,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import nl.ctn.asr.onboarding.be.CtnBeEvidenceTypeCatalogue;
-import nl.ctn.asr.onboarding.de.CtnDeEvidenceTypeCatalogue;
-import nl.ctn.asr.onboarding.nl.CtnNlEvidenceTypeCatalogue;
-
 /// Pins the pairs each identifier-scheme verification check derives from its evidence types through the real
 /// catalogues, composed as CDI injects them.
 ///
@@ -27,7 +26,8 @@ import nl.ctn.asr.onboarding.nl.CtnNlEvidenceTypeCatalogue;
 class SchemeCheckConsumedAttestationsTest {
 
     static final List<EvidenceTypeCatalogue> CATALOGUES = List.of(new DefaultEvidenceTypeCatalogue(),
-            new CtnNlEvidenceTypeCatalogue(), new CtnBeEvidenceTypeCatalogue(), new CtnDeEvidenceTypeCatalogue());
+            new DemonstratorNlEvidenceTypeCatalogue(), new DemonstratorBeEvidenceTypeCatalogue(),
+            new DemonstratorDeEvidenceTypeCatalogue());
 
     private static final SchemeUri KVK = new SchemeUri("urn:iso6523:0106");
     private static final SchemeUri KBO = new SchemeUri("urn:iso6523:0208");

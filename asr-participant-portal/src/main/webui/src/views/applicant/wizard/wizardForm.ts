@@ -1,5 +1,5 @@
 import type { FieldOption, Identifier, IntakeCountry } from '@/data'
-import type { OnboardingEdit } from '@/data/ctnOnboarding'
+import type { OnboardingEdit } from '@/data/demonstratorOnboarding'
 import {
   DE_REGISTER_TYPES,
   idFieldFormatError,

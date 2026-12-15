@@ -53,7 +53,7 @@ class MarketplacePluginArtifactBoundaryTest {
     }
 
     @Test
-    void mappedPluginSources_areNotOwnedByTheCtnAssembly() {
+    void mappedPluginSources_areNotOwnedByTheDemonstratorAssembly() {
         for (String packagePath : List.of(
                 "checks",
                 "document",

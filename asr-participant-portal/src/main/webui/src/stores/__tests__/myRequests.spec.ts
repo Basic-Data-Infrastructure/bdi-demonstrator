@@ -3,7 +3,7 @@ import { createPinia, setActivePinia } from 'pinia'
 
 import { ApiError, ConflictError, SessionExpiredError, UpstreamTimeoutError, onboardingDataSource } from '@/data'
 import type { OnboardingRequest } from '@/data'
-import { ctnOnboarding, type OnboardingEdit } from '@/data/ctnOnboarding'
+import { demonstratorOnboarding, type OnboardingEdit } from '@/data/demonstratorOnboarding'
 import { resetMockOnboardingData, seedMockAwaitingHolderRequests } from '@/data/mock'
 import { useAuthStore } from '@/stores/auth'
 import { useMyRequestsStore, type SaveEdits } from '@basic-data-infrastructure/participant-portal/stores/myRequests.ts'
@@ -20,7 +20,7 @@ const timedOut = () => new UpstreamTimeoutError(TIMEOUT_DETAIL)
 
 /** The save callback the wizard hands the store: the association's own edit endpoint, as ApplicationWizardView does. */
 function saving(edit: OnboardingEdit): SaveEdits {
-  return (requestId) => ctnOnboarding.editMyOnboardingRequest(requestId, edit)
+  return (requestId) => demonstratorOnboarding.editMyOnboardingRequest(requestId, edit)
 }
 
 /** What a view renders for `error` in `locale`, through the same helper every view uses. */
@@ -263,7 +263,7 @@ describe('myRequests store', () => {
   }
 
   it('saves edits for later (per-country PUT) and reloads the current request', async () => {
-    const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest')
+    const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest')
     const store = useMyRequestsStore()
     const id = await sentBackId()
 
@@ -285,7 +285,7 @@ describe('myRequests store', () => {
   })
 
   it('submits by saving then transitioning Created/InProgress to NeedsReview', async () => {
-    const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     const post = vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockResolvedValue()
     // No Draft in the shared fixtures: drive the store off a Draft id and let the
     // post-transition reload report the Submitted the /submit produced.
@@ -309,7 +309,7 @@ describe('myRequests store', () => {
   })
 
   it('does not submit when the pre-submit save fails', async () => {
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockRejectedValueOnce(
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockRejectedValueOnce(
       new ApiError(409, 'Cannot edit a request in status Approved'),
     )
     const post = vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest')
@@ -326,7 +326,7 @@ describe('myRequests store', () => {
   })
 
   it('records the named submit blockers a refusal carries', async () => {
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValueOnce()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValueOnce()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockRejectedValueOnce(
       new ConflictError('Submit is blocked by unmet onboarding requirements', [
         {
@@ -354,7 +354,7 @@ describe('myRequests store', () => {
   })
 
   it('clears stale blockers on the next write', async () => {
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValueOnce()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValueOnce()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockRejectedValueOnce(
       new ConflictError('blocked', [
         { checkId: 'address.line1-present', message: 'A registered office address line is required.' },
@@ -364,7 +364,7 @@ describe('myRequests store', () => {
     await store.submit('draft-1', saving({ country: 'NL', request: { legalName: 'X', applicantName: 'Y' } }))
     expect(store.currentBlockers).toHaveLength(1)
 
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValueOnce()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValueOnce()
     await store.saveForLater('draft-1', saving({ country: 'NL', request: { legalName: 'X', applicantName: 'Y' } }))
 
     expect(store.currentBlockers).toEqual([])
@@ -386,7 +386,7 @@ describe('myRequests store', () => {
   })
 
   it('resubmits by saving then transitioning SentBack to NeedsReview', async () => {
-    const put = vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest')
+    const put = vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest')
     const post = vi.spyOn(onboardingDataSource, 'resubmitMyOnboardingRequest')
     const store = useMyRequestsStore()
     const id = await sentBackId()
@@ -404,7 +404,7 @@ describe('myRequests store', () => {
   })
 
   it('records a save failure and leaves the request untransitioned', async () => {
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockRejectedValueOnce(
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockRejectedValueOnce(
       new ApiError(409, 'Cannot edit a request in status Approved'),
     )
     const store = useMyRequestsStore()
@@ -444,7 +444,7 @@ describe('myRequests store', () => {
       .mockResolvedValue([
         { id: 'draft-1', status: 'InProgress', legalName: 'Acme B.V.' } as OnboardingRequest,
       ])
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue({
       id: 'draft-1',
@@ -471,7 +471,7 @@ describe('myRequests store', () => {
       .mockResolvedValue([
         { id: 'draft-1', status: 'InProgress', legalName: 'Acme B.V.' } as OnboardingRequest,
       ])
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'getMyOnboardingRequest').mockResolvedValue({
       id: 'draft-1',
@@ -494,7 +494,7 @@ describe('myRequests store', () => {
     vi.spyOn(onboardingDataSource, 'listMyOnboardingRequests').mockResolvedValue([
       { id: 'draft-1', status: 'InProgress', legalName: 'Acme B.V.' } as OnboardingRequest,
     ])
-    vi.spyOn(ctnOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
+    vi.spyOn(demonstratorOnboarding, 'editMyOnboardingRequest').mockResolvedValue()
     vi.spyOn(onboardingDataSource, 'submitMyOnboardingRequest').mockRejectedValueOnce(
       new ConflictError('Submit is blocked by unmet onboarding requirements', [
         { checkId: 'address.line1-present', message: 'A registered office address line is required.' },

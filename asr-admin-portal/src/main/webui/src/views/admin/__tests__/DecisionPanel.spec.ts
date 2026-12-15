@@ -134,7 +134,7 @@ const NL_GROUPS: Group[] = [
   },
 ]
 
-/** Mirrors CtnNlOnboardingEvaluator's three-decision NL shape (TDR-CORE-0016). */
+/** Mirrors DemonstratorNlOnboardingEvaluator's three-decision NL shape (TDR-CORE-0016). */
 const NL_EVALUATION: Evaluation = evaluation('WAITING', NL_CHECKS, NL_GROUPS)
 
 /**

@@ -55,7 +55,7 @@ class GleifEnabledDefaultTest {
     ///
     /// @implNote Pins current behaviour, not a wish. Tests stay offline through the global
     ///           [org.bdinetwork.asr.onboarding.StubGleifLeiClient], and [GleifEnricherDisabledTest] proves the absent
-    ///           bean under [nl.ctn.asr.onboarding.ConditionalEnricherGatesOffProfile].
+    ///           bean under [org.bdinetwork.demonstrator.asr.onboarding.ConditionalEnricherGatesOffProfile].
     @ParameterizedTest
     @ValueSource(strings = { "GLEIF_ENABLED", "gleif.enabled" })
     @DisplayName("test: .env turning GLEIF on beats the %test pin")

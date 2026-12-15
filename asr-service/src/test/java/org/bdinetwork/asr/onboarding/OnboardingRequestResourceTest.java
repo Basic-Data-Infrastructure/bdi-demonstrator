@@ -51,8 +51,8 @@ import io.restassured.http.ContentType;
 
 /// Tests the back-office read API of the Intake module: status codes, role enforcement and RFC 9457 problem shapes.
 /// Intake itself moved to the country providers (`POST /v1/onboarding/ctn-nl`, tested in
-/// [nl.ctn.asr.onboarding.CtnNlOnboardingProviderTest]); intake rules are tested at the service interface
-/// in [OnboardingRequestServiceTest].
+/// [org.bdinetwork.demonstrator.asr.onboarding.DemonstratorNlOnboardingProviderTest]); intake rules are tested at the
+/// service interface in [OnboardingRequestServiceTest].
 @QuarkusTest
 class OnboardingRequestResourceTest {
 
@@ -270,7 +270,7 @@ class OnboardingRequestResourceTest {
     /// Intake moved to the country providers: this resource no longer accepts POST, and the permit block went with it
     /// (authenticated-by-default again).
     @Test
-    void post_intakeMovedToCtnProvider_noLongerAccepted() {
+    void post_intakeMovedToDemonstratorProvider_noLongerAccepted() {
         given().contentType(ContentType.JSON).body(validPayload("12345678")).when().post(PATH).then().statusCode(401);
     }
 

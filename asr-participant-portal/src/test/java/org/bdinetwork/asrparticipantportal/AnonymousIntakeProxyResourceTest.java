@@ -28,7 +28,7 @@ class AnonymousIntakeProxyResourceTest {
 
     @Test
     @DisplayName("anonymous POST ctn-nl relays to asr-service with no bearer")
-    void anonymousIntake_ctnNl_relaysWithoutBearer() {
+    void anonymousIntake_demonstratorNl_relaysWithoutBearer() {
         given().header("X-Requested-With", "JavaScript")
                 .contentType("application/json").body("{}")
                 .when().post("/api/v1/onboarding/ctn-nl")
@@ -40,7 +40,7 @@ class AnonymousIntakeProxyResourceTest {
 
     @Test
     @DisplayName("anonymous POST ctn-de relays to asr-service with no bearer")
-    void anonymousIntake_ctnDe_relaysWithoutBearer() {
+    void anonymousIntake_demonstratorDe_relaysWithoutBearer() {
         given().header("X-Requested-With", "JavaScript")
                 .contentType("application/json").body("{}")
                 .when().post("/api/v1/onboarding/ctn-de")
@@ -52,7 +52,7 @@ class AnonymousIntakeProxyResourceTest {
 
     @Test
     @DisplayName("anonymous POST ctn-be relays to asr-service with no bearer")
-    void anonymousIntake_ctnBe_relaysWithoutBearer() {
+    void anonymousIntake_demonstratorBe_relaysWithoutBearer() {
         given().header("X-Requested-With", "JavaScript")
                 .contentType("application/json").body("{}")
                 .when().post("/api/v1/onboarding/ctn-be")

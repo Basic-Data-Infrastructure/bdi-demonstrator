@@ -66,7 +66,7 @@ replaces both). No cherry-picks.
    intake guard exist; no management functionality. Stays parked.
 8. **Enforcement** (`ModuleBoundaryTest`): `SEAM_SUBPACKAGES += entity`;
    `accessClassesThat` → `dependOnClassesThat`; analyze scope widened to all production
-   roots (`org.bdinetwork`, `nl.ctn`); `MODULES += {onboarding, evidence}`; two-graph
+   roots (`org.bdinetwork`, `org.bdinetwork.demonstrator`); `MODULES += {onboarding, evidence}`; two-graph
    cycle rule (data graph = deps into `M.entity..`, behavior graph = deps into
    root+`dto`+`exceptions`), fallback to single-graph if ArchUnit filtering turns gnarly.
 9. **Missing FK**: changelog `023-fk-legal-entity-identifier-onboarding-request.yaml` —
