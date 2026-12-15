@@ -439,7 +439,7 @@ describe('MyRequestsView (applicant list)', () => {
       const wrapper = await mountAt('/my-requests')
 
       expect(wrapper.get('h1').text()).toBe('Requests')
-      expect(wrapper.get('h1 + p').text()).toBe('Your applications to join the association register.')
+      expect(wrapper.get('h1 + p').text()).toBe('Your applications to join the BDI Demonstrator Association.')
     })
 
     it('footer points at the public website through the existing route link', async () => {

@@ -27,5 +27,10 @@
   "documentTitle": {
     "admin": "BDI Demonstrator Association — Beheer",
     "participant": "BDI Demonstrator Association — Deelnemersportaal"
+  },
+  "details": {
+    "evidenceModal": {
+      "computedSource": "Berekend door de BDI Demonstrator Association uit eigen gegevens · live gecontroleerd"
+    }
   }
 }

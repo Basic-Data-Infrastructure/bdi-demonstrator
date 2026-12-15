@@ -45,7 +45,7 @@ describe('PublicShell', () => {
   it('renders the routed public screen inside its content zone', async () => {
     const wrapper = await mountShell('/')
 
-    expect(wrapper.find('main').text()).toContain('Join the association register')
+    expect(wrapper.find('main').text()).toContain('Join the BDI Demonstrator Association')
   })
 
   // The switcher is production-visible here, not behind a localhost-only
@@ -60,7 +60,7 @@ describe('PublicShell', () => {
 
   it('switches the rendered copy when the visitor picks another language', async () => {
     const wrapper = await mountShell('/')
-    expect(wrapper.find('main').text()).toContain('Join the association register')
+    expect(wrapper.find('main').text()).toContain('Join the BDI Demonstrator Association')
 
     await wrapper
       .findComponent({ name: 'LocaleSelector' })

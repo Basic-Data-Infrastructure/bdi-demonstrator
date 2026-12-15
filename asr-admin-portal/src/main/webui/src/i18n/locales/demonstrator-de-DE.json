@@ -27,5 +27,10 @@
   "documentTitle": {
     "admin": "BDI Demonstrator Association — Verwaltung",
     "participant": "BDI Demonstrator Association — Teilnehmerportal"
+  },
+  "details": {
+    "evidenceModal": {
+      "computedSource": "Von der BDI Demonstrator Association aus eigenen Daten berechnet · live geprüft"
+    }
   }
 }

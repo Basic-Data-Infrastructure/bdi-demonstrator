@@ -2267,7 +2267,7 @@ describe('DecisionPanel — the evidence modal', () => {
     )
   })
 
-  it('says a check that reads no evidence is computed live by ASR from its own records', async () => {
+  it('says a check that reads no evidence is computed live by the BDI Demonstrator Association from its own records', async () => {
     const computedCheck: CheckResult = { ...CHECK_A, evidence: undefined }
     const testEvaluation: Evaluation = evaluation('ATTENTION', [computedCheck], [
       {
@@ -2281,7 +2281,7 @@ describe('DecisionPanel — the evidence modal', () => {
     await openEvidenceModal(wrapper, 'terms-and-conditions-accepted')
 
     expect(inBody().find('[data-testid="modal-check-computed-source"]').text()).toBe(
-      "Computed by ASR from its own records · checked live",
+      "Computed by the BDI Demonstrator Association from its own records · checked live",
     )
   })
 

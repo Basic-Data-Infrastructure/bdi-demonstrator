@@ -6,7 +6,10 @@
         "lead": "Register your organisation to securely share and access trade data with verified partners across the network."
       }
     },
-    "brand": "BDI Demonstrator Association"
+    "brand": "BDI Demonstrator Association",
+    "landing": {
+      "title": "Join the BDI Demonstrator Association"
+    }
   },
   "participant": {
     "overview": {
@@ -21,6 +24,9 @@
     "profile": {
       "systemsPage": {
         "lead": "Registered systems that interact with the BDI Demonstrator Association."
+      },
+      "page": {
+        "detailsFootnote": "If you would like to change details that cannot be edited here, please contact the BDI Demonstrator Association team."
       }
     },
     "suspendedBanner": {
@@ -31,10 +37,28 @@
     "title": "BDI Demonstrator Association"
   },
   "applicant": {
-    "brand": "BDI Demonstrator Association"
+    "brand": "BDI Demonstrator Association",
+    "myRequests": {
+      "lead": "Your applications to join the BDI Demonstrator Association."
+    },
+    "apply": {
+      "complete": {
+        "terms": "I have read and accept the terms & conditions of the BDI Demonstrator Association."
+      }
+    },
+    "appStatus": {
+      "Approved": {
+        "body": "Your organisation is now an active participant in the BDI Demonstrator Association."
+      }
+    }
   },
   "documentTitle": {
     "admin": "BDI Demonstrator Association — Admin",
     "participant": "BDI Demonstrator Association — Participant portal"
+  },
+  "details": {
+    "evidenceModal": {
+      "computedSource": "Computed by the BDI Demonstrator Association from its own records · checked live"
+    }
   }
 }

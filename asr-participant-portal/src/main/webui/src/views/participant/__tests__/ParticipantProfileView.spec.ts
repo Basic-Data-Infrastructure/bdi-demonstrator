@@ -377,7 +377,7 @@ describe('ParticipantProfileView — variant C (summary strip, then tabs)', () =
 
     const panel = wrapper.get('[data-testid="participant-panel-basics"]')
     expect(panel.get('[data-testid="participant-basics-footer-note"]').text()).toBe(
-      'If you would like to change details that cannot be edited here, please contact the ASR team.',
+      'If you would like to change details that cannot be edited here, please contact the BDI Demonstrator Association team.',
     )
     for (const section of panel.findAll('[data-testid="participant-basics-section"]')) {
       expect(section.classes()).toEqual(expect.arrayContaining(['rounded-card', 'border', 'border-line']))
