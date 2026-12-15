@@ -1,7 +1,7 @@
 name: fixture
 on:
   push:
-    paths: ['ctn-deploy-prod/envs/prod/**']
+    paths: ['demonstrator-deploy-prod/envs/prod/**']
 jobs:
   j:
     runs-on: ubuntu-latest

@@ -1,8 +1,8 @@
 # Defaults describe the preview environment.
 namespace: asr
 
-# Public hosts are asr.<domainLabel>.inlandbase.com, asr-admin.<domainLabel>.inlandbase.com
-# and id.<domainLabel>.inlandbase.com.
+# Public hosts are asr.<domainLabel>.demonstrator.bdinetwork.org, asr-admin.<domainLabel>.demonstrator.bdinetwork.org
+# and id.<domainLabel>.demonstrator.bdinetwork.org.
 domainLabel: preview
 
 # Namespaces of the in-cluster services the backend calls.
@@ -10,7 +10,7 @@ keycloakNamespace: keycloak
 mailpitNamespace: mailpit
 
 # Sender of every mail the register sends, "Display Name <address>". Same value as the keycloak chart's mailFrom.
-mailFrom: "Connected Trade Network <noreply@inlandbase.com>"
+mailFrom: "Connected Trade Network <noreply@demonstrator.bdinetwork.org>"
 
 # Leading segment of every Key Vault key the ExternalSecrets read.
 keyVaultPrefix: dev
@@ -65,13 +65,13 @@ securityContext:
 # Liquibase contexts the migration Job applies. prod is the schema; further contexts add seed data.
 # Empty renders no QUARKUS_LIQUIBASE_CONTEXTS, so the image's pinned default applies (prod, from
 # asr-service's application.properties), as in a Kustomize app that does not widen it.
-# The Job is a pre-install/pre-upgrade hook. Its ctn-asr-db-migration Secret comes from an
+# The Job is a pre-install/pre-upgrade hook. Its demonstrator-asr-db-migration Secret comes from an
 # ExternalSecret that is itself a hook of lower weight (external-secrets.yaml), so the source
 # exists on a first install before the Job starts. Hook resources are outside the release:
 # helm uninstall leaves that ExternalSecret and its Secret behind.
 migrations:
   contexts: prod
-  # job: the pre-install/pre-upgrade hook Job above. initContainer: ctn-asr-api's liquibase-update
+  # job: the pre-install/pre-upgrade hook Job above. initContainer: demonstrator-asr-api's liquibase-update
   # init container runs the same container before the backend starts, and the migration
   # ExternalSecret is an ordinary object with creationPolicy Owner: what the Kustomize overlays
   # render, for an environment the chart takes over from them.
@@ -86,7 +86,7 @@ migrations:
     limits:
       memory: 1Gi
 
-# When set, ctn-asr-api's Deployment selector, pod labels and Service selector carry
+# When set, demonstrator-asr-api's Deployment selector, pod labels and Service selector carry
 # app.kubernetes.io/version with this value as well as the name. A Deployment's selector cannot
 # change in place, so an environment taken over from the Kustomize overlays (which select on
 # their development version) keeps theirs. Empty: the name only.
@@ -114,7 +114,7 @@ registerCredentials:
 certificate:
   enabled: false
   # Names of the Secrets the Certificates write and the Ingress TLS blocks read.
-  apiSecretName: ctn-asr-api-host-tls
+  apiSecretName: demonstrator-asr-api-host-tls
   adminSecretName: asr-admin-portal-host-tls
 
 # How the public hosts are exposed. ingress: an Ingress per host (ingress-nginx, the TSL estate).
@@ -128,7 +128,7 @@ gateway:
   namespace: gateways
   sectionName: https
 
-# Extra environment variables for the ctn-asr-api container, appended after the chart's own.
+# Extra environment variables for the demonstrator-asr-api container, appended after the chart's own.
 # Each entry is a complete Kubernetes env item (name plus value or valueFrom).
 # A name the chart already sets for the container fails the render.
 extraEnv: []

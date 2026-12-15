@@ -16,7 +16,7 @@
 # same rule as .claude/skills/preview-test-notes/scripts/tickets-since.sh, plus two exclusions:
 #   - the second parent of a first-parent merge whose tree equals its first parent's (a merge that
 #     only re-records history, e.g. of a branch that was squash-merged before) and what it reaches;
-#   - a commit whose every changed file is under ctn-deploy/: a release commit, which names the
+#   - a commit whose every changed file is under demonstrator-deploy/: a release commit, which names the
 #     standing release ticket.
 #
 # Without a version only the keys are printed: pin-release.sh lists the tickets an environment
@@ -44,10 +44,10 @@ done < <(git rev-list --merges --first-parent "$from_sha..$to_sha")
 not_args=()
 [[ ${#excludes[@]} -eq 0 ]] || not_args=(--not "${excludes[@]}")
 
-only_deploy() { # commit -> 0 when it changes at least one file and every one is under ctn-deploy/
+only_deploy() { # commit -> 0 when it changes at least one file and every one is under demonstrator-deploy/
   local files
   files="$(git diff-tree --no-commit-id --name-only -r "$1")"
-  [[ -n "$files" ]] && ! grep -qv '^ctn-deploy/' <<<"$files"
+  [[ -n "$files" ]] && ! grep -qv '^demonstrator-deploy/' <<<"$files"
 }
 
 # The version heading is printed only when a version argument was given.

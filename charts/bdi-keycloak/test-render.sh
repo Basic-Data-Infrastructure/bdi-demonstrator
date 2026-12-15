@@ -24,7 +24,7 @@
 #     and every kcadm.sh call in a container's command passes --config;
 # with a scratch values file that sets image.digest, the Deployment and the master-users Job
 # both run <repository>@sha256:<digest> with IfNotPresent;
-# for every deployed values file ctn-deploy/envs/<env>/keycloak.values.yaml: the pull-policy,
+# for every deployed values file demonstrator-deploy/envs/<env>/keycloak.values.yaml: the pull-policy,
 # securityContext and read-only-write checks, every container by digest, and the same manifests
 # as ci/<env>-values.yaml's render up to the image reference, all on the operator render;
 # on the Application renders (the ci values, the deployed values, and every Application under
@@ -212,14 +212,14 @@ for values in "$CHART_DIR"/ci/*-values.yaml; do
   check_readonly_writes "$env" "$WORK/$env-operator.yaml"
 done
 
-# The deployed values of every environment that runs on the chart (ctn-deploy/envs/<env>/):
+# The deployed values of every environment that runs on the chart (demonstrator-deploy/envs/<env>/):
 # the same checks, every container by digest, and otherwise the render of that environment's
 # parity fixture ci/<env>-values.yaml, so the Kustomize parity carries over to what is deployed.
 IMAGE_REF='(.. | select(tag == "!!map" and has("image"))) |= (.image |= sub("(@sha256:[0-9a-f]{64}|:[^:/@]+)$", "") | del(.imagePullPolicy))'
 # The smoke Job is the one object a deployed render has and its ci fixture lacks.
 WITHOUT_SMOKE='select((.kind == "Job" and .metadata.name == "keycloak-smoke") | not)'
 shopt -s nullglob
-deployed=("$ROOT"/ctn-deploy/envs/*/keycloak.values.yaml)
+deployed=("$ROOT"/demonstrator-deploy/envs/*/keycloak.values.yaml)
 shopt -u nullglob
 for values in ${deployed[@]+"${deployed[@]}"}; do
   env="$(basename "$(dirname "$values")")"
@@ -367,7 +367,7 @@ done
 # A smoke retry budget whose deadline would pass 300 s fails the render, saying so: tst's four
 # checks at 20 attempts of 10 s are 860 s.
 printf 'smoke:\n  attempts: 20\n' >"$WORK/smoke-long.yaml"
-if VALUES_OVERRIDE="$ROOT/ctn-deploy/envs/tst/keycloak.values.yaml" EXTRA_VALUES="$WORK/smoke-long.yaml" render tst >/dev/null 2>"$WORK/err"; then
+if VALUES_OVERRIDE="$ROOT/demonstrator-deploy/envs/tst/keycloak.values.yaml" EXTRA_VALUES="$WORK/smoke-long.yaml" render tst >/dev/null 2>"$WORK/err"; then
   fail "deployed-tst with smoke.attempts 20 (an 860 s deadline) rendered instead of failing"
 elif grep -q "deadline would be 860 s, over 300" "$WORK/err"; then
   pass "deployed-tst with smoke.attempts 20 fails the render: the Job's deadline would be 860 s, over 300"
@@ -646,7 +646,7 @@ check_mail_from() { # $1: label; $2: render file; $3: expected address; $4: expe
     fail "$1: sender renders as '$name' <$address>, expected '$4' <$3>"
   fi
 }
-check_mail_from "preview" "$WORK/preview-operator.yaml" "noreply@inlandbase.com" "Connected Trade Network"
+check_mail_from "preview" "$WORK/preview-operator.yaml" "noreply@demonstrator.bdinetwork.org" "Connected Trade Network"
 printf 'mailFrom: "Example Mail <sender@example.org>"\n' >"$WORK/mail-from-values.yaml"
 EXTRA_VALUES="$WORK/mail-from-values.yaml" render preview >"$WORK/mail-from.yaml"
 check_mail_from "mailFrom override" "$WORK/mail-from.yaml" "sender@example.org" "Example Mail"

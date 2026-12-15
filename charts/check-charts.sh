@@ -16,7 +16,7 @@
 # release name in release_of, at least one ci/*-values.yaml and an executable test-render.sh;
 # a chart missing any of them fails the check, by name. Then, for each chart and each
 # ci/*-values.yaml render, and each render of a deployed values file
-# ctn-deploy/envs/<env>/<release>.values.yaml and of a Sirrus landing-zone values file
+# demonstrator-deploy/envs/<env>/<release>.values.yaml and of a Sirrus landing-zone values file
 # infrastructure-ilb/azure-cluster/envs/<env>/<release>.values.yaml (for bdi-keycloak, twice for dev, tst and acc: the
 # Application render, which holds no keycloak-master-users Job, and the operator render, the same
 # values plus charts/bdi-keycloak/master-users-run.yaml, which does):
@@ -34,7 +34,7 @@
 #      (ASR_CONTRACT_ENV, with per-environment values from asr_required_value) is sourced from infrastructure/azure-cluster/envs/asr-env-contract.sh,
 #      the one source check-envs.sh also sources; the upload floor is read from check-envs.sh.
 # Then the chart render tests (charts/*/test-render.sh); the mailFrom agreement of bdi-asr and
-# bdi-keycloak, as chart defaults and per ctn-deploy environment, with its own self-test; and a self-test: every values file
+# bdi-keycloak, as chart defaults and per demonstrator-deploy environment, with its own self-test; and a self-test: every values file
 # charts/check-fixtures/<chart>/<env>--<finding>[--<variant>].yaml, layered over the chart's
 # ci/<env>-values.yaml (and, for bdi-keycloak's master-users finding, over master-users-run.yaml
 # too, the operator render), must make the rules report a finding of that kind, and the fixture's
@@ -119,11 +119,11 @@ pipe_ok() {
 
 leaks() { # env, key-vault-prefix, rendered file
   local env=$1 prefix=$2 file=$3
-  grep -oE '[*a-z0-9.-]*preview\.inlandbase\.com' "$file" \
-    | grep -vE "(^|\.)$env\.preview\.inlandbase\.com\$" | sed 's/^/host       /'
+  grep -oE '[*a-z0-9.-]*preview\.demonstrator\.bdinetwork\.org' "$file" \
+    | grep -vE "(^|\.)$env\.preview\.demonstrator\.bdinetwork\.org\$" | sed 's/^/host       /'
   pipe_ok "${PIPESTATUS[@]}" || return 1
   grep -oE "[^ \"']*$env\.preview[^ \"']*" "$file" \
-    | grep -vE "$env\.preview\.inlandbase\.com" | sed 's/^/label-seg  /'
+    | grep -vE "$env\.preview\.demonstrator\.bdinetwork\.org" | sed 's/^/label-seg  /'
   pipe_ok "${PIPESTATUS[@]}" || return 1
   grep -E '^  namespace: ' "$file" \
     | grep -vE "^  namespace: (asr|keycloak|mailpit)-$env\$" | sed 's/^ */namespace  /'
@@ -187,8 +187,8 @@ master_users_app_gaps() { # env, rendered Application-style keycloak file
 
 asr_env_value() { # rendered asr file, env var name; <valueFrom> for a reference, empty if unset
   local got
-  got="$(yq -N -r "select(.kind == \"Deployment\" and .metadata.name == \"ctn-asr-api\")
-    | .spec.template.spec.containers[] | select(.name == \"ctn-asr-api\")
+  got="$(yq -N -r "select(.kind == \"Deployment\" and .metadata.name == \"demonstrator-asr-api\")
+    | .spec.template.spec.containers[] | select(.name == \"demonstrator-asr-api\")
     | .env[] | select(.name == \"$2\") | .value" "$1" | sed '/^$/d')" \
     || { echo "asr_env_value: yq failed reading env $2" >&2; return 1; }
   [[ "$got" != null ]] || got="<valueFrom>"
@@ -199,11 +199,11 @@ asr_env_gaps() { # rendered asr file, environment
   # An env var that reads as empty is a finding, so a yq that exits 0 and prints nothing would
   # report every required var missing and let a fixture that expects exactly that pass. The
   # container itself must be read first.
-  container="$(yq -N -r 'select(.kind == "Deployment" and .metadata.name == "ctn-asr-api")
-    | .spec.template.spec.containers[] | select(.name == "ctn-asr-api") | .name' "$file")" \
-    || { echo "asr_env_gaps: yq failed reading the ctn-asr-api container" >&2; return 1; }
-  [[ "$container" == ctn-asr-api ]] \
-    || { echo "asr_env_gaps: yq read no ctn-asr-api container from $file, so no env var can be trusted" >&2; return 1; }
+  container="$(yq -N -r 'select(.kind == "Deployment" and .metadata.name == "demonstrator-asr-api")
+    | .spec.template.spec.containers[] | select(.name == "demonstrator-asr-api") | .name' "$file")" \
+    || { echo "asr_env_gaps: yq failed reading the demonstrator-asr-api container" >&2; return 1; }
+  [[ "$container" == demonstrator-asr-api ]] \
+    || { echo "asr_env_gaps: yq read no demonstrator-asr-api container from $file, so no env var can be trusted" >&2; return 1; }
   for name in "${ASR_CONTRACT_ENV[@]}"; do
     got="$(asr_env_value "$file" "$name")" || return 1
     asr_env_gap "$name" "$got" "$(asr_required_value "$env" "$name")"
@@ -276,7 +276,7 @@ render() { # chart, release, output file, values files...
 }
 
 # The chart's Helm release name, which is also the unit name of its deployed values files
-# ctn-deploy/envs/<env>/<unit>.values.yaml. Prints nothing for a chart it does not know.
+# demonstrator-deploy/envs/<env>/<unit>.values.yaml. Prints nothing for a chart it does not know.
 release_of() {
   case "$1" in
     bdi-asr) echo asr ;;
@@ -370,7 +370,7 @@ stages() { # chart, release, label, env, file, variant, values files...
 
 mkdir -p "$WORK/renders"
 # The parity fixtures ci/<env>-values.yaml, then every deployed values file
-# ctn-deploy/envs/<env>/<unit>.values.yaml and infrastructure-ilb/azure-cluster/envs/<env>/<unit>.values.yaml
+# demonstrator-deploy/envs/<env>/<unit>.values.yaml and infrastructure-ilb/azure-cluster/envs/<env>/<unit>.values.yaml
 # (unit is the chart's release_of), checked under
 # the same stages and the isolation rules of its env. A chart with no release name is
 # reported above and not rendered.
@@ -378,7 +378,7 @@ shopt -s nullglob
 for chart in "${CHARTS[@]}"; do
   release="$(release_of "$chart")"
   [[ -n "$release" ]] || continue
-  for values in "$CHARTS_DIR/$chart"/ci/*-values.yaml "$ROOT"/ctn-deploy/envs/*/"$release".values.yaml \
+  for values in "$CHARTS_DIR/$chart"/ci/*-values.yaml "$ROOT"/demonstrator-deploy/envs/*/"$release".values.yaml \
     "$ROOT"/infrastructure-ilb/azure-cluster/envs/*/"$release".values.yaml; do
     if [[ "$values" == "$ROOT"/infrastructure-ilb/* ]]; then
       env="$(basename "$(dirname "$values")")"
@@ -386,7 +386,7 @@ for chart in "${CHARTS[@]}"; do
       label="$chart/ilb-$env"
       operator_file="$WORK/renders/$chart-ilb-$env-operator.yaml"
       operator_label="$chart/ilb-$env (operator)"
-    elif [[ "$values" == "$ROOT"/ctn-deploy/* ]]; then
+    elif [[ "$values" == "$ROOT"/demonstrator-deploy/* ]]; then
       env="$(basename "$(dirname "$values")")"
       file="$WORK/renders/$chart-deployed-$env.yaml"
       label="$chart/deployed-$env"
@@ -463,9 +463,9 @@ mail_from_gaps() { # deploy root holding envs/<env>/, bdi-asr values, bdi-keyclo
   done
 }
 
-findings="$(mail_from_gaps "$ROOT/ctn-deploy" "$CHARTS_DIR/bdi-asr/values.yaml" "$CHARTS_DIR/bdi-keycloak/values.yaml")"
+findings="$(mail_from_gaps "$ROOT/demonstrator-deploy" "$CHARTS_DIR/bdi-asr/values.yaml" "$CHARTS_DIR/bdi-keycloak/values.yaml")"
 if [[ -z "$findings" ]]; then
-  pass "mailFrom: bdi-asr and bdi-keycloak agree, as chart defaults and in every ctn-deploy environment"
+  pass "mailFrom: bdi-asr and bdi-keycloak agree, as chart defaults and in every demonstrator-deploy environment"
 else
   echo "$findings"
   fail "mailFrom: bdi-asr and bdi-keycloak disagree"

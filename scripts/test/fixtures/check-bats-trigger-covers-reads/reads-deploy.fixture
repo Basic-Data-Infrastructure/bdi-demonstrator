@@ -1,2 +1,2 @@
-# Fixture: a read under ctn-deploy/.
-read_values() { cat "$REPO_ROOT/ctn-deploy/envs/dev/asr.values.yaml"; }
+# Fixture: a read under demonstrator-deploy/.
+read_values() { cat "$REPO_ROOT/demonstrator-deploy/envs/dev/asr.values.yaml"; }

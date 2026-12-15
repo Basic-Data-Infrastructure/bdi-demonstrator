@@ -49,10 +49,10 @@ class OAuth2SmtpTransportIT {
                 SIGN_IN.formatted(OAuth2SmtpRelayProfile.LASTING_TOKEN),
                 SIGN_IN.formatted(OAuth2SmtpRelayProfile.LASTING_TOKEN));
         assertThat(relay.envelopeSenders()).hasSize(3)
-                .allSatisfy(sender -> assertThat(sender).startsWith("<noreply@inlandbase.com>"));
+                .allSatisfy(sender -> assertThat(sender).startsWith("<noreply@demonstrator.bdinetwork.org>"));
         assertThat(relay.messages()).hasSize(3);
         assertThat(relay.messages().getFirst()).contains("To: first@example.com", "Subject: Verification Subject",
-                "From: Connected Trade Network <noreply@inlandbase.com>");
+                "From: Connected Trade Network <noreply@demonstrator.bdinetwork.org>");
 
         RelayLifecycle.tokenEndpoint().verify(2, postRequestedFor(urlPathEqualTo(OAuth2SmtpRelayProfile.TOKEN_PATH))
                 .withRequestBody(containing("grant_type=client_credentials"))

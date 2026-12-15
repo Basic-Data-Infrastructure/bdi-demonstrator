@@ -1,7 +1,7 @@
 name: fixture
 on:
   push:
-    paths: ['ctn-deployy?/ladder.yaml']
+    paths: ['demonstrator-deployy?/ladder.yaml']
 jobs:
   j:
     runs-on: ubuntu-latest

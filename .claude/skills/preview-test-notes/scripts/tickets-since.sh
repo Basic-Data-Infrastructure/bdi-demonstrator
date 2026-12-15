@@ -24,7 +24,7 @@ newest_tag() { git tag -l "$env_ns/*" --sort=-refname | head -1; }
 # shellcheck source=../../../../scripts/release/release-baseline.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../../../../scripts/release/release-baseline.sh"
 released_base() { # -> "<release commit> <revision>" or nothing
-  release_baseline origin/main "ctn-deploy/envs/$env_ns/asr.values.yaml" bdi/asr
+  release_baseline origin/main "demonstrator-deploy/envs/$env_ns/asr.values.yaml" bdi/asr
 }
 if [ -n "${1:-}" ]; then
   base=$1

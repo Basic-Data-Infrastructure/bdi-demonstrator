@@ -14,7 +14,7 @@ import io.quarkus.test.security.TestSecurity;
 import io.restassured.specification.RequestSpecification;
 
 /// The BFF refuses a state-changing request that a page on another host could have sent with the victim's session
-/// cookie attached. `SameSite` does not cover a sibling `*.inlandbase.com` host — same site — so the BFF demands that
+/// cookie attached. `SameSite` does not cover a sibling `*.demonstrator.bdinetwork.org` host — same site — so the BFF demands that
 /// the request either comes from its own configured origin or carries the SPA's `X-Requested-With` marker, which a
 /// cross-site HTML form cannot set.
 ///
@@ -26,8 +26,8 @@ import io.restassured.specification.RequestSpecification;
 class CrossSiteRequestFilterTest {
 
     /// `%test.portal.allowed-origins` in application.properties.
-    private static final String OWN_ORIGIN = "https://asr.test.inlandbase.com";
-    private static final String SIBLING_ORIGIN = "https://evil.inlandbase.com";
+    private static final String OWN_ORIGIN = "https://asr.test.demonstrator.bdinetwork.org";
+    private static final String SIBLING_ORIGIN = "https://evil.demonstrator.bdinetwork.org";
 
     private static final String PROBLEM_JSON = "application/problem+json";
     private static final String CROSS_SITE_PROBLEM = "urn:asr:problem:cross-site-request";

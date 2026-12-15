@@ -36,7 +36,7 @@ class OnboardingEditProxyResourceTest {
 
     @Test
     @TestSecurity(user = "req", roles = "requestor")
-    @OidcSecurity(claims = @Claim(key = "email", value = "requester@inlandbase.com"))
+    @OidcSecurity(claims = @Claim(key = "email", value = "requester@demonstrator.bdinetwork.org"))
     @DisplayName("authenticated GET edit lookup relays to asr-service with the session bearer")
     void editLookup_relaysWithBearer() {
         given()
@@ -50,7 +50,7 @@ class OnboardingEditProxyResourceTest {
 
     @Test
     @TestSecurity(user = "req", roles = "requestor")
-    @OidcSecurity(claims = @Claim(key = "email", value = "requester@inlandbase.com"))
+    @OidcSecurity(claims = @Claim(key = "email", value = "requester@demonstrator.bdinetwork.org"))
     @DisplayName("authenticated PUT demonstrator-nl edit relays to asr-service with the session bearer")
     void editDemonstratorNl_relaysWithBearer() {
         given().header("X-Requested-With", "JavaScript")
@@ -65,7 +65,7 @@ class OnboardingEditProxyResourceTest {
 
     @Test
     @TestSecurity(user = "req", roles = "requestor")
-    @OidcSecurity(claims = @Claim(key = "email", value = "requester@inlandbase.com"))
+    @OidcSecurity(claims = @Claim(key = "email", value = "requester@demonstrator.bdinetwork.org"))
     @DisplayName("authenticated PUT demonstrator-de edit relays to asr-service with the session bearer")
     void editDemonstratorDe_relaysWithBearer() {
         given().header("X-Requested-With", "JavaScript")
@@ -79,7 +79,7 @@ class OnboardingEditProxyResourceTest {
 
     @Test
     @TestSecurity(user = "req", roles = "requestor")
-    @OidcSecurity(claims = @Claim(key = "email", value = "requester@inlandbase.com"))
+    @OidcSecurity(claims = @Claim(key = "email", value = "requester@demonstrator.bdinetwork.org"))
     @DisplayName("authenticated PUT demonstrator-be edit relays to asr-service with the session bearer")
     void editDemonstratorBe_relaysWithBearer() {
         given().header("X-Requested-With", "JavaScript")

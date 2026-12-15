@@ -37,7 +37,7 @@ import ValidationSummary from '@/components/ValidationSummary.vue'
 
 /**
  * The public landing + registration screen (COMP-286/289, D5). One rich
- * two-column page (the design's `inlandbase.com/register`): a static marketing
+ * two-column page (the design's `demonstrator.bdinetwork.org/register`): a static marketing
  * panel on the left and, on the right, the country's baked-in intake form. This
  * IS the landing — `/` and `/register/:country` render the same view; `/`
  * defaults to NL.

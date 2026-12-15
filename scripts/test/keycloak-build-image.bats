@@ -69,7 +69,7 @@ vcs_ref() {
 }
 
 @test "generic base target is selected explicitly" {
-  run "$SCRIPT" "$DOCKER" bdi/keycloak:ctn 26 "" abc123 bdi-base bdi/keycloak-base:26-1
+  run "$SCRIPT" "$DOCKER" bdi/keycloak:demonstrator 26 "" abc123 bdi-base bdi/keycloak-base:26-1
   [ "$status" -eq 0 ]
   grep -q -- '--target bdi-base' "$STUB_LOG"
   grep -q -- '--tag bdi/keycloak-base:26-1' "$STUB_LOG"
@@ -77,14 +77,14 @@ vcs_ref() {
 }
 
 @test "generic base target requires a separate image tag" {
-  run "$SCRIPT" "$DOCKER" bdi/keycloak:ctn 26 "" abc123 bdi-base
+  run "$SCRIPT" "$DOCKER" bdi/keycloak:demonstrator 26 "" abc123 bdi-base
   [ "$status" -eq 2 ]
   [[ "$output" == *"bdi-base target requires an image tag distinct from the CTN tag"* ]]
   [ ! -s "$STUB_LOG" ]
 }
 
 @test "generic base target cannot reuse the CTN image tag" {
-  run "$SCRIPT" "$DOCKER" bdi/keycloak:ctn 26 "" abc123 bdi-base bdi/keycloak:ctn
+  run "$SCRIPT" "$DOCKER" bdi/keycloak:demonstrator 26 "" abc123 bdi-base bdi/keycloak:demonstrator
   [ "$status" -eq 2 ]
   [[ "$output" == *"bdi-base target requires an image tag distinct from the CTN tag"* ]]
   [ ! -s "$STUB_LOG" ]
@@ -112,7 +112,7 @@ vcs_ref() {
 }
 
 @test "multi-arch base target pushes the base image tag" {
-  run "$SCRIPT" "$DOCKER" bdi/keycloak:ctn 26 linux/amd64,linux/arm64 abc123 bdi-base localhost:5000/bdi/keycloak-base:26-1
+  run "$SCRIPT" "$DOCKER" bdi/keycloak:demonstrator 26 linux/amd64,linux/arm64 abc123 bdi-base localhost:5000/bdi/keycloak-base:26-1
   [ "$status" -eq 0 ]
   grep -q -- '--platform linux/amd64,linux/arm64 --push' "$STUB_LOG"
   grep -q -- '--target bdi-base' "$STUB_LOG"

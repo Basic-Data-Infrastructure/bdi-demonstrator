@@ -65,10 +65,10 @@ class DevPreviewRealmSyncTest {
 
     /// Preview's coordinates as they appear in its realms, and the form each takes in environment `%s`.
     private static final Map<String, String> PREVIEW_TO_ENV_COORDINATES = Map.of(
-            "asr.preview.inlandbase.com", "asr.%s.preview.inlandbase.com",
-            "asr-admin.preview.inlandbase.com", "asr-admin.%s.preview.inlandbase.com",
-            "id.preview.inlandbase.com", "id.%s.preview.inlandbase.com",
-            "ctn-asr-api.asr.svc", "ctn-asr-api.asr-%s.svc",
+            "asr.preview.demonstrator.bdinetwork.org", "asr.%s.preview.demonstrator.bdinetwork.org",
+            "asr-admin.preview.demonstrator.bdinetwork.org", "asr-admin.%s.preview.demonstrator.bdinetwork.org",
+            "id.preview.demonstrator.bdinetwork.org", "id.%s.preview.demonstrator.bdinetwork.org",
+            "demonstrator-asr-api.asr.svc", "demonstrator-asr-api.asr-%s.svc",
             "mailpit.mailpit.svc", "mailpit.mailpit-%s.svc");
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
@@ -188,9 +188,9 @@ class DevPreviewRealmSyncTest {
                         .contains("requestor");
             }
 
-            assertThat(users.get("sven").get("email").asText()).isEqualTo("sven@inlandbase.com");
-            assertThat(users.get("dora").get("email").asText()).isEqualTo("dora@inlandbase.com");
-            assertThat(users.get("udo").get("email").asText()).isEqualTo("udo@inlandbase.com");
+            assertThat(users.get("sven").get("email").asText()).isEqualTo("sven@demonstrator.bdinetwork.org");
+            assertThat(users.get("dora").get("email").asText()).isEqualTo("dora@demonstrator.bdinetwork.org");
+            assertThat(users.get("udo").get("email").asText()).isEqualTo("udo@demonstrator.bdinetwork.org");
         }
     }
 
@@ -322,9 +322,10 @@ class DevPreviewRealmSyncTest {
         JsonNode devConfig = devIdp.get("config");
         JsonNode previewConfig = previewIdp.get("config");
         assertThat(previewConfig.get("authorizationUrl").asText())
-                .isEqualTo("https://id.preview.inlandbase.com/realms/eherkenning-sim/protocol/openid-connect/auth");
+                .isEqualTo(
+                        "https://id.preview.demonstrator.bdinetwork.org/realms/eherkenning-sim/protocol/openid-connect/auth");
         assertThat(previewConfig.get("issuer").asText())
-                .isEqualTo("https://id.preview.inlandbase.com/realms/eherkenning-sim");
+                .isEqualTo("https://id.preview.demonstrator.bdinetwork.org/realms/eherkenning-sim");
         // Back-channel URLs must stay internal (:8080) in both
         assertThat(previewConfig.get("tokenUrl").asText()).isEqualTo(devConfig.get("tokenUrl").asText());
         assertThat(previewConfig.get("userInfoUrl").asText()).isEqualTo(devConfig.get("userInfoUrl").asText());
@@ -339,7 +340,7 @@ class DevPreviewRealmSyncTest {
         JsonNode frontendPreview = previewClients.get("asr-frontend");
         List<String> redirectUris = new ArrayList<>();
         frontendPreview.get("redirectUris").forEach(uri -> redirectUris.add(uri.asText()));
-        assertThat(redirectUris).contains("https://asr.preview.inlandbase.com/*");
+        assertThat(redirectUris).contains("https://asr.preview.demonstrator.bdinetwork.org/*");
         assertThat(frontendPreview.get("secret").asText()).isEqualTo("${ASR_FRONTEND_CLIENT_SECRET}");
 
         JsonNode adminPreview = previewClients.get("asr-service-admin");
@@ -363,7 +364,7 @@ class DevPreviewRealmSyncTest {
                 .isEqualTo("http://host.docker.internal:8181/v1/participantinfo");
         assertThat(claimsMapperEndpoint(previewScopes))
                 .as("preview claims-mapper endpoint")
-                .isEqualTo("http://ctn-asr-api.asr.svc:80/v1/participantinfo");
+                .isEqualTo("http://demonstrator-asr-api.asr.svc:80/v1/participantinfo");
 
         JsonNode normalisedPreviewScopes = previewScopes.deepCopy();
         claimsMapperConfig(normalisedPreviewScopes).put("remoteEndpoint", claimsMapperEndpoint(devScopes));

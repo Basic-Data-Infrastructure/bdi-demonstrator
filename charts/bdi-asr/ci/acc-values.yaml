@@ -9,7 +9,7 @@ database:
   name: asr_acc
 # The CTN members seed; no dev context next to real member data.
 migrations:
-  contexts: prod,ctn-accept
+  contexts: prod,demonstrator-accept
 # acc holds real member data: it trusts its own asr-participant realm's JWKS, with iss and azp
 # pinned, never the dev key, whose private half is committed (TDR-MARKETPLACE-0096, asr-env-contract.sh).
 eherkenning:

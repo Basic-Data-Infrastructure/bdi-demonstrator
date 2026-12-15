@@ -15,37 +15,37 @@ import io.vertx.core.http.HttpMethod;
 /// [CrossSiteRequestFilterTest] proves the filter is wired in front of the BFF's routes.
 class CrossSiteRequestRulesTest {
 
-    private static final CrossSiteRequestFilter PREVIEW = filter("https://asr.preview.inlandbase.com");
+    private static final CrossSiteRequestFilter PREVIEW = filter("https://asr.preview.demonstrator.bdinetwork.org");
 
     @Test
     @DisplayName("an origin differing only in case or in a spelled-out default port is still the configured one")
     void origin_isComparedNormalised() {
-        assertThat(PREVIEW.admits(HttpMethod.POST, "HTTPS://ASR.Preview.inlandbase.com:443", null, null)).isTrue();
+        assertThat(PREVIEW.admits(HttpMethod.POST, "HTTPS://ASR.Preview.demonstrator.bdinetwork.org:443", null, null)).isTrue();
     }
 
     @Test
     @DisplayName("a sibling host, another scheme or another port is not the configured origin")
     void otherHostSchemeOrPort_isRefused() {
-        assertThat(PREVIEW.admits(HttpMethod.POST, "https://evil.inlandbase.com", null, null)).isFalse();
-        assertThat(PREVIEW.admits(HttpMethod.POST, "http://asr.preview.inlandbase.com", null, null)).isFalse();
-        assertThat(PREVIEW.admits(HttpMethod.POST, "https://asr.preview.inlandbase.com:8443", null, null)).isFalse();
-        assertThat(PREVIEW.admits(HttpMethod.POST, "https://asr.preview.inlandbase.com.evil.example", null, null))
+        assertThat(PREVIEW.admits(HttpMethod.POST, "https://evil.demonstrator.bdinetwork.org", null, null)).isFalse();
+        assertThat(PREVIEW.admits(HttpMethod.POST, "http://asr.preview.demonstrator.bdinetwork.org", null, null)).isFalse();
+        assertThat(PREVIEW.admits(HttpMethod.POST, "https://asr.preview.demonstrator.bdinetwork.org:8443", null, null)).isFalse();
+        assertThat(PREVIEW.admits(HttpMethod.POST, "https://asr.preview.demonstrator.bdinetwork.org.evil.example", null, null))
                 .isFalse();
     }
 
     @Test
     @DisplayName("an opaque Origin: null is refused, and its presence keeps a same-origin Referer from deciding")
     void opaqueOrigin_isRefused() {
-        assertThat(PREVIEW.admits(HttpMethod.POST, "null", "https://asr.preview.inlandbase.com/page", null)).isFalse();
+        assertThat(PREVIEW.admits(HttpMethod.POST, "null", "https://asr.preview.demonstrator.bdinetwork.org/page", null)).isFalse();
     }
 
     @Test
     @DisplayName("several configured origins each admit, and a dev port is part of the origin")
     void severalOrigins_eachAdmit() {
-        var filter = filter("http://localhost:8081", "https://asr.acc.inlandbase.com");
+        var filter = filter("http://localhost:8081", "https://asr.acc.demonstrator.bdinetwork.org");
 
         assertThat(filter.admits(HttpMethod.DELETE, "http://localhost:8081", null, null)).isTrue();
-        assertThat(filter.admits(HttpMethod.PATCH, null, "https://asr.acc.inlandbase.com/my-requests", null)).isTrue();
+        assertThat(filter.admits(HttpMethod.PATCH, null, "https://asr.acc.demonstrator.bdinetwork.org/my-requests", null)).isTrue();
         assertThat(filter.admits(HttpMethod.PUT, "http://localhost:8082", null, null)).isFalse();
     }
 
@@ -57,13 +57,13 @@ class CrossSiteRequestRulesTest {
         assertThat(filter.admits(HttpMethod.POST, "http://localhost:8081", null, null)).isFalse();
         assertThat(filter.admits(HttpMethod.POST, null, null, "JavaScript")).isTrue();
         assertThat(filter.admits(HttpMethod.POST, null, null, " ")).isFalse();
-        assertThat(filter.admits(HttpMethod.GET, "https://evil.inlandbase.com", null, null)).isTrue();
+        assertThat(filter.admits(HttpMethod.GET, "https://evil.demonstrator.bdinetwork.org", null, null)).isTrue();
     }
 
     @Test
     @DisplayName("a configured entry that is not an http(s) origin fails at startup, not on the first POST")
     void malformedConfiguredOrigin_failsAtStartup() {
-        assertThatThrownBy(() -> filter("asr.preview.inlandbase.com"))
+        assertThatThrownBy(() -> filter("asr.preview.demonstrator.bdinetwork.org"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("portal.allowed-origins");
     }

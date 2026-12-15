@@ -327,7 +327,7 @@ class EmailTemplateRenderingTest {
 
     @Test
     void senderCarriesTheNetworkDisplayName() {
-        assertThat(mailerFrom).isEqualTo("Connected Trade Network <noreply@inlandbase.com>");
+        assertThat(mailerFrom).isEqualTo("Connected Trade Network <noreply@demonstrator.bdinetwork.org>");
     }
 
     /// DESIGN-FEEDBACK item 69: the suspended and reactivated mails keep the admin's reason and motivation.

@@ -21,7 +21,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SITE_DIR="${SITE_DIR:-${TMPDIR:-/tmp}/design-preview}"
 # Absolute: the mock toolbar's Portal switch parses it with new URL().
-SITE_ORIGIN="${SITE_ORIGIN:-https://design.preview.inlandbase.com}"
+SITE_ORIGIN="${SITE_ORIGIN:-https://design.preview.demonstrator.bdinetwork.org}"
 DESIGNS_FILE="${DESIGNS_FILE:-}"
 
 # One definition of a portal's mock build, run as-is on the host for main and inside the sandbox

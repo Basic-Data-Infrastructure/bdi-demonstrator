@@ -23,7 +23,7 @@ import org.bdinetwork.demonstrator.asr.onboarding.de.DeIdentifierRules;
 final class ImportTemplate {
 
     /// The download filename served to the admin.
-    static final String FILENAME = "ctn-import-template.xlsx";
+    static final String FILENAME = "demonstrator-import-template.xlsx";
 
     static final String KVK = "KVK";
     static final String KBO = "KBO";

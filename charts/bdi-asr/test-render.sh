@@ -6,11 +6,11 @@
 #
 # helm lint, then for every ci/*-values.yaml:
 #   - exactly one Job carries a helm.sh/hook containing pre-install and pre-upgrade;
-#   - that Job's image equals the ctn-asr-api container's, and it reads ctn-asr-db-migration;
+#   - that Job's image equals the demonstrator-asr-api container's, and it reads demonstrator-asr-db-migration;
 #   - every container of every Deployment and Job is IfNotPresent when its image is a digest
 #     reference (repo@sha256:...) and Always when it is a tag reference;
-#   - the ctn-asr-api Deployment has no initContainers and never mentions ctn-asr-db-migration;
-#   - the ExternalSecret behind ctn-asr-db-migration is a pre-install,pre-upgrade hook with a
+#   - the demonstrator-asr-api Deployment has no initContainers and never mentions demonstrator-asr-db-migration;
+#   - the ExternalSecret behind demonstrator-asr-db-migration is a pre-install,pre-upgrade hook with a
 #     lower helm.sh/hook-weight than the Job, so it exists no later than the Job, and its
 #     creationPolicy is Orphan, so recreating the hook never garbage-collects the Secret;
 #   - every container of every Deployment and Job runs non-root with a read-only root
@@ -18,7 +18,7 @@
 #     RuntimeDefault seccomp profile, and mounts an emptyDir at /tmp;
 #   - the Job has a memory request, a memory limit and JAVA_MAX_MEM_RATIO;
 #   - the Job's env (names, values, secret names and keys) equals that of the Kustomize
-#     render's liquibase-update initContainer in ctn-asr-api, up to the entries listed in
+#     render's liquibase-update initContainer in demonstrator-asr-api, up to the entries listed in
 #     migration-env-expected-differences.yaml; so the migration contexts are whatever
 #     Kustomize sets, and acc's never contain dev;
 #   - the Job sets QUARKUS_INIT_AND_EXIT and QUARKUS_LIQUIBASE_MIGRATE_AT_START to true, so it
@@ -27,7 +27,7 @@
 #     on preview, dev and tst, EHERKENNING_TOKEN_TRUST_OWN_REALM=true on acc;
 #   - the asr-admin-portal Ingress's proxy-body-size is above 5 MiB;
 # once more with a scratch values file that sets a digest for all three images:
-#   - the same checks, plus the Job and the ctn-asr-api container run exactly
+#   - the same checks, plus the Job and the demonstrator-asr-api container run exactly
 #     <repo>@sha256:<digest>;
 #   - a sha256:-prefixed digest renders the same manifests as the bare one;
 #   - a malformed digest fails the render;
@@ -36,25 +36,25 @@
 #     the value to set;
 #   - an empty imageTag renders when every image has its own tag, or its own digest;
 # once more per image with only its imageTags entry set over dev:
-#   - that image's containers run <repo>:<tag> with Always (for api, the ctn-asr-api container
+#   - that image's containers run <repo>:<tag> with Always (for api, the demonstrator-asr-api container
 #     and the Job alike), and every other container's image and pull policy are dev's;
-#   - with imageTags.api and a digest both set, the Job and ctn-asr-api run the digest;
+#   - with imageTags.api and a digest both set, the Job and demonstrator-asr-api run the digest;
 # once more with a scratch values file that overrides the certificate secret names and sets one
 # entry in each of extraEnv, adminPortal.extraEnv, participantPortal.extraEnv and extraExternalSecrets:
 #   - each Ingress's tls secretName and each Certificate's secretName equal the override, so no
 #     template hard-codes a secret name;
-#   - each entry reaches its own container's env (ctn-asr-api, asr-admin-portal, asr-frontend)
+#   - each entry reaches its own container's env (demonstrator-asr-api, asr-admin-portal, asr-frontend)
 #     with its value, as the last entry, no env name appears twice there, and no other container
 #     carries it;
 #   - the extra ExternalSecret creates the Secret of its name from the Key Vault key
 #     <keyVaultPrefix>-<vaultKeySuffix>;
-# for every deployed values file ctn-deploy/envs/<env>/asr.values.yaml, which takes over what
+# for every deployed values file demonstrator-deploy/envs/<env>/asr.values.yaml, which takes over what
 # the Kustomize overlay envs/<env>/asr deployed:
-#   - ctn-asr-api's selector equals the overlay's, its Service selects the same, and its pods
+#   - demonstrator-asr-api's selector equals the overlay's, its Service selects the same, and its pods
 #     carry every selector label (a Deployment selector cannot change in place);
-#   - no Job: ctn-asr-api has exactly the liquibase-update init container, on the ctn-asr-api
+#   - no Job: demonstrator-asr-api has exactly the liquibase-update init container, on the demonstrator-asr-api
 #     image, whose env, resources, securityContext and volumeMounts equal the overlay's;
-#   - the ctn-asr-db-migration ExternalSecret's annotations and spec equal the overlay's (no
+#   - the demonstrator-asr-db-migration ExternalSecret's annotations and spec equal the overlay's (no
 #     hook, its creationPolicy unchanged), so the switch neither deletes nor re-owns its Secret;
 #   - the pull-policy and securityContext checks, and every bdi/* container by digest;
 # an entry in extraEnv, adminPortal.extraEnv or participantPortal.extraEnv that reuses a name the
@@ -93,17 +93,17 @@ q() { # $1: file; $2: yq expression
 # shellcheck source=../../infrastructure/azure-cluster/envs/asr-env-contract.sh
 source "$ROOT/infrastructure/azure-cluster/envs/asr-env-contract.sh"
 [[ ${#ASR_CONTRACT_ENV[@]} -gt 0 ]] || { echo "FAIL  no ASR_CONTRACT_ENV in asr-env-contract.sh"; exit 1; }
-API_CONTAINER='select(.kind == "Deployment" and .metadata.name == "ctn-asr-api") | .spec.template.spec.containers[] | select(.name == "ctn-asr-api")'
+API_CONTAINER='select(.kind == "Deployment" and .metadata.name == "demonstrator-asr-api") | .spec.template.spec.containers[] | select(.name == "demonstrator-asr-api")'
 JOB='select(.kind == "Job" and (.metadata.annotations."helm.sh/hook" | test("pre-install")) and (.metadata.annotations."helm.sh/hook" | test("pre-upgrade")))'
 JOB_ENV='.spec.template.spec.containers[0].env[]'
-INIT_ENV='select(.kind == "Deployment" and .metadata.name == "ctn-asr-api") | .spec.template.spec.initContainers[] | select(.name == "liquibase-update") | .env[]'
+INIT_ENV='select(.kind == "Deployment" and .metadata.name == "demonstrator-asr-api") | .spec.template.spec.initContainers[] | select(.name == "liquibase-update") | .env[]'
 # One line per env entry: NAME=value, or NAME=secret <secret name>/<key> optional=<bool> (absent
 # reads as false); any other valueFrom renders whole as one-line JSON with sorted keys, so the
 # sort before the diff cannot mix two entries' lines and two differing sources never compare equal.
 ENTRY='.name + "=" + (.value // (.valueFrom.secretKeyRef | select(. != null) | "secret " + .name + "/" + .key + " optional=" + ((.optional // false) | tostring)) // ("unsupported valueFrom " + (.valueFrom | sort_keys(..) | to_json(0))))'
 DIFFS="$CHART_DIR/migration-env-expected-differences.yaml"
 PROPERTIES="$ROOT/asr-service/src/main/resources/application.properties"
-ES='select(.kind == "ExternalSecret" and .metadata.name == "ctn-asr-db-migration")'
+ES='select(.kind == "ExternalSecret" and .metadata.name == "demonstrator-asr-db-migration")'
 
 # check_migration_env <env> <render file>: the Job's env against the Kustomize render's
 # liquibase-update initContainer env, as sorted entries.
@@ -166,22 +166,22 @@ check_render() {
   api_image="$(q "$file" "$API_CONTAINER | .image")"
   job_image="$(q "$file" "$JOB | .spec.template.spec.containers[0].image")"
   if [[ -n "$api_image" && "$api_image" == "$job_image" ]]; then
-    pass "$env: the Job runs the ctn-asr-api image ($api_image)"
+    pass "$env: the Job runs the demonstrator-asr-api image ($api_image)"
   else
-    fail "$env: Job image '$job_image' differs from the ctn-asr-api image '$api_image'"
+    fail "$env: Job image '$job_image' differs from the demonstrator-asr-api image '$api_image'"
   fi
 
-  if [[ "$(q "$file" "$JOB | $JOB_ENV | select(.valueFrom.secretKeyRef.name == \"ctn-asr-db-migration\") | .name" | grep -c . || true)" -ge 1 ]]; then
-    pass "$env: the Job reads ctn-asr-db-migration"
+  if [[ "$(q "$file" "$JOB | $JOB_ENV | select(.valueFrom.secretKeyRef.name == \"demonstrator-asr-db-migration\") | .name" | grep -c . || true)" -ge 1 ]]; then
+    pass "$env: the Job reads demonstrator-asr-db-migration"
   else
-    fail "$env: the Job does not read ctn-asr-db-migration"
+    fail "$env: the Job does not read demonstrator-asr-db-migration"
   fi
 
-  if [[ -z "$(q "$file" "select(.kind == \"Deployment\" and .metadata.name == \"ctn-asr-api\") | .spec.template.spec.initContainers // \"\"" | grep -v '^$' || true)" ]] \
-    && [[ -z "$(q "$file" "select(.kind == \"Deployment\" and .metadata.name == \"ctn-asr-api\")" | grep ctn-asr-db-migration || true)" ]]; then
-    pass "$env: the ctn-asr-api Deployment has no initContainers and no migration secret"
+  if [[ -z "$(q "$file" "select(.kind == \"Deployment\" and .metadata.name == \"demonstrator-asr-api\") | .spec.template.spec.initContainers // \"\"" | grep -v '^$' || true)" ]] \
+    && [[ -z "$(q "$file" "select(.kind == \"Deployment\" and .metadata.name == \"demonstrator-asr-api\")" | grep demonstrator-asr-db-migration || true)" ]]; then
+    pass "$env: the demonstrator-asr-api Deployment has no initContainers and no migration secret"
   else
-    fail "$env: the ctn-asr-api Deployment has an initContainer or references ctn-asr-db-migration"
+    fail "$env: the demonstrator-asr-api Deployment has an initContainer or references demonstrator-asr-db-migration"
   fi
 
   hook_es="$(q "$file" "$ES | .metadata.annotations.\"helm.sh/hook\"")"
@@ -190,14 +190,14 @@ check_render() {
   weight_job="${weight_job:-0}"
   policy_es="$(q "$file" "$ES | .spec.target.creationPolicy")"
   if [[ "$hook_es" == *pre-install* && "$hook_es" == *pre-upgrade* && -n "$weight_es" && "$weight_es" -lt "$weight_job" ]]; then
-    pass "$env: ctn-asr-db-migration's ExternalSecret (hook $hook_es, weight $weight_es) is created before the Job (weight $weight_job)"
+    pass "$env: demonstrator-asr-db-migration's ExternalSecret (hook $hook_es, weight $weight_es) is created before the Job (weight $weight_job)"
   else
-    fail "$env: the ExternalSecret behind ctn-asr-db-migration is not a pre-install,pre-upgrade hook ordered before the Job (hook '$hook_es', weight '$weight_es' vs '$weight_job')"
+    fail "$env: the ExternalSecret behind demonstrator-asr-db-migration is not a pre-install,pre-upgrade hook ordered before the Job (hook '$hook_es', weight '$weight_es' vs '$weight_job')"
   fi
   if [[ "$policy_es" == Orphan ]]; then
-    pass "$env: ctn-asr-db-migration's ExternalSecret has creationPolicy Orphan"
+    pass "$env: demonstrator-asr-db-migration's ExternalSecret has creationPolicy Orphan"
   else
-    fail "$env: ctn-asr-db-migration's ExternalSecret has creationPolicy '$policy_es', want Orphan"
+    fail "$env: demonstrator-asr-db-migration's ExternalSecret has creationPolicy '$policy_es', want Orphan"
   fi
 
   mem_request="$(q "$file" "$JOB | .spec.template.spec.containers[0].resources.requests.memory")"
@@ -262,7 +262,7 @@ check_render() {
 # extraEnv, adminPortal.extraEnv and participantPortal.extraEnv reach the rendered manifests.
 check_overrides() {
   local file="$1" res name want got dups count idx
-  for res in "ctn-asr-api test-api-tls" "asr-admin-portal test-admin-tls"; do
+  for res in "demonstrator-asr-api test-api-tls" "asr-admin-portal test-admin-tls"; do
     read -r name want <<<"$res"
     got="$(q "$file" "select(.kind == \"Ingress\" and .metadata.name == \"$name\") | .spec.tls[].secretName")"
     if [[ "$got" == "$want" ]]; then
@@ -271,7 +271,7 @@ check_overrides() {
       fail "overrides: Ingress $name has TLS secret '$got', want $want"
     fi
   done
-  for res in "ctn-asr-api-host test-api-tls" "asr-admin-portal-host test-admin-tls"; do
+  for res in "demonstrator-asr-api-host test-api-tls" "asr-admin-portal-host test-admin-tls"; do
     read -r name want <<<"$res"
     got="$(q "$file" "select(.kind == \"Certificate\" and .metadata.name == \"$name\") | .spec.secretName")"
     if [[ "$got" == "$want" ]]; then
@@ -281,7 +281,7 @@ check_overrides() {
     fi
   done
 
-  check_extra_env "$file" ctn-asr-api RENDER_TEST_EXTRA extraEnv
+  check_extra_env "$file" demonstrator-asr-api RENDER_TEST_EXTRA extraEnv
   check_extra_env "$file" asr-admin-portal RENDER_TEST_ADMIN_EXTRA adminPortal.extraEnv
   check_extra_env "$file" asr-frontend RENDER_TEST_PARTICIPANT_EXTRA participantPortal.extraEnv
 
@@ -350,9 +350,9 @@ want="cnclbdidashacr.azurecr.io/bdi/asr@sha256:$(q "$WORK/digest-values.yaml" .i
 api_image="$(q "$WORK/digest.yaml" "$API_CONTAINER | .image")"
 job_image="$(q "$WORK/digest.yaml" "$JOB | .spec.template.spec.containers[0].image")"
 if [[ "$api_image" == "$want" && "$job_image" == "$want" ]]; then
-  pass "dev+digest: the Job and the ctn-asr-api container both run $want"
+  pass "dev+digest: the Job and the demonstrator-asr-api container both run $want"
 else
-  fail "dev+digest: want both at $want; Job '$job_image', ctn-asr-api '$api_image'"
+  fail "dev+digest: want both at $want; Job '$job_image', demonstrator-asr-api '$api_image'"
 fi
 for portal in asr-frontend:bbbb asr-admin-portal:cccc; do
   if grep -q "image: \"cnclbdidashacr.azurecr.io/bdi/${portal%%:*}@sha256:${portal##*:}" "$WORK/digest.yaml"; then
@@ -391,7 +391,7 @@ check_image_tag() {
 }
 check_image_tag participantPortal cnclbdidashacr.azurecr.io/bdi/asr-frontend:render-test-pp asr-frontend/asr-frontend
 check_image_tag adminPortal cnclbdidashacr.azurecr.io/bdi/asr-admin-portal:render-test-ap asr-admin-portal/asr-admin-portal
-check_image_tag api cnclbdidashacr.azurecr.io/bdi/asr:render-test-api ctn-asr-api/ctn-asr-api ctn-asr-db-migration/liquibase-update
+check_image_tag api cnclbdidashacr.azurecr.io/bdi/asr:render-test-api demonstrator-asr-api/demonstrator-asr-api demonstrator-asr-db-migration/liquibase-update
 
 # A digest still wins over a per-image tag.
 tool helm template asr "$CHART_DIR" -f "$CHART_DIR/ci/dev-values.yaml" -f "$WORK/digest-values.yaml" \
@@ -400,9 +400,9 @@ want="cnclbdidashacr.azurecr.io/bdi/asr@sha256:$(q "$WORK/digest-values.yaml" .i
 api_image="$(q "$WORK/tag-digest.yaml" "$API_CONTAINER | .image + \" \" + .imagePullPolicy")"
 job_image="$(q "$WORK/tag-digest.yaml" "$JOB | .spec.template.spec.containers[0] | .image + \" \" + .imagePullPolicy")"
 if [[ "$api_image" == "$want" && "$job_image" == "$want" ]]; then
-  pass "dev+imageTags.api+digest: the Job and the ctn-asr-api container both run $want"
+  pass "dev+imageTags.api+digest: the Job and the demonstrator-asr-api container both run $want"
 else
-  fail "dev+imageTags.api+digest: want both at $want; Job '$job_image', ctn-asr-api '$api_image'"
+  fail "dev+imageTags.api+digest: want both at $want; Job '$job_image', demonstrator-asr-api '$api_image'"
 fi
 
 # Overridden certificate secret names and one extra env entry per container.
@@ -438,7 +438,7 @@ done
 
 # An extra env entry that reuses a name the chart sets for that container fails the render, and
 # the error names the variable and the container.
-for res in "extraEnv ctn-asr-api" "adminPortal.extraEnv asr-admin-portal" "participantPortal.extraEnv asr-frontend"; do
+for res in "extraEnv demonstrator-asr-api" "adminPortal.extraEnv asr-admin-portal" "participantPortal.extraEnv asr-frontend"; do
   read -r key container <<<"$res"
   if tool helm template asr "$CHART_DIR" -f "$CHART_DIR/ci/dev-values.yaml" \
     --set "$key[0].name=QUARKUS_OIDC_AUTH_SERVER_URL" --set "$key[0].value=collision" >/dev/null 2>"$WORK/err"; then
@@ -451,7 +451,7 @@ for res in "extraEnv ctn-asr-api" "adminPortal.extraEnv asr-admin-portal" "parti
 done
 
 # Two extra env entries of one container with the same name fail the render the same way.
-for res in "extraEnv ctn-asr-api" "adminPortal.extraEnv asr-admin-portal" "participantPortal.extraEnv asr-frontend"; do
+for res in "extraEnv demonstrator-asr-api" "adminPortal.extraEnv asr-admin-portal" "participantPortal.extraEnv asr-frontend"; do
   read -r key container <<<"$res"
   if tool helm template asr "$CHART_DIR" -f "$CHART_DIR/ci/dev-values.yaml" \
     --set "$key[0].name=RENDER_TEST_TWICE" --set "$key[0].value=one" \
@@ -535,10 +535,10 @@ fi
 # check_takeover <label> <render file> <env>: a render that takes over an environment the
 # Kustomize overlay deployed (migrations.mode initContainer, apiSelectorVersion set) renders the
 # objects that overlay renders where they cannot change in place or must not change hands.
-SELECTOR='select(.kind == "Deployment" and .metadata.name == "ctn-asr-api") | .spec.selector.matchLabels | to_entries | map(.key + "=" + .value) | sort | join(",")'
-SVC_SELECTOR='select(.kind == "Service" and .metadata.name == "ctn-asr-api") | .spec.selector | to_entries | map(.key + "=" + .value) | sort | join(",")'
-POD_LABELS='select(.kind == "Deployment" and .metadata.name == "ctn-asr-api") | .spec.template.metadata.labels | to_entries | map(.key + "=" + .value) | .[]'
-INIT='select(.kind == "Deployment" and .metadata.name == "ctn-asr-api") | .spec.template.spec.initContainers[]'
+SELECTOR='select(.kind == "Deployment" and .metadata.name == "demonstrator-asr-api") | .spec.selector.matchLabels | to_entries | map(.key + "=" + .value) | sort | join(",")'
+SVC_SELECTOR='select(.kind == "Service" and .metadata.name == "demonstrator-asr-api") | .spec.selector | to_entries | map(.key + "=" + .value) | sort | join(",")'
+POD_LABELS='select(.kind == "Deployment" and .metadata.name == "demonstrator-asr-api") | .spec.template.metadata.labels | to_entries | map(.key + "=" + .value) | .[]'
+INIT='select(.kind == "Deployment" and .metadata.name == "demonstrator-asr-api") | .spec.template.spec.initContainers[]'
 check_takeover() {
   local label="$1" file="$2" env="$3" kz want got entry missing="" dir
   dir="$ROOT/infrastructure/azure-cluster/envs/$env/asr"
@@ -549,40 +549,40 @@ check_takeover() {
   want="$(q "$kz" "$SELECTOR")"
   got="$(q "$file" "$SELECTOR")"
   if [[ -n "$want" && "$got" == "$want" ]]; then
-    pass "$label: ctn-asr-api selects on the Kustomize selector ($got)"
+    pass "$label: demonstrator-asr-api selects on the Kustomize selector ($got)"
   else
-    fail "$label: ctn-asr-api selector '$got', want the Kustomize selector '$want' (a selector cannot change in place)"
+    fail "$label: demonstrator-asr-api selector '$got', want the Kustomize selector '$want' (a selector cannot change in place)"
   fi
   got="$(q "$file" "$SVC_SELECTOR")"
   if [[ "$got" == "$want" ]]; then
-    pass "$label: the ctn-asr-api Service selects what the Deployment selects"
+    pass "$label: the demonstrator-asr-api Service selects what the Deployment selects"
   else
-    fail "$label: ctn-asr-api Service selector '$got', want '$want'"
+    fail "$label: demonstrator-asr-api Service selector '$got', want '$want'"
   fi
   for entry in ${want//,/ }; do
     grep -qxF "$entry" <<<"$(q "$file" "$POD_LABELS")" || missing+=" $entry"
   done
   if [[ -z "$missing" ]]; then
-    pass "$label: the ctn-asr-api pods carry every selector label"
+    pass "$label: the demonstrator-asr-api pods carry every selector label"
   else
-    fail "$label: ctn-asr-api pod labels lack$missing"
+    fail "$label: demonstrator-asr-api pod labels lack$missing"
   fi
 
-  if [[ -z "$(q "$file" 'select(.kind == "Job" and .metadata.name == "ctn-asr-db-migration") | .metadata.name')" ]]; then
+  if [[ -z "$(q "$file" 'select(.kind == "Job" and .metadata.name == "demonstrator-asr-db-migration") | .metadata.name')" ]]; then
     pass "$label: no migration Job; the migration runs in the init container"
   else
-    fail "$label: renders the ctn-asr-db-migration Job; with migrations.mode initContainer the migration runs in the init container only"
+    fail "$label: renders the demonstrator-asr-db-migration Job; with migrations.mode initContainer the migration runs in the init container only"
   fi
   got="$(q "$file" "$INIT | .name" | tr '\n' ' ')"
   if [[ "$got" == "liquibase-update " ]]; then
-    pass "$label: ctn-asr-api has exactly the liquibase-update init container"
+    pass "$label: demonstrator-asr-api has exactly the liquibase-update init container"
   else
-    fail "$label: ctn-asr-api init containers are '$got', want 'liquibase-update '"
+    fail "$label: demonstrator-asr-api init containers are '$got', want 'liquibase-update '"
   fi
   if [[ "$(q "$file" "$INIT | .image")" == "$(q "$file" "$API_CONTAINER | .image")" ]]; then
-    pass "$label: the init container runs the ctn-asr-api image"
+    pass "$label: the init container runs the demonstrator-asr-api image"
   else
-    fail "$label: the init container's image differs from the ctn-asr-api container's"
+    fail "$label: the init container's image differs from the demonstrator-asr-api container's"
   fi
   want="$(q "$kz" "$INIT_ENV | $ENTRY" | sort)"
   got="$(q "$file" "$INIT_ENV | $ENTRY" | sort)"
@@ -605,9 +605,9 @@ $(diff <(echo "$want") <(echo "$got") || true)"
   want="$(q "$kz" "$ES | {\"annotations\": .metadata.annotations, \"spec\": .spec} | sort_keys(..) | to_json(0)")"
   got="$(q "$file" "$ES | {\"annotations\": .metadata.annotations, \"spec\": .spec} | sort_keys(..) | to_json(0)")"
   if [[ -n "$want" && "$got" == "$want" ]]; then
-    pass "$label: ctn-asr-db-migration's ExternalSecret is the Kustomize one (no hook, creationPolicy $(q "$file" "$ES | .spec.target.creationPolicy"))"
+    pass "$label: demonstrator-asr-db-migration's ExternalSecret is the Kustomize one (no hook, creationPolicy $(q "$file" "$ES | .spec.target.creationPolicy"))"
   else
-    fail "$label: ctn-asr-db-migration's ExternalSecret differs from the Kustomize one:
+    fail "$label: demonstrator-asr-db-migration's ExternalSecret differs from the Kustomize one:
 < $want
 > $got"
   fi
@@ -616,7 +616,7 @@ $(diff <(echo "$want") <(echo "$got") || true)"
 # The deployed values of every environment that runs on the chart: they take over what the
 # Kustomize overlay deployed, and every image is pinned by digest.
 shopt -s nullglob
-deployed=("$ROOT"/ctn-deploy/envs/*/asr.values.yaml)
+deployed=("$ROOT"/demonstrator-deploy/envs/*/asr.values.yaml)
 shopt -u nullglob
 for values in ${deployed[@]+"${deployed[@]}"}; do
   env="$(basename "$(dirname "$values")")"
@@ -640,8 +640,8 @@ done
 # The sender of every mail the register sends: ASR_MAIL_FROM carries mailFrom, defaulting to the network's.
 tool helm template asr "$CHART_DIR" -f "$CHART_DIR/ci/dev-values.yaml" >"$WORK/mail-from-default.yaml"
 tool helm template asr "$CHART_DIR" -f "$CHART_DIR/ci/dev-values.yaml" --set mailFrom='Example Mail <sender@example.org>' >"$WORK/mail-from-set.yaml"
-for case in default:"Connected Trade Network <noreply@inlandbase.com>" set:"Example Mail <sender@example.org>"; do
-  got="$(q "$WORK/mail-from-${case%%:*}.yaml" 'select(.kind == "Deployment" and .metadata.name == "ctn-asr-api") | .spec.template.spec.containers[] | select(.name == "ctn-asr-api") | .env[] | select(.name == "ASR_MAIL_FROM") | .value')"
+for case in default:"Connected Trade Network <noreply@demonstrator.bdinetwork.org>" set:"Example Mail <sender@example.org>"; do
+  got="$(q "$WORK/mail-from-${case%%:*}.yaml" 'select(.kind == "Deployment" and .metadata.name == "demonstrator-asr-api") | .spec.template.spec.containers[] | select(.name == "demonstrator-asr-api") | .env[] | select(.name == "ASR_MAIL_FROM") | .value')"
   if [[ "$got" == "${case#*:}" ]]; then
     pass "mailFrom ${case%%:*}: ASR_MAIL_FROM is '$got'"
   else
@@ -704,13 +704,13 @@ for values in ${deployed[@]+"${deployed[@]}"}; do
   else
     fail "$label: the smoke Job runs as '$got'"
   fi
-  # The Job runs the backend image, at the reference the ctn-asr-api container runs.
+  # The Job runs the backend image, at the reference the demonstrator-asr-api container runs.
   got="$(q "$file" "$SMOKE_JOB | .image")"
-  want="$(q "$file" 'select(.kind == "Deployment" and .metadata.name == "ctn-asr-api") | .spec.template.spec.containers[] | select(.name == "ctn-asr-api") | .image')"
+  want="$(q "$file" 'select(.kind == "Deployment" and .metadata.name == "demonstrator-asr-api") | .spec.template.spec.containers[] | select(.name == "demonstrator-asr-api") | .image')"
   if [[ -n "$got" && "$got" == "$want" && "$got" == *@sha256:* ]]; then
-    pass "$label: the smoke Job runs the ctn-asr-api Deployment's image ($got)"
+    pass "$label: the smoke Job runs the demonstrator-asr-api Deployment's image ($got)"
   else
-    fail "$label: the smoke Job's image '$got' is not the ctn-asr-api Deployment's '$want' by digest"
+    fail "$label: the smoke Job's image '$got' is not the demonstrator-asr-api Deployment's '$want' by digest"
   fi
   got="$(q "$file" 'select(.kind == "Job" and .metadata.name == "asr-smoke") | .spec.activeDeadlineSeconds')"
   if [[ "$got" =~ ^[0-9]+$ ]] && ((got <= 300)); then
@@ -761,11 +761,11 @@ for values in ${deployed[@]+"${deployed[@]}"}; do
   api_hex=""
   while read -r app hex; do
     [[ -n "$app" ]] || continue
-    [[ "$app" != ctn-asr-api ]] || api_hex="$hex"
+    [[ "$app" != demonstrator-asr-api ]] || api_hex="$hex"
     pod_list "$(pod_item 10.1.2.3 "cnclbdidashacr.azurecr.io/bdi/$app@sha256:$hex" Running True no)" >"$d/$app.json"
   done <<<"$images"
-  old_id="cnclbdidashacr.azurecr.io/bdi/ctn-asr-api@sha256:${api_hex//[0-9a-f]/0}"
-  new_id="cnclbdidashacr.azurecr.io/bdi/ctn-asr-api@sha256:$api_hex"
+  old_id="cnclbdidashacr.azurecr.io/bdi/demonstrator-asr-api@sha256:${api_hex//[0-9a-f]/0}"
+  new_id="cnclbdidashacr.azurecr.io/bdi/demonstrator-asr-api@sha256:$api_hex"
   pod_list "$(pod_item 10.1.2.3 "$old_id" Running True no)" >"$d/api-wrong.json"
   # An old pod still shutting down and an evicted pod on an old digest, and a not yet Ready pod, all
   # sorted before the live pod: none is probed and the first two do not count for the digest.
@@ -782,7 +782,7 @@ for values in ${deployed[@]+"${deployed[@]}"}; do
   # (10.6.6.6 answers 503 in the route below), and only the container's imageID is compared.
   pod_list "$(pod_item 10.1.2.3 "$new_id" Running True no "\"podIP\": \"10.6.6.6\", \"imageID\": \"$old_id\"")" >"$d/api-annotated.json"
   # smoke_routes <routes file> <backend status> <participant status> <admin status> <pods status>
-  #   <ctn-asr-api pod list file> [<asr-frontend pod list file>]: 10.1.2.4 and 10.6.6.6 answer 503.
+  #   <demonstrator-asr-api pod list file> [<asr-frontend pod list file>]: 10.1.2.4 and 10.6.6.6 answer 503.
   smoke_routes() {
     printf '%s\n' \
       "%3Dctn-asr-api $5 $d/$6" \
@@ -794,22 +794,22 @@ for values in ${deployed[@]+"${deployed[@]}"}; do
       "asr-frontend.$ns.svc $3" \
       "asr-admin-portal.$ns.svc $4" >"$1"
   }
-  smoke_routes "$d/ok" 200 200 200 200 ctn-asr-api.json
+  smoke_routes "$d/ok" 200 200 200 200 demonstrator-asr-api.json
   smoke_run "$script" "$d/ok" "${smoke_env[@]}"
   expect_smoke "$label smoke script, all responses OK" green
-  smoke_routes "$d/backend" 503 200 200 200 ctn-asr-api.json
+  smoke_routes "$d/backend" 503 200 200 200 demonstrator-asr-api.json
   smoke_run "$script" "$d/backend" "${smoke_env[@]}"
   expect_smoke "$label smoke script, backend 503" red 'backend ready'
-  smoke_routes "$d/participant" 200 503 200 200 ctn-asr-api.json
+  smoke_routes "$d/participant" 200 503 200 200 demonstrator-asr-api.json
   smoke_run "$script" "$d/participant" "${smoke_env[@]}"
   expect_smoke "$label smoke script, participant portal 503" red 'participant portal'
-  smoke_routes "$d/admin" 200 200 503 200 ctn-asr-api.json
+  smoke_routes "$d/admin" 200 200 503 200 demonstrator-asr-api.json
   smoke_run "$script" "$d/admin" "${smoke_env[@]}"
   expect_smoke "$label smoke script, admin portal 503" red 'admin portal'
   smoke_routes "$d/digest" 200 200 200 200 api-wrong.json
   smoke_run "$script" "$d/digest" "${smoke_env[@]}"
-  expect_smoke "$label smoke script, imageID digest mismatch" red 'image digest ctn-asr-api'
-  smoke_routes "$d/unreachable" 200 200 200 exit7 ctn-asr-api.json
+  expect_smoke "$label smoke script, imageID digest mismatch" red 'image digest demonstrator-asr-api'
+  smoke_routes "$d/unreachable" 200 200 200 exit7 demonstrator-asr-api.json
   smoke_run "$script" "$d/unreachable" "${smoke_env[@]}"
   expect_smoke "$label smoke script, Kubernetes API unreachable" red 'Kubernetes API answered 000'
   smoke_routes "$d/stale" 200 200 200 200 api-stale-extra.json
@@ -817,11 +817,11 @@ for values in ${deployed[@]+"${deployed[@]}"}; do
   expect_smoke "$label smoke script, terminating, Failed and not Ready pods on an old digest are ignored" green
   smoke_routes "$d/wrong-live" 200 200 200 200 api-wrong-live.json
   smoke_run "$script" "$d/wrong-live" "${smoke_env[@]}"
-  expect_smoke "$label smoke script, live pod on an old digest next to a terminating one" red 'image digest ctn-asr-api'
+  expect_smoke "$label smoke script, live pod on an old digest next to a terminating one" red 'image digest demonstrator-asr-api'
   smoke_routes "$d/no-backend" 200 200 200 200 api-none-ready.json
   smoke_run "$script" "$d/no-backend" "${smoke_env[@]}"
-  expect_smoke "$label smoke script, no Ready backend pod" red 'backend ready: no running, Ready ctn-asr-api pod'
-  smoke_routes "$d/no-pods" 200 200 200 200 ctn-asr-api.json no-pods.json
+  expect_smoke "$label smoke script, no Ready backend pod" red 'backend ready: no running, Ready demonstrator-asr-api pod'
+  smoke_routes "$d/no-pods" 200 200 200 200 demonstrator-asr-api.json no-pods.json
   smoke_run "$script" "$d/no-pods" "${smoke_env[@]}"
   expect_smoke "$label smoke script, no asr-frontend pod" red 'image digest asr-frontend: no running asr-frontend pod'
   smoke_routes "$d/two" 200 200 200 200 api-two.json
@@ -844,7 +844,7 @@ else
 fi
 
 # A smoke retry budget whose deadline would pass 300 s fails the render, saying so.
-if tool helm template asr "$CHART_DIR" -f "$ROOT/ctn-deploy/envs/tst/asr.values.yaml" --set smoke.attempts=9 >/dev/null 2>"$WORK/err"; then
+if tool helm template asr "$CHART_DIR" -f "$ROOT/demonstrator-deploy/envs/tst/asr.values.yaml" --set smoke.attempts=9 >/dev/null 2>"$WORK/err"; then
   fail "smoke.attempts 9 (a 645 s deadline) rendered instead of failing"
 elif grep -q "deadline would be 645 s, over 300" "$WORK/err"; then
   pass "smoke.attempts 9 fails the render: the Job's deadline would be 645 s, over 300"
@@ -856,7 +856,7 @@ fi
 # image's pinned default applies, as in a Kustomize app that does not widen it.
 for mode in job initContainer; do
   tool helm template asr "$CHART_DIR" -f "$CHART_DIR/ci/dev-values.yaml" --set migrations.contexts= --set "migrations.mode=$mode" >"$WORK/no-contexts.yaml"
-  migration_containers='select(.kind == "Job" or .kind == "Deployment") | .spec.template.spec | ((select(.containers[0].name != "ctn-asr-api" and .containers[0].name != "asr-frontend" and .containers[0].name != "asr-admin-portal") | .containers[]), (.initContainers // [])[])'
+  migration_containers='select(.kind == "Job" or .kind == "Deployment") | .spec.template.spec | ((select(.containers[0].name != "demonstrator-asr-api" and .containers[0].name != "asr-frontend" and .containers[0].name != "asr-admin-portal") | .containers[]), (.initContainers // [])[])'
   got="$(q "$WORK/no-contexts.yaml" "$migration_containers | .env[] | select(.name == \"QUARKUS_LIQUIBASE_CONTEXTS\") | .value")"
   migrations="$(q "$WORK/no-contexts.yaml" "$migration_containers | .name" | grep -c . || true)"
   if [[ "$migrations" -gt 0 && -z "$got" ]]; then

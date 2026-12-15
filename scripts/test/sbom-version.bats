@@ -120,17 +120,17 @@ tag() { # name
 }
 
 @test "resolve_deployed_images reads the deployed digests from the release tag's values files when no release commit follows it" {
-  mkdir -p "$W/scripts" "$W/ctn-deploy/envs/dev" "$W/charts/bdi-keycloak" "$W/charts/bdi-asr"
+  mkdir -p "$W/scripts" "$W/demonstrator-deploy/envs/dev" "$W/charts/bdi-keycloak" "$W/charts/bdi-asr"
   cp "$REPO_ROOT/scripts/generate-sbom.sh" "$REPO_ROOT/scripts/sbom-version.sh" "$W/scripts/"
-  cp "$REPO_ROOT/ctn-deploy/envs/dev/keycloak.values.yaml" "$REPO_ROOT/ctn-deploy/envs/dev/asr.values.yaml" "$W/ctn-deploy/envs/dev/"
+  cp "$REPO_ROOT/demonstrator-deploy/envs/dev/keycloak.values.yaml" "$REPO_ROOT/demonstrator-deploy/envs/dev/asr.values.yaml" "$W/demonstrator-deploy/envs/dev/"
   cp "$REPO_ROOT/charts/bdi-keycloak/values.yaml" "$W/charts/bdi-keycloak/"
   cp "$REPO_ROOT/charts/bdi-asr/values.yaml" "$W/charts/bdi-asr/"
   commit "chore: release files"
   tag v1.2.3
   commit "chore: past the tag, so a draft"
-  kc_digest="$(git -C "$W" show v1.2.3:ctn-deploy/envs/dev/keycloak.values.yaml | sed -n 's/^  digest: //p')"
+  kc_digest="$(git -C "$W" show v1.2.3:demonstrator-deploy/envs/dev/keycloak.values.yaml | sed -n 's/^  digest: //p')"
   kc_repo="$(sed -n '/^image:/,/^[^ ]/s/^  repository: //p' "$W/charts/bdi-keycloak/values.yaml")"
-  api_digest="$(sed -n 's/^  api: //p' "$W/ctn-deploy/envs/dev/asr.values.yaml")"
+  api_digest="$(sed -n 's/^  api: //p' "$W/demonstrator-deploy/envs/dev/asr.values.yaml")"
   api_repo="$(sed -n '/^images:/,/^[^ ]/s/^  api: //p' "$W/charts/bdi-asr/values.yaml")"
   [[ "$kc_digest" =~ ^sha256:[0-9a-f]{64}$ ]]
   [ -n "$kc_repo" ]
@@ -552,9 +552,9 @@ STUB
 # the SBOM call writes an empty CycloneDX document, the vulnerability call writes a report with the
 # severities listed in $TRIVY_SEVERITIES for every image, or fails when $TRIVY_VULN_FAILS is set.
 scan_fixture() {
-  mkdir -p "$W/scripts" "$W/ctn-deploy/envs/dev" "$W/charts/bdi-keycloak" "$W/charts/bdi-asr" "$BATS_TEST_TMPDIR/stubs"
+  mkdir -p "$W/scripts" "$W/demonstrator-deploy/envs/dev" "$W/charts/bdi-keycloak" "$W/charts/bdi-asr" "$BATS_TEST_TMPDIR/stubs"
   cp "$REPO_ROOT/scripts/generate-sbom.sh" "$REPO_ROOT/scripts/sbom-version.sh" "$W/scripts/"
-  cp "$REPO_ROOT/ctn-deploy/envs/dev/keycloak.values.yaml" "$REPO_ROOT/ctn-deploy/envs/dev/asr.values.yaml" "$W/ctn-deploy/envs/dev/"
+  cp "$REPO_ROOT/demonstrator-deploy/envs/dev/keycloak.values.yaml" "$REPO_ROOT/demonstrator-deploy/envs/dev/asr.values.yaml" "$W/demonstrator-deploy/envs/dev/"
   cp "$REPO_ROOT/charts/bdi-keycloak/values.yaml" "$W/charts/bdi-keycloak/"
   cp "$REPO_ROOT/charts/bdi-asr/values.yaml" "$W/charts/bdi-asr/"
   echo "dist/" >"$W/.gitignore"
@@ -581,8 +581,8 @@ STUB
   tag v1.2.3
   # As release.sh leaves it: the release commit on origin/main pins the shipped digests on top of the tag.
   git -C "$W" checkout -q -b release-commit
-  sed -i.bak "s/^  digest: sha256:.*/  digest: sha256:$(printf '%064d' 7)/" "$W/ctn-deploy/envs/dev/keycloak.values.yaml"
-  rm "$W/ctn-deploy/envs/dev/keycloak.values.yaml.bak"
+  sed -i.bak "s/^  digest: sha256:.*/  digest: sha256:$(printf '%064d' 7)/" "$W/demonstrator-deploy/envs/dev/keycloak.values.yaml"
+  rm "$W/demonstrator-deploy/envs/dev/keycloak.values.yaml.bak"
   commit "chore: release dev"
   git -C "$W" update-ref refs/remotes/origin/main HEAD
   git -C "$W" checkout -q v1.2.3
@@ -620,7 +620,7 @@ STUB
 
 @test "a release whose images cannot be resolved fails the gate" {
   scan_fixture
-  git -C "$W" rm -q ctn-deploy/envs/dev/asr.values.yaml
+  git -C "$W" rm -q demonstrator-deploy/envs/dev/asr.values.yaml
   commit "chore: drop the asr pins"
   git -C "$W" tag -d v1.2.3 >/dev/null
   tag v1.2.3
@@ -770,17 +770,17 @@ fail_closed_fixture() {
 # generate_sbom's pins fixture: the repository's values files at tag v1.2.3, then a later commit on main that
 # pins a different Keycloak digest, with origin/main pointing at that later commit.
 pins_ref_fixture() {
-  mkdir -p "$W/scripts" "$W/ctn-deploy/envs/dev" "$W/charts/bdi-keycloak" "$W/charts/bdi-asr"
+  mkdir -p "$W/scripts" "$W/demonstrator-deploy/envs/dev" "$W/charts/bdi-keycloak" "$W/charts/bdi-asr"
   cp "$REPO_ROOT/scripts/generate-sbom.sh" "$REPO_ROOT/scripts/sbom-version.sh" "$W/scripts/"
-  cp "$REPO_ROOT/ctn-deploy/envs/dev/keycloak.values.yaml" "$REPO_ROOT/ctn-deploy/envs/dev/asr.values.yaml" "$W/ctn-deploy/envs/dev/"
+  cp "$REPO_ROOT/demonstrator-deploy/envs/dev/keycloak.values.yaml" "$REPO_ROOT/demonstrator-deploy/envs/dev/asr.values.yaml" "$W/demonstrator-deploy/envs/dev/"
   cp "$REPO_ROOT/charts/bdi-keycloak/values.yaml" "$W/charts/bdi-keycloak/"
   cp "$REPO_ROOT/charts/bdi-asr/values.yaml" "$W/charts/bdi-asr/"
   commit "chore: release files"
   tag v1.2.3
-  TAG_DIGEST="$(git -C "$W" show v1.2.3:ctn-deploy/envs/dev/keycloak.values.yaml | sed -n 's/^  digest: //p')"
+  TAG_DIGEST="$(git -C "$W" show v1.2.3:demonstrator-deploy/envs/dev/keycloak.values.yaml | sed -n 's/^  digest: //p')"
   MAIN_DIGEST="sha256:$(printf '%064d' 7)"
-  sed -i.bak "s/^  digest: sha256:.*/  digest: $MAIN_DIGEST/" "$W/ctn-deploy/envs/dev/keycloak.values.yaml"
-  rm "$W/ctn-deploy/envs/dev/keycloak.values.yaml.bak"
+  sed -i.bak "s/^  digest: sha256:.*/  digest: $MAIN_DIGEST/" "$W/demonstrator-deploy/envs/dev/keycloak.values.yaml"
+  rm "$W/demonstrator-deploy/envs/dev/keycloak.values.yaml.bak"
   commit "chore: later dev pin"
   git -C "$W" update-ref refs/remotes/origin/main HEAD
   [ "$TAG_DIGEST" != "$MAIN_DIGEST" ]
@@ -806,8 +806,8 @@ pins_ref_fixture() {
 @test "with the release tag present and no pins ref, the digests come from the release commit after the tag, not the tag" {
   pins_ref_fixture
   # Later work on main must not move the pins away from what the release shipped.
-  sed -i.bak "s/^  digest: sha256:.*/  digest: sha256:$(printf '%064d' 9)/" "$W/ctn-deploy/envs/dev/keycloak.values.yaml"
-  rm "$W/ctn-deploy/envs/dev/keycloak.values.yaml.bak"
+  sed -i.bak "s/^  digest: sha256:.*/  digest: sha256:$(printf '%064d' 9)/" "$W/demonstrator-deploy/envs/dev/keycloak.values.yaml"
+  rm "$W/demonstrator-deploy/envs/dev/keycloak.values.yaml.bak"
   commit "chore: a later release"
   git -C "$W" update-ref refs/remotes/origin/main HEAD
   run env -u KEYCLOAK_IMAGE bash -c 'source "$1" && resolve_deployed_images 1.2.3 && printf "%s" "$DEPLOYED_KEYCLOAK_IMAGE"' \
@@ -830,8 +830,8 @@ pins_ref_fixture() {
   pins_ref_fixture
   git -C "$W" reset -q --hard v1.2.3
   echo change >"$W/seed"
-  sed -i.bak "s/^  digest: sha256:.*/  digest: $MAIN_DIGEST/" "$W/ctn-deploy/envs/dev/keycloak.values.yaml"
-  rm "$W/ctn-deploy/envs/dev/keycloak.values.yaml.bak"
+  sed -i.bak "s/^  digest: sha256:.*/  digest: $MAIN_DIGEST/" "$W/demonstrator-deploy/envs/dev/keycloak.values.yaml"
+  rm "$W/demonstrator-deploy/envs/dev/keycloak.values.yaml.bak"
   commit "feat: code and pins together"
   git -C "$W" update-ref refs/remotes/origin/main HEAD
   run env -u KEYCLOAK_IMAGE bash -c 'source "$1" && resolve_deployed_images 1.2.3 && printf "%s" "$DEPLOYED_KEYCLOAK_IMAGE"' \

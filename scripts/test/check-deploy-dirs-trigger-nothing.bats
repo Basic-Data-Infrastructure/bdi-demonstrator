@@ -1,6 +1,6 @@
 #!/usr/bin/env bats
-# check-deploy-dirs-trigger-nothing.sh: a commit touching only ctn-deploy/ or
-# ctn-deploy-prod/ must fire no push-triggered workflow. One fixture directory per
+# check-deploy-dirs-trigger-nothing.sh: a commit touching only demonstrator-deploy/ or
+# demonstrator-deploy-prod/ must fire no push-triggered workflow. One fixture directory per
 # finding kind, one per clean shape; exit 2 when the check cannot evaluate.
 #
 # Run: nix-shell -p bats yq-go python3 --run 'bats scripts/test/'
@@ -48,21 +48,21 @@ assert_cannot_evaluate() {
   [[ "$output" == *"paths admits"* ]]
 }
 
-@test "finding: paths ['!ctn-deploy/**', '**'] (the last pattern wins)" {
+@test "finding: paths ['!demonstrator-deploy/**', '**'] (the last pattern wins)" {
   run "$CHECK" "$FIXTURES/paths-negated-then-all"
   [ "$status" -eq 1 ]
   [[ "$output" == *"FINDING $FIXTURES/paths-negated-then-all/workflow.yml"* ]]
   [[ "$output" == *"paths admits"* ]]
 }
 
-@test "finding: paths-ignore ['ctn-deploy/**'] alone leaves ctn-deploy-prod/ firing" {
+@test "finding: paths-ignore ['demonstrator-deploy/**'] alone leaves demonstrator-deploy-prod/ firing" {
   run "$CHECK" "$FIXTURES/paths-ignore-only"
   [ "$status" -eq 1 ]
   [[ "$output" == *"FINDING $FIXTURES/paths-ignore-only/workflow.yml"* ]]
-  [[ "$output" == *"paths-ignore does not exclude ctn-deploy-prod/"* ]]
+  [[ "$output" == *"paths-ignore does not exclude demonstrator-deploy-prod/"* ]]
 }
 
-@test "clean: paths-ignore excluding both ctn-deploy/ and ctn-deploy-prod/" {
+@test "clean: paths-ignore excluding both demonstrator-deploy/ and demonstrator-deploy-prod/" {
   run "$CHECK" "$FIXTURES/clean-paths-ignore-both"
   [ "$status" -eq 0 ]
 }
@@ -142,28 +142,28 @@ STUB
   [[ "$output" == *"paths admits"* ]]
 }
 
-@test "finding: paths ['ctn-deploy-prod/envs/acc/**'] admits a prod acc file" {
+@test "finding: paths ['demonstrator-deploy-prod/envs/acc/**'] admits a prod acc file" {
   run "$CHECK" "$FIXTURES/paths-prod-acc"
   [ "$status" -eq 1 ]
-  [[ "$output" == *"paths admits ctn-deploy-prod/envs/acc/"* ]]
+  [[ "$output" == *"paths admits demonstrator-deploy-prod/envs/acc/"* ]]
 }
 
-@test "paths: ['ctn-deploy-prod/envs/prod/**'] is a FINDING: prod is probed, not prd" {
+@test "paths: ['demonstrator-deploy-prod/envs/prod/**'] is a FINDING: prod is probed, not prd" {
   run "$CHECK" "$FIXTURES/paths-prod-prod"
   [ "$status" -eq 1 ]
-  [[ "$output" == *"paths admits ctn-deploy-prod/envs/prod/"* ]]
+  [[ "$output" == *"paths admits demonstrator-deploy-prod/envs/prod/"* ]]
 }
 
 @test "paths: ['**/bdi-keycloak.values.yaml'] is a FINDING: the chart name is probed too" {
   run "$CHECK" "$FIXTURES/paths-bdi-keycloak-values"
   [ "$status" -eq 1 ]
-  [[ "$output" == *"paths admits ctn-deploy"*"/bdi-keycloak.values.yaml"* ]]
+  [[ "$output" == *"paths admits demonstrator-deploy"*"/bdi-keycloak.values.yaml"* ]]
 }
 
 @test "glob ?: zero-or-one of the preceding character, positive" {
   run "$CHECK" "$FIXTURES/glob-question-match"
   [ "$status" -eq 1 ]
-  [[ "$output" == *"paths admits ctn-deploy/ladder.yaml"* ]]
+  [[ "$output" == *"paths admits demonstrator-deploy/ladder.yaml"* ]]
 }
 
 @test "glob ?: zero-or-one of the preceding character, negative" {
@@ -205,51 +205,51 @@ STUB
 }
 
 @test "exit 2: a pattern whose regex bash rejects, an empty class" {
-  assert_cannot_evaluate regex-empty-class 'ctn-deploy/[]'
+  assert_cannot_evaluate regex-empty-class 'demonstrator-deploy/[]'
 }
 
 @test "exit 2: a pattern whose regex bash rejects, an empty class before **" {
-  assert_cannot_evaluate regex-empty-class-globstar 'ctn-deploy/[]**'
+  assert_cannot_evaluate regex-empty-class-globstar 'demonstrator-deploy/[]**'
 }
 
 @test "exit 2: a pattern whose regex bash rejects, an inverted range" {
-  assert_cannot_evaluate regex-inverted-range 'ctn-deploy/[z-a]*'
+  assert_cannot_evaluate regex-inverted-range 'demonstrator-deploy/[z-a]*'
 }
 
 @test "exit 2: a pattern whose regex bash rejects, an unknown character class" {
-  assert_cannot_evaluate regex-unknown-posix-class 'ctn-deploy/[[:foo:]]*'
+  assert_cannot_evaluate regex-unknown-posix-class 'demonstrator-deploy/[[:foo:]]*'
 }
 
 @test "exit 2: a pattern whose regex bash rejects, a stacked quantifier" {
-  assert_cannot_evaluate regex-stacked-quantifier 'ctn-deploy/la+?dder.yaml'
+  assert_cannot_evaluate regex-stacked-quantifier 'demonstrator-deploy/la+?dder.yaml'
 }
 
 @test "exit 2: a class starting with ! (negation is not documented)" {
-  assert_cannot_evaluate glob-class-bang 'ctn-deploy/[!x]*' 'class that is not alphanumeric'
+  assert_cannot_evaluate glob-class-bang 'demonstrator-deploy/[!x]*' 'class that is not alphanumeric'
 }
 
 @test "exit 2: a class holding a character that is not alphanumeric" {
-  assert_cannot_evaluate glob-class-non-alnum 'ctn-deploy/[_]adder.yaml' 'class that is not alphanumeric'
+  assert_cannot_evaluate glob-class-non-alnum 'demonstrator-deploy/[_]adder.yaml' 'class that is not alphanumeric'
 }
 
 @test "exit 2: ? directly after * has no preceding character" {
-  assert_cannot_evaluate glob-star-question 'ctn-deploy/*?/ladder.yaml' "'?' with no preceding character"
+  assert_cannot_evaluate glob-star-question 'demonstrator-deploy/*?/ladder.yaml' "'?' with no preceding character"
 }
 
 @test "exit 2: + directly after ** has no preceding character" {
-  assert_cannot_evaluate glob-globstar-plus 'ctn-deploy/**+' "'+' with no preceding character"
+  assert_cannot_evaluate glob-globstar-plus 'demonstrator-deploy/**+' "'+' with no preceding character"
 }
 
 @test "exit 2: ? at the start of a pattern has no preceding character" {
-  assert_cannot_evaluate glob-leading-question '?ctn-deploy/**' "'?' with no preceding character"
+  assert_cannot_evaluate glob-leading-question '?demonstrator-deploy/**' "'?' with no preceding character"
 }
 
 @test "exit 2: [ with no closing ]" {
-  assert_cannot_evaluate glob-unterminated-class 'ctn-deploy/[**' "no closing ']'"
+  assert_cannot_evaluate glob-unterminated-class 'demonstrator-deploy/[**' "no closing ']'"
 }
 
 @test "exit 2: a ! pattern in paths-ignore (its meaning there is not documented)" {
-  assert_cannot_evaluate glob-paths-ignore-negated '!ctn-deploy/ladder.yaml' 'inside an ignore list'
+  assert_cannot_evaluate glob-paths-ignore-negated '!demonstrator-deploy/ladder.yaml' 'inside an ignore list'
 }
 
 @test "finding: push: present with no value fires on every push" {
@@ -339,7 +339,7 @@ no_line_starts_a_command() {
 }
 
 @test "output: a pattern that cannot be evaluated prints without control characters" {
-  assert_cannot_evaluate pattern-control-characters "pattern 'ctn-deploy/[]::error::injected'"
+  assert_cannot_evaluate pattern-control-characters "pattern 'demonstrator-deploy/[]::error::injected'"
   no_line_starts_a_command
 }
 
@@ -369,7 +369,7 @@ no_line_starts_a_command() {
 }
 
 @test "exit 2: a trailing backslash escapes nothing" {
-  assert_cannot_evaluate escape-trailing-backslash "pattern 'ctn-deploy/**\\'" "trailing '\\'"
+  assert_cannot_evaluate escape-trailing-backslash "pattern 'demonstrator-deploy/**\\'" "trailing '\\'"
 }
 
 @test "exit 2: a ! pattern in branches-ignore (its meaning there is not documented)" {
@@ -385,7 +385,7 @@ no_line_starts_a_command() {
 @test "finding: a positive pattern after the negations includes deploy files again" {
   run "$CHECK" "$FIXTURES/paths-negation-then-reinclude"
   [ "$status" -eq 1 ]
-  [[ "$output" == *"paths admits ctn-deploy/envs/"* ]]
+  [[ "$output" == *"paths admits demonstrator-deploy/envs/"* ]]
 }
 
 # samples: the SAMPLES list as written in the check, one path per line.
@@ -395,20 +395,20 @@ samples() {
 
 @test "SAMPLES holds every values file name in every environment and both ladders" {
   local expected=() env name
-  expected+=(ctn-deploy/ladder.yaml)
+  expected+=(demonstrator-deploy/ladder.yaml)
   for env in dev tst preview acc; do
-    for name in asr keycloak bdi-asr bdi-keycloak; do expected+=("ctn-deploy/envs/$env/$name.values.yaml"); done
+    for name in asr keycloak bdi-asr bdi-keycloak; do expected+=("demonstrator-deploy/envs/$env/$name.values.yaml"); done
   done
-  expected+=(ctn-deploy-prod/ladder.yaml)
+  expected+=(demonstrator-deploy-prod/ladder.yaml)
   for env in acc prod; do
-    for name in asr keycloak bdi-asr bdi-keycloak; do expected+=("ctn-deploy-prod/envs/$env/$name.values.yaml"); done
+    for name in asr keycloak bdi-asr bdi-keycloak; do expected+=("demonstrator-deploy-prod/envs/$env/$name.values.yaml"); done
   done
   diff <(printf '%s\n' "${expected[@]}") <(samples)
 }
 
-@test "SAMPLES holds every file the repository has under ctn-deploy/ and ctn-deploy-prod/" {
+@test "SAMPLES holds every file the repository has under demonstrator-deploy/ and demonstrator-deploy-prod/" {
   local tracked missing
-  tracked=$(git -C "$REPO_ROOT" ls-files -- ctn-deploy ctn-deploy-prod)
+  tracked=$(git -C "$REPO_ROOT" ls-files -- demonstrator-deploy demonstrator-deploy-prod)
   [ -n "$tracked" ]
   missing=$(comm -23 <(sort <<<"$tracked") <(samples | sort))
   echo "not in SAMPLES: $missing"
@@ -431,16 +431,16 @@ assert_clean() {
   [[ "$output" == *"clean   $FIXTURES/$1/workflow.yml"* ]]
 }
 
-@test "string form: paths 'ctn-deploy/**' is a FINDING" {
-  assert_finding string-paths-finding "paths admits ctn-deploy/"
+@test "string form: paths 'demonstrator-deploy/**' is a FINDING" {
+  assert_finding string-paths-finding "paths admits demonstrator-deploy/"
 }
 
 @test "string form: paths 'asr-service/**' is clean" {
   assert_clean string-paths-clean
 }
 
-@test "string form: paths-ignore 'ctn-deploy/**' is a FINDING" {
-  assert_finding string-paths-ignore-finding "paths-ignore does not exclude ctn-deploy-prod/"
+@test "string form: paths-ignore 'demonstrator-deploy/**' is a FINDING" {
+  assert_finding string-paths-ignore-finding "paths-ignore does not exclude demonstrator-deploy-prod/"
 }
 
 @test "string form: paths-ignore '**' is clean" {
@@ -464,7 +464,7 @@ assert_clean() {
 }
 
 @test "string form: a folded block scalar on one line is one pattern" {
-  assert_finding block-folded-paths "paths admits ctn-deploy/"
+  assert_finding block-folded-paths "paths admits demonstrator-deploy/"
 }
 
 @test "exit 2: a literal block scalar over two lines is one pattern with a line break" {
@@ -512,11 +512,11 @@ assert_clean() {
 }
 
 @test "anchors: a paths item given as an alias is read as the pattern it names" {
-  assert_finding anchor-item-alias-finding "paths admits ctn-deploy/"
+  assert_finding anchor-item-alias-finding "paths admits demonstrator-deploy/"
 }
 
 @test "anchors: a merge key brings in the filters it names" {
-  assert_finding merge-key-finding "paths admits ctn-deploy/"
+  assert_finding merge-key-finding "paths admits demonstrator-deploy/"
 }
 
 @test "anchors: a key written next to a merge key wins over the merged one" {
@@ -530,19 +530,19 @@ assert_clean() {
 }
 
 @test "exit 2: a path pattern starting with /" {
-  assert_cannot_evaluate slash-leading "pattern '/ctn-deploy/**'" "'/'"
+  assert_cannot_evaluate slash-leading "pattern '/demonstrator-deploy/**'" "'/'"
 }
 
 @test "exit 2: a path pattern ending with /" {
-  assert_cannot_evaluate slash-trailing "pattern 'ctn-deploy/'" "'/'"
+  assert_cannot_evaluate slash-trailing "pattern 'demonstrator-deploy/'" "'/'"
 }
 
 @test "exit 2: braces in a pattern" {
-  assert_cannot_evaluate braces "pattern 'ctn-deploy/{envs,ladder.yaml}'" 'brace'
+  assert_cannot_evaluate braces "pattern 'demonstrator-deploy/{envs,ladder.yaml}'" 'brace'
 }
 
 @test "exit 2: a pattern starting with !!" {
-  assert_cannot_evaluate double-bang "pattern '!!ctn-deploy/**'" "'!!'"
+  assert_cannot_evaluate double-bang "pattern '!!demonstrator-deploy/**'" "'!!'"
 }
 
 # assert_no_bash_error: the refusal came from the check's own message, not from bash failing underneath it.
@@ -552,7 +552,7 @@ assert_no_bash_error() {
 }
 
 @test "exit 2: a pattern with trailing whitespace" {
-  assert_cannot_evaluate pattern-whitespace "pattern 'ctn-deploy/** '" 'whitespace'
+  assert_cannot_evaluate pattern-whitespace "pattern 'demonstrator-deploy/** '" 'whitespace'
   assert_no_bash_error
 }
 
@@ -577,11 +577,11 @@ assert_no_bash_error() {
 }
 
 @test "exit 2: a path pattern that matches a deploy file only with letter case ignored" {
-  assert_cannot_evaluate case-paths-upper "pattern 'CTN-DEPLOY/**'" 'letter case'
+  assert_cannot_evaluate case-paths-upper "pattern 'DEMONSTRATOR-DEPLOY/**'" 'letter case'
 }
 
 @test "exit 2: a paths-ignore pattern that matches a deploy file only with letter case ignored" {
-  assert_cannot_evaluate case-paths-ignore-upper "pattern 'CTN-DEPLOY-PROD/**'" 'letter case'
+  assert_cannot_evaluate case-paths-ignore-upper "pattern 'DEMONSTRATOR-DEPLOY-PROD/**'" 'letter case'
 }
 
 @test "exit 2: a branch pattern that matches main only with letter case ignored" {

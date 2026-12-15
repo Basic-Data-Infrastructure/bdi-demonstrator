@@ -6,7 +6,7 @@
 #   FAKE_ARGO=single            as follow, but reported in .status.sync.revision only (one source)
 #   FAKE_PODS=pinned (default)  every running container runs the digest origin's main pins
 #   FAKE_PODS=mismatch          every running container runs sha256:00…0
-#   FAKE_PODS=one-stale         ctn-asr-api has two running pods, one on the pin and one on sha256:00…0
+#   FAKE_PODS=one-stale         demonstrator-asr-api has two running pods, one on the pin and one on sha256:00…0
 # Every call lands in STUB_LOG.
 echo "kubectl $*" >>"${STUB_LOG:?stub needs STUB_LOG}"
 args=" $* "
@@ -31,13 +31,13 @@ if [[ "$args" == *" get pod "* ]]; then
     *) env=${ns#*-} ;;
   esac
   case "$sel" in
-    *=ctn-asr-api)      file=asr.values.yaml;      key=api;               repo=bdi/asr ;;
+    *=demonstrator-asr-api)      file=asr.values.yaml;      key=api;               repo=bdi/asr ;;
     *=asr-frontend)     file=asr.values.yaml;      key=participantPortal; repo=bdi/asr-frontend ;;
     *=asr-admin-portal) file=asr.values.yaml;      key=adminPortal;       repo=bdi/asr-admin-portal ;;
     *=keycloak)         file=keycloak.values.yaml; key=digest;            repo=bdi/keycloak ;;
   esac
   zero="sha256:$(printf '0%.0s' $(seq 1 64))"
-  pin="$(git -C "$FAKE_ORIGIN" show "main:ctn-deploy/envs/$env/$file" | awk -v k="$key" '$1 == k":" {print $2}')"
+  pin="$(git -C "$FAKE_ORIGIN" show "main:demonstrator-deploy/envs/$env/$file" | awk -v k="$key" '$1 == k":" {print $2}')"
   case "${FAKE_PODS:-pinned}" in
     mismatch) printf 'cnclbdidashacr.azurecr.io/%s@%s' "$repo" "$zero" ;;
     one-stale)

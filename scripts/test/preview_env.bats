@@ -38,7 +38,7 @@ kubectl_namespaces() {
   [ "$status" -eq 0 ]
   [[ "$output" == *"Environment preview"* ]]
   [[ "$output" == *"namespaces  asr keycloak mailpit"* ]]
-  [[ "$output" == *"https://asr.preview.inlandbase.com https://id.preview.inlandbase.com https://mail.preview.inlandbase.com"* ]]
+  [[ "$output" == *"https://asr.preview.demonstrator.bdinetwork.org https://id.preview.demonstrator.bdinetwork.org https://mail.preview.demonstrator.bdinetwork.org"* ]]
   [[ "$output" == *"databases   asr keycloak"* ]]
   [ "$(kubectl_namespaces)" = "$(printf 'argocd\nasr')" ]
   # The build itself, on dev; its tags are the shared ones.
@@ -66,12 +66,12 @@ kubectl_namespaces() {
   [ "$status" -eq 0 ]
   [[ "$output" == *"Environment tst"* ]]
   [[ "$output" == *"namespaces  asr-tst keycloak-tst mailpit-tst"* ]]
-  [[ "$output" == *"https://asr.tst.preview.inlandbase.com https://id.tst.preview.inlandbase.com https://mail.tst.preview.inlandbase.com"* ]]
+  [[ "$output" == *"https://asr.tst.preview.demonstrator.bdinetwork.org https://id.tst.preview.demonstrator.bdinetwork.org https://mail.tst.preview.demonstrator.bdinetwork.org"* ]]
   [[ "$output" == *"databases   asr_tst keycloak_tst"* ]]
   [[ "$output" == *"image tag   1.0.0-SNAPSHOT (Keycloak bdi/keycloak:26.8.2-1.0.0-SNAPSHOT)"* ]]
   [[ "$output" != *"1.0.0-SNAPSHOT-"* ]]
-  [[ "$output" != *"//asr.preview.inlandbase.com"* ]]
-  [[ "$output" != *"//id.preview.inlandbase.com"* ]]
+  [[ "$output" != *"//asr.preview.demonstrator.bdinetwork.org"* ]]
+  [[ "$output" != *"//id.preview.demonstrator.bdinetwork.org"* ]]
   [ "$(kubectl_namespaces)" = "$(printf 'argocd\nasr-tst')" ]
   # The Argo source check reads tst's own Applications, not preview's.
   grep -q 'get application asr-tst ' "$STUB_LOG"
@@ -126,7 +126,7 @@ kubectl_namespaces() {
 @test "--env tst: reset --dry-run touches only tst's namespaces and names tst in the warning" {
   run "$REPO_ROOT/release.sh" --env tst reset --dry-run
   [ "$status" -eq 0 ]
-  [[ "$output" == *"in TST (https://asr.tst.preview.inlandbase.com / https://id.tst.preview.inlandbase.com)"* ]]
+  [[ "$output" == *"in TST (https://asr.tst.preview.demonstrator.bdinetwork.org / https://id.tst.preview.demonstrator.bdinetwork.org)"* ]]
   [[ "$output" == *"the asr_tst database"* ]]
   # keycloak-tst is read once, by the master-users step's pre-destroy check: a get of
   # deployment/keycloak, no write.
@@ -237,11 +237,11 @@ kubectl_namespaces() {
     [ "$TAG" = "$asr_tag" ] || bad+="$e builds tag $TAG, charts/bdi-asr/values.yaml has imageTag $asr_tag"$'\n'
     [ "${KC_IMAGE#*:}" = "$kc_tag" ] || bad+="$e builds $KC_IMAGE, charts/bdi-keycloak/values.yaml has image.tag $kc_tag"$'\n'
   done
-  for f in "$REPO_ROOT"/ctn-deploy/envs/*/keycloak.values.yaml; do
+  for f in "$REPO_ROOT"/demonstrator-deploy/envs/*/keycloak.values.yaml; do
     t="$(yq -r '.image.tag' "$f")"
     [ "$t" = "$kc_tag" ] || bad+="${f#"$REPO_ROOT"/} sets image.tag $t, the build pushes $kc_tag"$'\n'
   done
-  for f in "$REPO_ROOT"/ctn-deploy/envs/*/asr.values.yaml; do
+  for f in "$REPO_ROOT"/demonstrator-deploy/envs/*/asr.values.yaml; do
     [ "$(yq -r 'has("imageTag")' "$f")" = false ] || bad+="${f#"$REPO_ROOT"/} sets imageTag $(yq -r '.imageTag' "$f")"$'\n'
   done
   printf '%s' "$bad"
@@ -286,15 +286,15 @@ multi_source_values() { # revision the values ref is synced at
   export STUB_ARGO_SYNC_REVISIONS="$(git -C "$REPO_ROOT" rev-parse HEAD)"$'\n'"$1"
   export STUB_ARGO_SOURCES_PATHS=$'charts/bdi-asr\n'
   export STUB_ARGO_SOURCES_REFS=$'\nvalues'
-  export STUB_ARGO_VALUE_FILES='$values/ctn-deploy/envs/dev/asr.values.yaml'
+  export STUB_ARGO_VALUE_FILES='$values/demonstrator-deploy/envs/dev/asr.values.yaml'
 }
 
 # The values-file comparison runs in a scratch git repo, so a test edits files there and never in
 # the live checkout. $old is the revision the values ref is "synced at".
 scratch_values_repo() {
   scratch="$BATS_TEST_TMPDIR/scratch"
-  mkdir -p "$scratch/ctn-deploy/envs/dev" "$scratch/realms"
-  echo "a: 1" >"$scratch/ctn-deploy/envs/dev/asr.values.yaml"
+  mkdir -p "$scratch/demonstrator-deploy/envs/dev" "$scratch/realms"
+  echo "a: 1" >"$scratch/demonstrator-deploy/envs/dev/asr.values.yaml"
   echo '{"realm":"r"}' >"$scratch/realms/r.json"
   git -C "$scratch" init -q
   git -C "$scratch" add -A
@@ -302,7 +302,7 @@ scratch_values_repo() {
   old="$(git -C "$scratch" rev-parse HEAD)"
   export STUB_ARGO_SYNC_REVISIONS="$old"$'\n'"$old"
   export STUB_ARGO_SOURCES_REFS=$'\nvalues'
-  export STUB_ARGO_VALUE_FILES='$values/ctn-deploy/envs/dev/asr.values.yaml'
+  export STUB_ARGO_VALUE_FILES='$values/demonstrator-deploy/envs/dev/asr.values.yaml'
   export STUB_ARGO_FILE_PARAMETERS='$values/realms/r.json'
 }
 
@@ -312,10 +312,10 @@ report_values_files() {
 
 @test "values-file check warns naming a \$values valueFiles entry that differs from the synced revision" {
   scratch_values_repo
-  echo "a: 2" >"$scratch/ctn-deploy/envs/dev/asr.values.yaml"
+  echo "a: 2" >"$scratch/demonstrator-deploy/envs/dev/asr.values.yaml"
   report_values_files
   echo "$output"
-  [[ "$output" == *"values file ctn-deploy/envs/dev/asr.values.yaml from ${old:0:7}, which DIFFERS"* ]]
+  [[ "$output" == *"values file demonstrator-deploy/envs/dev/asr.values.yaml from ${old:0:7}, which DIFFERS"* ]]
   [[ "$output" != *"values file(s) match your checkout"* ]]
 }
 
@@ -351,7 +351,7 @@ report_values_files() {
   run "$REPO_ROOT/release.sh" --env dev deploy --no-version --dry-run
   [ "$status" -eq 0 ]
   [[ "$output" == *"OK  argocd/asr-dev: 1 values file(s) match your checkout"* ]]
-  [[ "$output" != *"values file ctn-deploy"* ]]
+  [[ "$output" != *"values file demonstrator-deploy"* ]]
 }
 
 @test "preflight warns 'could not read' only when no field set exists" {

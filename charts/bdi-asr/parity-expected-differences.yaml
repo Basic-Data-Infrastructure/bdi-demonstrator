@@ -10,23 +10,23 @@ helmOnly:
     reason: Helm's standard release label; Kustomize renders none.
   - expr: del(.metadata.labels | select(length == 0))
     reason: Objects that carry only Helm's labels (Kustomize sets no labels on them) would otherwise show an empty map.
-  - expr: select(.kind != "Job" or .metadata.name != "ctn-asr-db-migration")
+  - expr: select(.kind != "Job" or .metadata.name != "demonstrator-asr-db-migration")
     reason: The migration Job runs as a Helm hook from the backend image; Kustomize runs the same command as the liquibase-update init container, dropped on that side.
-  - expr: del(select(.kind == "ExternalSecret" and .metadata.name == "ctn-asr-db-migration") | .metadata.annotations."helm.sh/hook")
+  - expr: del(select(.kind == "ExternalSecret" and .metadata.name == "demonstrator-asr-db-migration") | .metadata.annotations."helm.sh/hook")
     reason: The migration database ExternalSecret is a hook ordered before the Job; Kustomize has no hooks.
-  - expr: del(select(.kind == "ExternalSecret" and .metadata.name == "ctn-asr-db-migration") | .metadata.annotations."helm.sh/hook-weight")
+  - expr: del(select(.kind == "ExternalSecret" and .metadata.name == "demonstrator-asr-db-migration") | .metadata.annotations."helm.sh/hook-weight")
     reason: Orders the migration database ExternalSecret before the Job.
-  - expr: del(select(.kind == "ExternalSecret" and .metadata.name == "ctn-asr-db-migration") | .metadata.annotations."helm.sh/hook-delete-policy")
+  - expr: del(select(.kind == "ExternalSecret" and .metadata.name == "demonstrator-asr-db-migration") | .metadata.annotations."helm.sh/hook-delete-policy")
     reason: Re-creates the migration database ExternalSecret on each hook run.
   - expr: del(.metadata.annotations | select(length == 0))
     reason: The hook annotations are the migration ExternalSecret's only annotations.
-  - expr: (select(.kind == "ExternalSecret" and .metadata.name == "ctn-asr-db-migration") | .spec.target.creationPolicy) = "Owner"
+  - expr: (select(.kind == "ExternalSecret" and .metadata.name == "demonstrator-asr-db-migration") | .spec.target.creationPolicy) = "Owner"
     reason: The migration database ExternalSecret is Orphan in the chart, so the hook's recreation leaves its Secret in place; Kustomize runs no hook and keeps Owner.
   - expr: (select(.kind == "Deployment") | .spec.template.spec.containers[].env) |= sort_by(.name)
     reason: Kustomize's patch merges leave the env in an order that depends on the patch sequence; env order carries no meaning here, so both sides are sorted by name.
 
 kustomizeOnly:
-  - expr: del(select(.kind == "Deployment" and .metadata.name == "ctn-asr-api") | .spec.template.spec.initContainers)
+  - expr: del(select(.kind == "Deployment" and .metadata.name == "demonstrator-asr-api") | .spec.template.spec.initContainers)
     reason: Kustomize migrates in the liquibase-update init container; the chart migrates in a pre-install/pre-upgrade Job, so the Deployment has no init container.
   - expr: del(.metadata.annotations | select(. != null) | .. | select(key | test("^app\\.quarkus\\.io/")))
     reason: Build metadata (version, commit, timestamp) the Quarkus Kubernetes extension stamped into the generated base; the chart carries none.

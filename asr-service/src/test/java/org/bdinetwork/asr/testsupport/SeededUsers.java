@@ -1,11 +1,11 @@
 package org.bdinetwork.asr.testsupport;
 
-/// The address rule of the seeded Keycloak users: every seeded person is `<username>@inlandbase.com`, or the username
-/// itself when it already is an `@inlandbase.com` address (ADR-00039).
+/// The address rule of the seeded Keycloak users: every seeded person is `<username>@demonstrator.bdinetwork.org`, or
+/// the username itself when it already is an `@demonstrator.bdinetwork.org` address (ADR-00039).
 public final class SeededUsers {
 
     /// The domain of every seeded person's address.
-    public static final String EMAIL_DOMAIN = "inlandbase.com";
+    public static final String EMAIL_DOMAIN = "demonstrator.bdinetwork.org";
 
     private static final String EMAIL_SUFFIX = "@" + EMAIL_DOMAIN;
 

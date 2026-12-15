@@ -25,14 +25,14 @@ sparse_list() {
   yq '.' "$WORKFLOW" >/dev/null
 }
 
-@test "push paths equal pull_request paths minus ctn-deploy/**" {
-  pr="$(yq '.on.pull_request.paths[]' "$WORKFLOW" | grep -vxF 'ctn-deploy/**' | sort)"
+@test "push paths equal pull_request paths minus demonstrator-deploy/**" {
+  pr="$(yq '.on.pull_request.paths[]' "$WORKFLOW" | grep -vxF 'demonstrator-deploy/**' | sort)"
   push="$(yq '.on.push.paths[]' "$WORKFLOW" | sort)"
-  echo "pull_request minus ctn-deploy/**:"; echo "$pr"
+  echo "pull_request minus demonstrator-deploy/**:"; echo "$pr"
   echo "push:"; echo "$push"
   [ -n "$pr" ]
   [ "$pr" = "$push" ]
-  yq '.on.pull_request.paths[]' "$WORKFLOW" | grep -qxF 'ctn-deploy/**'
+  yq '.on.pull_request.paths[]' "$WORKFLOW" | grep -qxF 'demonstrator-deploy/**'
 }
 
 @test "push runs on main only" {
@@ -66,7 +66,7 @@ sparse_list() {
   [ "$(jq -c '.[0].inputs' <<<"$full")" = '[]' ]
 }
 
-@test "no push path admits ctn-deploy/ or ctn-deploy-prod/" {
+@test "no push path admits demonstrator-deploy/ or demonstrator-deploy-prod/" {
   dir="$BATS_TEST_TMPDIR/workflows"
   mkdir -p "$dir"
   cp "$WORKFLOW" "$dir/chart-checks.yml"

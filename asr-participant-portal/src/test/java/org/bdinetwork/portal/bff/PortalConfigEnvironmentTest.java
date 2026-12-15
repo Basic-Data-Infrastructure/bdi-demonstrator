@@ -22,11 +22,11 @@ class PortalConfigEnvironmentTest {
         SmallRyeConfig config = new SmallRyeConfigBuilder()
                 .withMapping(PortalConfig.class)
                 .withSources(new EnvConfigSource(Map.of(
-                        "PORTAL_ALLOWED_ORIGINS", "https://asr.acc.inlandbase.com,http://localhost:8081",
+                        "PORTAL_ALLOWED_ORIGINS", "https://asr.acc.demonstrator.bdinetwork.org,http://localhost:8081",
                         "PORTAL_KEYCLOAK_REALM", "asr-participant"), 300))
                 .build();
 
         assertThat(config.getConfigMapping(PortalConfig.class).allowedOrigins())
-                .hasValue(List.of("https://asr.acc.inlandbase.com", "http://localhost:8081"));
+                .hasValue(List.of("https://asr.acc.demonstrator.bdinetwork.org", "http://localhost:8081"));
     }
 }

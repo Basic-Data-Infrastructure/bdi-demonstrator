@@ -132,7 +132,7 @@
       "username": "anneke",
       "firstName": "Anneke",
       "lastName": "Boekeloo-van der Smit",
-      "email": "anneke@inlandbase.com",
+      "email": "anneke@demonstrator.bdinetwork.org",
       "emailVerified": true,
       "attributes": {
         "locale": [
@@ -184,7 +184,7 @@
   "smtpServer": {
     "host": "mailpit",
     "port": "1025",
-    "from": "noreply@inlandbase.com",
+    "from": "noreply@demonstrator.bdinetwork.org",
     "fromDisplayName": "Connected Trade Network",
     "ssl": "false",
     "starttls": "false",

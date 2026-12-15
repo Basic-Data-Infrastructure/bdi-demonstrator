@@ -1216,7 +1216,7 @@
           <div style="width:40px;height:40px;border-radius:calc(10px * var(--rf,1));background:{{ mail.avatarBg }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">CTN</div>
           <div style="flex:1;line-height:1.35;">
             <div style="font-size:14px;font-weight:600;">Connected Trade Network</div>
-            <div style="font-size:12px;color:#8a8f9c;">noreply@inlandbase.com</div>
+            <div style="font-size:12px;color:#8a8f9c;">noreply@demonstrator.bdinetwork.org</div>
           </div>
           <div style="text-align:right;line-height:1.35;">
             <div style="font-size:11.5px;color:#8a8f9c;">to {{ mail.to }}</div>
@@ -1991,18 +1991,18 @@ class Component extends DCLogic {
     const pills = (pillDefs[product]||[]).map(([id,label]) => ({ id, label, style: this.pill(pillActive(id)) }));
 
     const urls = {
-      reg:'inlandbase.com/register', login:'inlandbase.com/login',
-      reg_sent:'inlandbase.com/register/confirm',
-      m_activate:'inlandbase.com/activate',
-      m_dash:'member.inlandbase.com/dashboard',
+      reg:'demonstrator.bdinetwork.org/register', login:'demonstrator.bdinetwork.org/login',
+      reg_sent:'demonstrator.bdinetwork.org/register/confirm',
+      m_activate:'demonstrator.bdinetwork.org/activate',
+      m_dash:'member.demonstrator.bdinetwork.org/dashboard',
       m_eherk:'login.eherkenning.nl',
-      m_dash_review:'member.inlandbase.com/dashboard', m_dash_accepted:'member.inlandbase.com/dashboard',
-      m_step1:'member.inlandbase.com/application', m_step2:'member.inlandbase.com/application',
-      m_step3:'member.inlandbase.com/application', m_pending:'member.inlandbase.com/application',
-      a_login:'admin.inlandbase.com/login', a_dash:'admin.inlandbase.com',
-      a_list:'admin.inlandbase.com/requests', a_new_form:'admin.inlandbase.com/requests/new',
-      a_new_bulk:'admin.inlandbase.com/requests/new', a_details:'admin.inlandbase.com/requests/328049328',
-      a_users:'admin.inlandbase.com/users',
+      m_dash_review:'member.demonstrator.bdinetwork.org/dashboard', m_dash_accepted:'member.demonstrator.bdinetwork.org/dashboard',
+      m_step1:'member.demonstrator.bdinetwork.org/application', m_step2:'member.demonstrator.bdinetwork.org/application',
+      m_step3:'member.demonstrator.bdinetwork.org/application', m_pending:'member.demonstrator.bdinetwork.org/application',
+      a_login:'admin.demonstrator.bdinetwork.org/login', a_dash:'admin.demonstrator.bdinetwork.org',
+      a_list:'admin.demonstrator.bdinetwork.org/requests', a_new_form:'admin.demonstrator.bdinetwork.org/requests/new',
+      a_new_bulk:'admin.demonstrator.bdinetwork.org/requests/new', a_details:'admin.demonstrator.bdinetwork.org/requests/328049328',
+      a_users:'admin.demonstrator.bdinetwork.org/users',
     };
 
     const cid = this.countryId[this.state.regCountry] || this.countryId.Netherlands;
@@ -2089,7 +2089,7 @@ class Component extends DCLogic {
       reqStats,
       navCollapsed: this.state.navCollapsed,
       modalStatusGuide: this.state.modal === 'statusguide',
-      url: urls[screen] || 'inlandbase.com',
+      url: urls[screen] || 'demonstrator.bdinetwork.org',
       isBrowser: product !== 'mails',
       isMails: product === 'mails',
       tabWebsite: this.tab('website', product==='website'),

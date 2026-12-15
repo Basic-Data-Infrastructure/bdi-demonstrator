@@ -248,14 +248,14 @@ insert into contact
     (contact_id, legal_entity_id, contact_type, full_name, email, phone, created_at, is_deleted)
 values
     ('00000000-0000-4000-8000-000000000f21', '00000000-0000-4000-8000-000000000f20',
-     'Primary', 'Arda Yilmaz', 'arda@inlandbase.com', '+31 10 1234567', now() - interval '10 days', false),
+     'Primary', 'Arda Yilmaz', 'arda@demonstrator.bdinetwork.org', '+31 10 1234567', now() - interval '10 days', false),
     ('00000000-0000-4000-8000-000000000f22', '00000000-0000-4000-8000-000000000f20',
-     'Technical', 'North Sea Techniek', 'arda-tech@inlandbase.com', '+31 10 7654321', now() - interval '10 days',
+     'Technical', 'North Sea Techniek', 'arda-tech@demonstrator.bdinetwork.org', '+31 10 7654321', now() - interval '10 days',
      false),
     ('00000000-0000-4000-8000-000000000f24', '00000000-0000-4000-8000-000000000f23',
-     'Primary', 'Arda Yilmaz', 'arda@inlandbase.com', '+31 10 1234567', now() - interval '15 days', false),
+     'Primary', 'Arda Yilmaz', 'arda@demonstrator.bdinetwork.org', '+31 10 1234567', now() - interval '15 days', false),
     ('00000000-0000-4000-8000-000000000f25', '00000000-0000-4000-8000-000000000f23',
-     'Technical', 'Arda Tech', 'arda-tech@inlandbase.com', '+31 10 7654321', now() - interval '15 days', false);
+     'Technical', 'Arda Tech', 'arda-tech@demonstrator.bdinetwork.org', '+31 10 7654321', now() - interval '15 days', false);
 
 -- Business register identifiers are stored in legal_entity_identifier table (ADR-00012).
 -- Every request gets at least one identifier, anchored through onboarding_request_legal_entity_identifier.
@@ -301,7 +301,7 @@ values
     -- reads an APPROVED request's participantId out of that same list — can never find this participant either.
     ('00000a05-0000-4000-8000-000000000a05', '00000000-0000-4000-8000-000000000f01',
      'd25d8f6b-9686-446c-b9dc-1de63581c868',
-     'arda@inlandbase.com', 'Arda Yilmaz',
+     'arda@demonstrator.bdinetwork.org', 'Arda Yilmaz',
      'North Sea Logistics B.V.', 'Havenkade', '12', '3011 AB', 'Rotterdam', 'NL', 'NL',
      'Approved', now() - interval '12 days', now() - interval '10 days',
      now() - interval '12 days', false),
@@ -345,7 +345,7 @@ insert into onboarding_request
      status, submitted_at, reviewed_at, created_at, is_deleted)
 values
     ('00000a08-0000-4000-8000-000000000a08', null,
-     'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@inlandbase.com', 'Arda Yilmaz',
+     'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@demonstrator.bdinetwork.org', 'Arda Yilmaz',
      'Yilmaz Container Services B.V.', 'Maasvlakteweg', '12', '3199 LB', 'Maasvlakte Rotterdam', 'NL', 'NL',
      'InProgress', null, null,
      now() - interval '4 hours', false);
@@ -375,27 +375,27 @@ insert into onboarding_request
      status, submitted_at, reviewed_at, created_at, is_deleted)
 values
     ('00000a10-0000-4000-8000-000000000a10', null,
-     'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@inlandbase.com', 'Arda Yilmaz', 'nl',
+     'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@demonstrator.bdinetwork.org', 'Arda Yilmaz', 'nl',
      'Grand Kontex B.V.', 'Goudseweg', '44', '2801 KJ', 'Gouda', 'NL', 'NL',
      'NeedsReview', now() - interval '2 days', now() - interval '1 day',
      now() - interval '2 days', false),
     -- Arda expansion
-    ('00000a41-0000-4000-8000-000000000a41', null, 'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@inlandbase.com', 'Arda Yilmaz', 'nl',
+    ('00000a41-0000-4000-8000-000000000a41', null, 'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@demonstrator.bdinetwork.org', 'Arda Yilmaz', 'nl',
      'Arda''s New Venture', 'Nieuwe Maas', '1', '3000 AA', 'Rotterdam', 'NL', 'NL',
      'Created', null, null, now() - interval '1 hour', false),
-    ('00000a42-0000-4000-8000-000000000a42', null, 'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@inlandbase.com', 'Arda Yilmaz', 'nl',
+    ('00000a42-0000-4000-8000-000000000a42', null, 'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@demonstrator.bdinetwork.org', 'Arda Yilmaz', 'nl',
      'Arda''s In-Progress Inc', 'Nieuwe Maas', '2', '3000 AA', 'Rotterdam', 'NL', 'NL',
      'InProgress', null, null, now() - interval '2 hours', false),
-    ('00000a43-0000-4000-8000-000000000a43', null, 'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@inlandbase.com', 'Arda Yilmaz', 'nl',
+    ('00000a43-0000-4000-8000-000000000a43', null, 'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@demonstrator.bdinetwork.org', 'Arda Yilmaz', 'nl',
      'Arda''s Sent-Back Solutions', 'Nieuwe Maas', '3', '3000 AA', 'Rotterdam', 'NL', 'NL',
      'SentBack', now() - interval '3 hours', now() - interval '1 hour', now() - interval '3 hours', false),
-    ('00000a44-0000-4000-8000-000000000a44', null, 'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@inlandbase.com', 'Arda Yilmaz', 'nl',
+    ('00000a44-0000-4000-8000-000000000a44', null, 'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@demonstrator.bdinetwork.org', 'Arda Yilmaz', 'nl',
      'Arda''s Declined Depot', 'Nieuwe Maas', '4', '3000 AA', 'Rotterdam', 'NL', 'NL',
      'Declined', now() - interval '4 hours', now() - interval '2 hours', now() - interval '4 hours', false),
-    ('00000a45-0000-4000-8000-000000000a45', null, 'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@inlandbase.com', 'Arda Yilmaz', 'nl',
+    ('00000a45-0000-4000-8000-000000000a45', null, 'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@demonstrator.bdinetwork.org', 'Arda Yilmaz', 'nl',
      'Arda''s Cancelled Cargo', 'Nieuwe Maas', '5', '3000 AA', 'Rotterdam', 'NL', 'NL',
      'Cancelled', now() - interval '5 hours', null, now() - interval '5 hours', false),
-    ('00000a46-0000-4000-8000-000000000a46', null, 'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@inlandbase.com', 'Arda Yilmaz', 'nl',
+    ('00000a46-0000-4000-8000-000000000a46', null, 'd25d8f6b-9686-446c-b9dc-1de63581c868', 'arda@demonstrator.bdinetwork.org', 'Arda Yilmaz', 'nl',
      'Arda''s Archived Agency', 'Nieuwe Maas', '6', '3000 AA', 'Rotterdam', 'NL', 'NL',
      'Archived', now() - interval '6 hours', now() - interval '3 hours', now() - interval '6 hours', false);
 
@@ -761,55 +761,55 @@ insert into contact
     (contact_id, legal_entity_id, contact_type, full_name, email, phone, created_at, is_deleted)
 values
     -- Tonnie
-    ('00000000-0000-4000-8000-000000000f51', '00000000-0000-4000-8000-000000000f41', 'Primary', 'Tonnie de Trucker', 'tonnie@inlandbase.com', '+31 30 1111111', now(), false),
+    ('00000000-0000-4000-8000-000000000f51', '00000000-0000-4000-8000-000000000f41', 'Primary', 'Tonnie de Trucker', 'tonnie@demonstrator.bdinetwork.org', '+31 30 1111111', now(), false),
     -- Famke
-    ('00000000-0000-4000-8000-000000000f52', '00000000-0000-4000-8000-000000000f42', 'Primary', 'Famke de Freighter', 'famke@inlandbase.com', '+31 50 2222222', now(), false),
-    ('00000000-0000-4000-8000-000000000f53', '00000000-0000-4000-8000-000000000f42', 'Technical', 'Frits de Freighter', 'frits@inlandbase.com', '+31 50 2222223', now(), false),
+    ('00000000-0000-4000-8000-000000000f52', '00000000-0000-4000-8000-000000000f42', 'Primary', 'Famke de Freighter', 'famke@demonstrator.bdinetwork.org', '+31 50 2222222', now(), false),
+    ('00000000-0000-4000-8000-000000000f53', '00000000-0000-4000-8000-000000000f42', 'Technical', 'Frits de Freighter', 'frits@demonstrator.bdinetwork.org', '+31 50 2222223', now(), false),
     -- Gerrit (Multi-user)
-    ('00000000-0000-4000-8000-000000000f54', '00000000-0000-4000-8000-000000000f43', 'Primary', 'Gerrit de Gigant', 'gerrit@inlandbase.com', '+31 20 3333333', now(), false),
-    ('00000000-0000-4000-8000-000000000f55', '00000000-0000-4000-8000-000000000f43', 'Technical', 'Gijs de Graaf', 'gijs@inlandbase.com', '+31 20 3333334', now(), false),
-    ('00000000-0000-4000-8000-000000000f56', '00000000-0000-4000-8000-000000000f43', 'Other', 'Gerda de Groot', 'gerda@inlandbase.com', '+31 20 3333335', now(), false),
+    ('00000000-0000-4000-8000-000000000f54', '00000000-0000-4000-8000-000000000f43', 'Primary', 'Gerrit de Gigant', 'gerrit@demonstrator.bdinetwork.org', '+31 20 3333333', now(), false),
+    ('00000000-0000-4000-8000-000000000f55', '00000000-0000-4000-8000-000000000f43', 'Technical', 'Gijs de Graaf', 'gijs@demonstrator.bdinetwork.org', '+31 20 3333334', now(), false),
+    ('00000000-0000-4000-8000-000000000f56', '00000000-0000-4000-8000-000000000f43', 'Other', 'Gerda de Groot', 'gerda@demonstrator.bdinetwork.org', '+31 20 3333335', now(), false),
     -- Ingrid
-    ('00000000-0000-4000-8000-000000000f57', '00000000-0000-4000-8000-000000000f44', 'Primary', 'Ingrid de Interchanger', 'ingrid@inlandbase.com', '+31 10 4444444', now(), false),
+    ('00000000-0000-4000-8000-000000000f57', '00000000-0000-4000-8000-000000000f44', 'Primary', 'Ingrid de Interchanger', 'ingrid@demonstrator.bdinetwork.org', '+31 10 4444444', now(), false),
     -- Daan
-    ('00000000-0000-4000-8000-000000000f58', '00000000-0000-4000-8000-000000000f45', 'Primary', 'Daan de Data-aanbieder', 'daan@inlandbase.com', '+31 40 5555555', now(), false),
+    ('00000000-0000-4000-8000-000000000f58', '00000000-0000-4000-8000-000000000f45', 'Primary', 'Daan de Data-aanbieder', 'daan@demonstrator.bdinetwork.org', '+31 40 5555555', now(), false),
     -- Bavo
-    ('00000000-0000-4000-8000-000000000f59', '00000000-0000-4000-8000-000000000f46', 'Primary', 'Bavo de Belg', 'bavo@inlandbase.com', '+32 3 6666666', now(), false),
+    ('00000000-0000-4000-8000-000000000f59', '00000000-0000-4000-8000-000000000f46', 'Primary', 'Bavo de Belg', 'bavo@demonstrator.bdinetwork.org', '+32 3 6666666', now(), false),
     -- Eve
-    ('00000000-0000-4000-8000-000000000f60', '00000000-0000-4000-8000-000000000f47', 'Primary', 'Eve de Eerloze', 'eve@inlandbase.com', '+32 2 7777777', now(), false),
+    ('00000000-0000-4000-8000-000000000f60', '00000000-0000-4000-8000-000000000f47', 'Primary', 'Eve de Eerloze', 'eve@demonstrator.bdinetwork.org', '+32 2 7777777', now(), false),
     -- Dieter
-    ('00000000-0000-4000-8000-000000000f61', '00000000-0000-4000-8000-000000000f48', 'Primary', 'Dieter de Duitser', 'dieter@inlandbase.com', '+49 40 8888888', now(), false),
+    ('00000000-0000-4000-8000-000000000f61', '00000000-0000-4000-8000-000000000f48', 'Primary', 'Dieter de Duitser', 'dieter@demonstrator.bdinetwork.org', '+49 40 8888888', now(), false),
     -- Hans
-    ('00000000-0000-4000-8000-000000000f62', '00000000-0000-4000-8000-000000000f49', 'Primary', 'Hans de Havenmeester', 'hans@inlandbase.com', '+49 40 9999999', now(), false);
+    ('00000000-0000-4000-8000-000000000f62', '00000000-0000-4000-8000-000000000f49', 'Primary', 'Hans de Havenmeester', 'hans@demonstrator.bdinetwork.org', '+49 40 9999999', now(), false);
 
 -- Professional Personae Onboarding Requests
 insert into onboarding_request
     (request_id, participant_id, applicant_user_id, applicant_email, applicant_name, applicant_locale, legal_name, street, house_number, postal_code, city, country_code, intake_country, status, submitted_at, reviewed_at, created_at, is_deleted)
 values
     -- Tonnie
-    ('00000a21-0000-4000-8000-000000000a21', '00000000-0000-4000-8000-000000000f31', '00000000-0000-4000-8000-000000000131', 'tonnie@inlandbase.com', 'Tonnie de Trucker', 'nl', 'Tonnie''s Traditioneel Transport B.V.', 'Dorpsstraat', '1', '1234 AB', 'Utrecht', 'NL', 'NL', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
+    ('00000a21-0000-4000-8000-000000000a21', '00000000-0000-4000-8000-000000000f31', '00000000-0000-4000-8000-000000000131', 'tonnie@demonstrator.bdinetwork.org', 'Tonnie de Trucker', 'nl', 'Tonnie''s Traditioneel Transport B.V.', 'Dorpsstraat', '1', '1234 AB', 'Utrecht', 'NL', 'NL', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
     -- Famke
-    ('00000a22-0000-4000-8000-000000000a22', '00000000-0000-4000-8000-000000000f32', '00000000-0000-4000-8000-000000000132', 'famke@inlandbase.com', 'Famke de Freighter', 'nl', 'Famke''s Familie Vracht V.O.F.', 'Vrachtweg', '2', '2345 BC', 'Groningen', 'NL', 'NL', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
+    ('00000a22-0000-4000-8000-000000000a22', '00000000-0000-4000-8000-000000000f32', '00000000-0000-4000-8000-000000000132', 'famke@demonstrator.bdinetwork.org', 'Famke de Freighter', 'nl', 'Famke''s Familie Vracht V.O.F.', 'Vrachtweg', '2', '2345 BC', 'Groningen', 'NL', 'NL', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
     -- Gerrit
-    ('00000a23-0000-4000-8000-000000000a23', '00000000-0000-4000-8000-000000000f33', '00000000-0000-4000-8000-000000000134', 'gerrit@inlandbase.com', 'Gerrit de Gigant', 'nl', 'Gerrit''s Global Gateway N.V.', 'Wereldplein', '3', '3456 CD', 'Amsterdam', 'NL', 'NL', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
+    ('00000a23-0000-4000-8000-000000000a23', '00000000-0000-4000-8000-000000000f33', '00000000-0000-4000-8000-000000000134', 'gerrit@demonstrator.bdinetwork.org', 'Gerrit de Gigant', 'nl', 'Gerrit''s Global Gateway N.V.', 'Wereldplein', '3', '3456 CD', 'Amsterdam', 'NL', 'NL', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
     -- Ingrid
-    ('00000a24-0000-4000-8000-000000000a24', '00000000-0000-4000-8000-000000000f34', '00000000-0000-4000-8000-000000000137', 'ingrid@inlandbase.com', 'Ingrid de Interchanger', 'nl', 'Ingrid''s Inland Interchange B.V.', 'Terminalkade', '4', '4567 DE', 'Rotterdam', 'NL', 'NL', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
+    ('00000a24-0000-4000-8000-000000000a24', '00000000-0000-4000-8000-000000000f34', '00000000-0000-4000-8000-000000000137', 'ingrid@demonstrator.bdinetwork.org', 'Ingrid de Interchanger', 'nl', 'Ingrid''s Inland Interchange B.V.', 'Terminalkade', '4', '4567 DE', 'Rotterdam', 'NL', 'NL', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
     -- Daan
-    ('00000a25-0000-4000-8000-000000000a25', '00000000-0000-4000-8000-000000000f35', '00000000-0000-4000-8000-000000000138', 'daan@inlandbase.com', 'Daan de Data-aanbieder', 'nl', 'Data Docks Digital B.V.', 'Cloudlaan', '5', '5678 EF', 'Eindhoven', 'NL', 'NL', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
+    ('00000a25-0000-4000-8000-000000000a25', '00000000-0000-4000-8000-000000000f35', '00000000-0000-4000-8000-000000000138', 'daan@demonstrator.bdinetwork.org', 'Daan de Data-aanbieder', 'nl', 'Data Docks Digital B.V.', 'Cloudlaan', '5', '5678 EF', 'Eindhoven', 'NL', 'NL', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
     -- Bavo
-    ('00000a26-0000-4000-8000-000000000a26', '00000000-0000-4000-8000-000000000f36', '00000000-0000-4000-8000-000000000139', 'bavo@inlandbase.com', 'Bavo de Belg', 'nl', 'Bavo''s Belgische Bulk NV', 'Havenlaan', '6', '2000', 'Antwerpen', 'BE', 'BE', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
+    ('00000a26-0000-4000-8000-000000000a26', '00000000-0000-4000-8000-000000000f36', '00000000-0000-4000-8000-000000000139', 'bavo@demonstrator.bdinetwork.org', 'Bavo de Belg', 'nl', 'Bavo''s Belgische Bulk NV', 'Havenlaan', '6', '2000', 'Antwerpen', 'BE', 'BE', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
     -- Eve
-    ('00000a27-0000-4000-8000-000000000a27', '00000000-0000-4000-8000-000000000f37', '00000000-0000-4000-8000-000000000140', 'eve@inlandbase.com', 'Eve de Eerloze', 'nl', 'Exploit Enterprise EESV', 'Grensstraat', '7', '1000', 'Brussel', 'BE', 'BE', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
+    ('00000a27-0000-4000-8000-000000000a27', '00000000-0000-4000-8000-000000000f37', '00000000-0000-4000-8000-000000000140', 'eve@demonstrator.bdinetwork.org', 'Eve de Eerloze', 'nl', 'Exploit Enterprise EESV', 'Grensstraat', '7', '1000', 'Brussel', 'BE', 'BE', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
     -- Dieter
-    ('00000a28-0000-4000-8000-000000000a28', '00000000-0000-4000-8000-000000000f38', '00000000-0000-4000-8000-000000000141', 'dieter@inlandbase.com', 'Dieter de Duitser', 'de', 'Dieters Detaillierte Dienstleistung GmbH', 'Hafenstraße', '8', '20457', 'Hamburg', 'DE', 'DE', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
+    ('00000a28-0000-4000-8000-000000000a28', '00000000-0000-4000-8000-000000000f38', '00000000-0000-4000-8000-000000000141', 'dieter@demonstrator.bdinetwork.org', 'Dieter de Duitser', 'de', 'Dieters Detaillierte Dienstleistung GmbH', 'Hafenstraße', '8', '20457', 'Hamburg', 'DE', 'DE', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
     -- Hans
-    ('00000a29-0000-4000-8000-000000000a29', '00000000-0000-4000-8000-000000000f39', '00000000-0000-4000-8000-000000000142', 'hans@inlandbase.com', 'Hans de Havenmeester', 'de', 'Hansa Hafen Hamburg GmbH', 'Kaiserkai', '9', '20457', 'Hamburg', 'DE', 'DE', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
+    ('00000a29-0000-4000-8000-000000000a29', '00000000-0000-4000-8000-000000000f39', '00000000-0000-4000-8000-000000000142', 'hans@demonstrator.bdinetwork.org', 'Hans de Havenmeester', 'de', 'Hansa Hafen Hamburg GmbH', 'Kaiserkai', '9', '20457', 'Hamburg', 'DE', 'DE', 'Approved', now() - interval '10 days', now() - interval '9 days', now() - interval '10 days', false),
     -- Sven (Sanctioned)
-    ('00000a30-0000-4000-8000-000000000a30', null, '00000000-0000-4000-8000-000000000143', 'sven@inlandbase.com', 'Sven de Snoodaard', 'nl', 'Sven''s Snode Scheepvaart B.V.', 'Schurkenlaan', '66', '6666 XX', 'Rotterdam', 'NL', 'NL', 'Declined', now() - interval '5 days', now() - interval '4 days', now() - interval '5 days', false),
+    ('00000a30-0000-4000-8000-000000000a30', null, '00000000-0000-4000-8000-000000000143', 'sven@demonstrator.bdinetwork.org', 'Sven de Snoodaard', 'nl', 'Sven''s Snode Scheepvaart B.V.', 'Schurkenlaan', '66', '6666 XX', 'Rotterdam', 'NL', 'NL', 'Declined', now() - interval '5 days', now() - interval '4 days', now() - interval '5 days', false),
     -- Dora (Duplicate)
-    ('00000a31-0000-4000-8000-000000000a31', null, '00000000-0000-4000-8000-000000000144', 'dora@inlandbase.com', 'Dora de Dubbele', 'nl', 'Data Docks Digital B.V.', 'Cloudlaan', '5', '5678 EF', 'Eindhoven', 'NL', 'NL', 'NeedsReview', now() - interval '1 day', null, now() - interval '1 day', false),
+    ('00000a31-0000-4000-8000-000000000a31', null, '00000000-0000-4000-8000-000000000144', 'dora@demonstrator.bdinetwork.org', 'Dora de Dubbele', 'nl', 'Data Docks Digital B.V.', 'Cloudlaan', '5', '5678 EF', 'Eindhoven', 'NL', 'NL', 'NeedsReview', now() - interval '1 day', null, now() - interval '1 day', false),
     -- Udo (Unauthorized)
-    ('00000a32-0000-4000-8000-000000000a32', null, '00000000-0000-4000-8000-000000000145', 'udo@inlandbase.com', 'Udo de Unbevoegde', 'de', 'Hansa Hafen Hamburg GmbH', 'Kaiserkai', '9', '20457', 'Hamburg', 'DE', 'DE', 'NeedsReview', now() - interval '2 days', null, now() - interval '2 days', false);
+    ('00000a32-0000-4000-8000-000000000a32', null, '00000000-0000-4000-8000-000000000145', 'udo@demonstrator.bdinetwork.org', 'Udo de Unbevoegde', 'de', 'Hansa Hafen Hamburg GmbH', 'Kaiserkai', '9', '20457', 'Hamburg', 'DE', 'DE', 'NeedsReview', now() - interval '2 days', null, now() - interval '2 days', false);
 
 update onboarding_request set last_decision_note = 'Your organisation appears on a sanctions list, so we cannot admit it.'
 where request_id = '00000a30-0000-4000-8000-000000000a30';

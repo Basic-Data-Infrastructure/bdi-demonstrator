@@ -131,7 +131,7 @@ footer: "COMP-942: ASR Target Repository Strategy"
 
 ## 11. Migration Roadmap
 - **Phase 1: Framework Extraction** (Ref: Slide 3) – Extract BDI Core/Marketplace into modules and setup publishing pipeline.
-- **Phase 2: Repository Extraction** (Ref: Slide 3) – Setup `ctn-asr` repo, migrate association logic/assets, and consume core artifacts.
+- **Phase 2: Repository Extraction** (Ref: Slide 3) – Setup `demonstrator-asr` repo, migrate association logic/assets, and consume core artifacts.
 - **Phase 3: Autonomous Assembly** (Ref: Slide 3) – Verify via `bdi-demonstrator`, onboard MoD, and decommission the monorepo.
 
 ---
@@ -155,9 +155,9 @@ footer: "COMP-942: ASR Target Repository Strategy"
 | | `bdi-admin-realm.json` | Config | No |
 | | arc42, ADRs, TDRs | Docs | No |
 | `bdi-marketplace` | `bdi-marketplace-*.jar` (submodules) | Maven | No |
-| `ctn-asr` | `ctn-admin-portal` | OCI | **Yes** |
+| `demonstrator-asr` | `ctn-admin-portal` | OCI | **Yes** |
 | | `ctn-participant-portal` | OCI | **Yes** |
-| | `ctn-asr-backend` | OCI | **Yes** |
+| | `demonstrator-asr-backend` | OCI | **Yes** |
 | | `ctn-keycloak` | OCI | **Yes** |
 | | Solution Strategy | Docs | No |
 | `mod-asr` | `mod-admin-portal` | OCI | **Yes** |
@@ -214,11 +214,11 @@ flowchart TD
 
     subgraph L3 ["Layer 3: Association ASRs"]
         direction TB
-        subgraph ctn_asr ["ctn-asr"]
+        subgraph ctn_asr ["demonstrator-asr"]
             direction TB
             DEMONSTRATOR_Admin["🐳 ctn-admin-portal"]
             DEMONSTRATOR_Part["🐳 ctn-participant-portal"]
-            DEMONSTRATOR_Back["🐳 ctn-asr-backend"]
+            DEMONSTRATOR_Back["🐳 demonstrator-asr-backend"]
             DEMONSTRATOR_KC["🐳 ctn-keycloak"]
             CTNDocs["📄 Solution Strategy"]
         end

@@ -256,13 +256,13 @@ Per option: what it validates, automation level, cost/constraints, where mention
   [STATED]
 - **DE handling at intake:** `ProvisionOrganizationAsync` for DE derives the **EUID from
   court+HRB** and does a **GLEIF LEI lookup** — there is **no live Handelsregister lookup**
-  (`poort8-ctn-accept-flow.md §2a; OrganizationProvisioningService.cs:73-104`). [STATED]
+  (`poort8-demonstrator-accept-flow.md §2a; OrganizationProvisioningService.cs:73-104`). [STATED]
 - **HRB validation:** regex `^(HRB)\d{1,10}[A-Z]{0,3}$`, court code validated separately via
   `GermanCourts.CourtInformation` lookup, then combined for the GLEIF lookup
   (`docs-internal/ctn/validations.md:120-131`). [STATED]
 - **Manual DE proof:** Poort8 has a **`BusinessRegisterExtract`** verification (uploaded PDF →
   Approved) and a **`DnsVerification`** type — the same manual/DNS fallbacks the deck describes,
-  materialised as first-class `Verification` rows (`poort8-ctn-accept-flow.md §3b`). [STATED]
+  materialised as first-class `Verification` rows (`poort8-demonstrator-accept-flow.md §3b`). [STATED]
 - **Net:** Poort8 validates German orgs by **EUID-derivation + GLEIF-LEI + manual extract/DNS**,
   *not* by any German-register API — the same conclusion the deck reaches. [STATED/INFER]
 
@@ -360,7 +360,7 @@ Per option: what it validates, automation level, cost/constraints, where mention
   UREG alt form (§2 DE, §3, §4, §5).
 - `bdi-core/docs/arc42/12-glossary/GLOSSARY.md:38-39,273` and `bdi-core/docs/arc42/12-glossary/bdi-and-ctn-glossary.md:172,180,208,264,434`
   — Handelsregister, EUID, OffeneRegister, BRIS, HRB definitions.
-- `docs/ai/research/participant-acceptance-requirements.md`, `poort8-ctn-accept-flow.md` — sibling
+- `docs/ai/research/participant-acceptance-requirements.md`, `poort8-demonstrator-accept-flow.md` — sibling
   notes (accept flow, Poort8 DE handling).
 
 ### Code

@@ -72,11 +72,11 @@ keys_of() { sed 1d <<<"$1"; }
   [ "$(keys_of "$output")" = "$(printf '%s\n' "$(key 51)" "$(key 52)")" ]
 }
 
-@test "a commit that changes only files under ctn-deploy/ is left out; one that also changes another file is not" {
-  change ctn-deploy/envs/dev/asr.values.yaml "chore($(key 60)): release dev api@0000"
-  change ctn-deploy/envs/tst/keycloak.values.yaml "chore($(key 60)): release tst keycloak@0000"
-  mkdir -p ctn-deploy/envs/acc
-  echo x >>ctn-deploy/envs/acc/asr.values.yaml
+@test "a commit that changes only files under demonstrator-deploy/ is left out; one that also changes another file is not" {
+  change demonstrator-deploy/envs/dev/asr.values.yaml "chore($(key 60)): release dev api@0000"
+  change demonstrator-deploy/envs/tst/keycloak.values.yaml "chore($(key 60)): release tst keycloak@0000"
+  mkdir -p demonstrator-deploy/envs/acc
+  echo x >>demonstrator-deploy/envs/acc/asr.values.yaml
   echo x >>other.txt
   commit "feat($(key 61)): a deploy file and another"
   change app.txt "feat($(key 62)): app"
@@ -106,14 +106,14 @@ keys_of() { sed 1d <<<"$1"; }
   [ "$(keys_of "$full")" = "$output" ]
 }
 
-@test "without a version the merge, history-only-merge and ctn-deploy-only rules still hold" {
+@test "without a version the merge, history-only-merge and demonstrator-deploy-only rules still hold" {
   git switch -q -c squashed
   change s.txt "feat($(key 50)): squashed before"
   git switch -q main
   git show squashed:s.txt >s.txt
   commit "feat($(key 51)): the squash"
   git -c core.hooksPath=/dev/null merge -q --no-ff -s ours -m "Merge branch squashed $(key 70)" squashed
-  change ctn-deploy/envs/dev/asr.values.yaml "chore($(key 60)): release dev"
+  change demonstrator-deploy/envs/dev/asr.values.yaml "chore($(key 60)): release dev"
   git switch -q -c real
   change r.txt "feat($(key 52)): real work"
   git switch -q main

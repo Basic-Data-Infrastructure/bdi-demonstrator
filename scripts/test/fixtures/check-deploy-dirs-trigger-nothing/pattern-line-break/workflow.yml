@@ -1,7 +1,7 @@
 name: fixture
 on:
   push:
-    paths-ignore: ["ctn-deploy/**\n::error::injected", "ctn-deploy-prod/**"]
+    paths-ignore: ["demonstrator-deploy/**\n::error::injected", "demonstrator-deploy-prod/**"]
 jobs:
   j:
     runs-on: ubuntu-latest

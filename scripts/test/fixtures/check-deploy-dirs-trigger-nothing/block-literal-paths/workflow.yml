@@ -2,7 +2,7 @@ name: fixture
 on:
   push:
     paths: |
-      ctn-deploy/**
+      demonstrator-deploy/**
       asr-service/**
 jobs:
   j:

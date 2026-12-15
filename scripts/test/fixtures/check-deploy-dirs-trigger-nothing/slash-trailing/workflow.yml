@@ -1,7 +1,7 @@
 name: fixture
 on:
   push:
-    paths: ['asr-service/**', 'ctn-deploy/']
+    paths: ['asr-service/**', 'demonstrator-deploy/']
 jobs:
   j:
     runs-on: ubuntu-latest

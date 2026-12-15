@@ -1,7 +1,7 @@
 name: fixture
 on:
   pull_request:
-    paths-ignore: &ignored ['ctn-deploy/**', 'ctn-deploy-prod/**']
+    paths-ignore: &ignored ['demonstrator-deploy/**', 'demonstrator-deploy-prod/**']
   push:
     paths-ignore: *ignored
 jobs:

@@ -3,7 +3,7 @@
 # `service_account` client scope in the Participant Realm (asr-participant) of a Keycloak whose realm ALREADY EXISTS.
 #
 # Usage:
-#   KEYCLOAK_URL=https://id.preview.inlandbase.com KC_ADMIN_TOKEN=<master admin access token> \
+#   KEYCLOAK_URL=https://id.preview.demonstrator.bdinetwork.org KC_ADMIN_TOKEN=<master admin access token> \
 #     scripts/keycloak/remove-service-account-mappers.sh [--check | --apply]
 #
 #   --check   (default) write nothing; report whether the mappers are PRESENT or absent. Exit 3 while
@@ -29,7 +29,7 @@ case "${1:-}" in
   --apply) apply=true ;;
   *) echo "usage: $0 [--check | --apply]" >&2; exit 2 ;;
 esac
-: "${KEYCLOAK_URL:?set KEYCLOAK_URL to the Keycloak base URL, e.g. https://id.preview.inlandbase.com}"
+: "${KEYCLOAK_URL:?set KEYCLOAK_URL to the Keycloak base URL, e.g. https://id.preview.demonstrator.bdinetwork.org}"
 : "${KC_ADMIN_TOKEN:?set KC_ADMIN_TOKEN to a master-realm admin access token}"
 base="${KEYCLOAK_URL%/}"
 

@@ -33,7 +33,7 @@ class UpstreamTimeoutRelayTest {
 
     @Test
     @TestSecurity(user = "req", roles = "requestor")
-    @OidcSecurity(claims = @Claim(key = "email", value = "requester@inlandbase.com"))
+    @OidcSecurity(claims = @Claim(key = "email", value = "requester@demonstrator.bdinetwork.org"))
     @DisplayName("the authenticated /api relay answers a slow upstream with 504 upstream-timeout")
     void apiProxy_slowUpstream_isGatewayTimeout() {
         assertUpstreamTimeout(given().when().get("/api/v1/onboarding-requests").then());
@@ -41,7 +41,7 @@ class UpstreamTimeoutRelayTest {
 
     @Test
     @TestSecurity(user = "req", roles = "requestor")
-    @OidcSecurity(claims = @Claim(key = "email", value = "requester@inlandbase.com"))
+    @OidcSecurity(claims = @Claim(key = "email", value = "requester@demonstrator.bdinetwork.org"))
     @DisplayName("the onboarding edit relay answers a slow upstream with 504 upstream-timeout")
     void onboardingEdit_slowUpstream_isGatewayTimeout() {
         assertUpstreamTimeout(given().when().get("/api/v1/onboarding/edit?country=NL").then());

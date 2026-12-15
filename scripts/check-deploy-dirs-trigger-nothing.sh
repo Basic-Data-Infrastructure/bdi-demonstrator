@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Proves that no push-triggered workflow fires for a commit that touches only
-# ctn-deploy/ or ctn-deploy-prod/.
+# demonstrator-deploy/ or demonstrator-deploy-prod/.
 #
 #   scripts/check-deploy-dirs-trigger-nothing.sh [workflows-dir]   # default .github/workflows
 #
 # Each workflow file's `push` trigger is evaluated for a push to main that changes
 # the sample deploy files listed in SAMPLES: for every environment the release bot writes
-# (dev, tst, preview, acc under ctn-deploy/; acc and prod under ctn-deploy-prod/), each values
+# (dev, tst, preview, acc under demonstrator-deploy/; acc and prod under demonstrator-deploy-prod/), each values
 # file under both names a filter may target, the ones in use (asr, keycloak) and the chart names
 # (bdi-asr, bdi-keycloak), plus each tree's ladder.yaml. A push trigger fires when its branch
 # filter admits main (a tags or tags-ignore trigger without branches never fires on a branch
@@ -31,32 +31,32 @@ source "$SCRIPT_DIR/ci/lib/workflow-triggers.sh"
 
 WORKFLOWS_DIR="${1:-.github/workflows}"
 SAMPLES=(
-  ctn-deploy/ladder.yaml
-  ctn-deploy/envs/dev/asr.values.yaml
-  ctn-deploy/envs/dev/keycloak.values.yaml
-  ctn-deploy/envs/dev/bdi-asr.values.yaml
-  ctn-deploy/envs/dev/bdi-keycloak.values.yaml
-  ctn-deploy/envs/tst/asr.values.yaml
-  ctn-deploy/envs/tst/keycloak.values.yaml
-  ctn-deploy/envs/tst/bdi-asr.values.yaml
-  ctn-deploy/envs/tst/bdi-keycloak.values.yaml
-  ctn-deploy/envs/preview/asr.values.yaml
-  ctn-deploy/envs/preview/keycloak.values.yaml
-  ctn-deploy/envs/preview/bdi-asr.values.yaml
-  ctn-deploy/envs/preview/bdi-keycloak.values.yaml
-  ctn-deploy/envs/acc/asr.values.yaml
-  ctn-deploy/envs/acc/keycloak.values.yaml
-  ctn-deploy/envs/acc/bdi-asr.values.yaml
-  ctn-deploy/envs/acc/bdi-keycloak.values.yaml
-  ctn-deploy-prod/ladder.yaml
-  ctn-deploy-prod/envs/acc/asr.values.yaml
-  ctn-deploy-prod/envs/acc/keycloak.values.yaml
-  ctn-deploy-prod/envs/acc/bdi-asr.values.yaml
-  ctn-deploy-prod/envs/acc/bdi-keycloak.values.yaml
-  ctn-deploy-prod/envs/prod/asr.values.yaml
-  ctn-deploy-prod/envs/prod/keycloak.values.yaml
-  ctn-deploy-prod/envs/prod/bdi-asr.values.yaml
-  ctn-deploy-prod/envs/prod/bdi-keycloak.values.yaml
+  demonstrator-deploy/ladder.yaml
+  demonstrator-deploy/envs/dev/asr.values.yaml
+  demonstrator-deploy/envs/dev/keycloak.values.yaml
+  demonstrator-deploy/envs/dev/bdi-asr.values.yaml
+  demonstrator-deploy/envs/dev/bdi-keycloak.values.yaml
+  demonstrator-deploy/envs/tst/asr.values.yaml
+  demonstrator-deploy/envs/tst/keycloak.values.yaml
+  demonstrator-deploy/envs/tst/bdi-asr.values.yaml
+  demonstrator-deploy/envs/tst/bdi-keycloak.values.yaml
+  demonstrator-deploy/envs/preview/asr.values.yaml
+  demonstrator-deploy/envs/preview/keycloak.values.yaml
+  demonstrator-deploy/envs/preview/bdi-asr.values.yaml
+  demonstrator-deploy/envs/preview/bdi-keycloak.values.yaml
+  demonstrator-deploy/envs/acc/asr.values.yaml
+  demonstrator-deploy/envs/acc/keycloak.values.yaml
+  demonstrator-deploy/envs/acc/bdi-asr.values.yaml
+  demonstrator-deploy/envs/acc/bdi-keycloak.values.yaml
+  demonstrator-deploy-prod/ladder.yaml
+  demonstrator-deploy-prod/envs/acc/asr.values.yaml
+  demonstrator-deploy-prod/envs/acc/keycloak.values.yaml
+  demonstrator-deploy-prod/envs/acc/bdi-asr.values.yaml
+  demonstrator-deploy-prod/envs/acc/bdi-keycloak.values.yaml
+  demonstrator-deploy-prod/envs/prod/asr.values.yaml
+  demonstrator-deploy-prod/envs/prod/keycloak.values.yaml
+  demonstrator-deploy-prod/envs/prod/bdi-asr.values.yaml
+  demonstrator-deploy-prod/envs/prod/bdi-keycloak.values.yaml
 )
 
 trigger_require_tools || exit 2

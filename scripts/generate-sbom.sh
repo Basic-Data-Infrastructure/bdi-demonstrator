@@ -88,13 +88,13 @@ normalize_digest() {
 
 # release.sh tags the built commit, then pushes on top of it the release commit that pins the new dev digests.
 # So the images a release shipped are pinned not at its tag (that still pins the previous release) but in that
-# release commit: the tag as its first parent, and a change to nothing but ctn-deploy/envs/dev/.
+# release commit: the tag as its first parent, and a change to nothing but demonstrator-deploy/envs/dev/.
 is_release_pins_commit() { # tag-commit commit
     local parent files
     parent="$(git -C "${REPO_ROOT}" rev-parse --verify "$2^1" 2>/dev/null)" || return 1
     [[ "${parent}" == "$1" ]] || return 1
     files="$(git -C "${REPO_ROOT}" diff --name-only "$1" "$2" 2>/dev/null)" || return 1
-    [[ -n "${files}" ]] && ! grep -qv '^ctn-deploy/envs/dev/' <<<"${files}"
+    [[ -n "${files}" ]] && ! grep -qv '^demonstrator-deploy/envs/dev/' <<<"${files}"
 }
 
 # The release commit of a tag, found among the tag's children on origin/main. -> its sha, or 1 when none
@@ -145,11 +145,11 @@ resolve_deployed_images() {
     fi
     release_tag="${pins_ref}"
 
-    keycloak_values="$(git -C "${REPO_ROOT}" show "${release_tag}:ctn-deploy/envs/dev/keycloak.values.yaml" 2>/dev/null)" || {
+    keycloak_values="$(git -C "${REPO_ROOT}" show "${release_tag}:demonstrator-deploy/envs/dev/keycloak.values.yaml" 2>/dev/null)" || {
         printf '[WARN] Keycloak values are unavailable at %s; skipping deployed container scans.\n' "${release_tag}" >&2
         return 0
     }
-    asr_values="$(git -C "${REPO_ROOT}" show "${release_tag}:ctn-deploy/envs/dev/asr.values.yaml" 2>/dev/null)" || {
+    asr_values="$(git -C "${REPO_ROOT}" show "${release_tag}:demonstrator-deploy/envs/dev/asr.values.yaml" 2>/dev/null)" || {
         printf '[WARN] ASR values are unavailable at %s; skipping deployed container scans.\n' "${release_tag}" >&2
         return 0
     }

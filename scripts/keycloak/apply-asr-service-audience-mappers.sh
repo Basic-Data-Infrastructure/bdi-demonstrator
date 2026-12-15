@@ -19,7 +19,7 @@
 # to re-run.
 #
 # Usage:
-#   KEYCLOAK_URL=https://id.preview.inlandbase.com KC_ADMIN_TOKEN=<master admin access token> \
+#   KEYCLOAK_URL=https://id.preview.demonstrator.bdinetwork.org KC_ADMIN_TOKEN=<master admin access token> \
 #     scripts/keycloak/apply-asr-service-audience-mappers.sh [--check]
 #
 #   --check   write nothing; exit 3 when a client still lacks the mapper, a realm lacks the
@@ -51,7 +51,7 @@ case "${1:-}" in
   --check) check_only=true ;;
   *) echo "usage: $0 [--check]" >&2; exit 2 ;;
 esac
-: "${KEYCLOAK_URL:?set KEYCLOAK_URL to the Keycloak base URL, e.g. https://id.preview.inlandbase.com}"
+: "${KEYCLOAK_URL:?set KEYCLOAK_URL to the Keycloak base URL, e.g. https://id.preview.demonstrator.bdinetwork.org}"
 : "${KC_ADMIN_TOKEN:?set KC_ADMIN_TOKEN to a master-realm admin access token}"
 base="${KEYCLOAK_URL%/}"
 

@@ -13,7 +13,7 @@ app.kubernetes.io/part-of: platform
 
 {{/* Public host name. */}}
 {{- define "bdi-keycloak.host" -}}
-id.{{ .Values.domainLabel }}.inlandbase.com
+id.{{ .Values.domainLabel }}.demonstrator.bdinetwork.org
 {{- end }}
 
 {{/* JDBC URL shared by the Deployment and the master-users Job: both name one database. */}}

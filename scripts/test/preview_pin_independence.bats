@@ -1,6 +1,6 @@
 #!/usr/bin/env bats
 # The release.sh suites (preview_env.bats, preview_master_users.bats) must give the same verdicts
-# whatever the image pins under ctn-deploy/envs/ are and wherever this clone's origin/main stands.
+# whatever the image pins under demonstrator-deploy/envs/ are and wherever this clone's origin/main stands.
 # A release commit changes only those pins, lands on main without a bats run, and moves origin/main
 # ahead of every branch: a suite that reads either goes red on main or on the next branch without
 # anyone having touched it.
@@ -10,7 +10,7 @@
 #   main       the checkout is origin/main (a push to main)
 #   behind     origin/main is one release commit ahead of the checkout (a branch behind main)
 #   released   the checkout carries that release commit and is origin/main (main after it)
-# The release commit replaces every sha256 digest under ctn-deploy/envs/ with another valid one.
+# The release commit replaces every sha256 digest under demonstrator-deploy/envs/ with another valid one.
 # The test requires the three verdict lists to be identical; whether they are green is the suites'
 # own business.
 #
@@ -25,21 +25,21 @@ setup() {
   export GIT_COMMITTER_NAME=bats GIT_COMMITTER_EMAIL=bats@example.invalid
 }
 
-# Every digest under ctn-deploy/envs/ of the tree at $1 becomes another valid sha256 (each hex digit
+# Every digest under demonstrator-deploy/envs/ of the tree at $1 becomes another valid sha256 (each hex digit
 # rotated by one). Fails unless at least one digest was found and none of the old ones is left.
 replace_digests() { # tree
   local tree="$1" old new f
   local -a olds
-  mapfile -t olds < <(grep -rhoE 'sha256:[0-9a-f]{64}' "$tree/ctn-deploy/envs" | sort -u)
-  [ "${#olds[@]}" -gt 0 ] || { echo "no sha256 digest under $tree/ctn-deploy/envs" >&2; return 1; }
+  mapfile -t olds < <(grep -rhoE 'sha256:[0-9a-f]{64}' "$tree/demonstrator-deploy/envs" | sort -u)
+  [ "${#olds[@]}" -gt 0 ] || { echo "no sha256 digest under $tree/demonstrator-deploy/envs" >&2; return 1; }
   for old in "${olds[@]}"; do
     new="sha256:$(tr '0-9a-f' '1-9a-f0' <<<"${old#sha256:}")"
     while IFS= read -r f; do
       sed -i.bak "s/$old/$new/g" "$f" && rm "$f.bak"
-    done < <(grep -rlF "$old" "$tree/ctn-deploy/envs")
+    done < <(grep -rlF "$old" "$tree/demonstrator-deploy/envs")
   done
   for old in "${olds[@]}"; do
-    ! grep -rqF "$old" "$tree/ctn-deploy/envs" || { echo "digest $old was not replaced" >&2; return 1; }
+    ! grep -rqF "$old" "$tree/demonstrator-deploy/envs" || { echo "digest $old was not replaced" >&2; return 1; }
   done
 }
 
@@ -87,16 +87,16 @@ verdicts() { # copy
   git -C "$behind" -c core.hooksPath=/dev/null reset -q --hard HEAD~1
   git -C "$behind" fetch -q origin
   [ "$(git -C "$behind" rev-parse origin/main)" = "$release" ]
-  if git -C "$behind" diff --quiet HEAD origin/main -- ctn-deploy/envs; then
-    echo "behind: origin/main does not differ from the checkout in ctn-deploy/envs"; false
+  if git -C "$behind" diff --quiet HEAD origin/main -- demonstrator-deploy/envs; then
+    echo "behind: origin/main does not differ from the checkout in demonstrator-deploy/envs"; false
   fi
 
   released="$(scratch_copy released)"
   release_commit "$released" >/dev/null
   git -C "$released" push -q origin HEAD:refs/heads/main
   git -C "$released" fetch -q origin
-  if git -C "$released" diff --quiet HEAD~1 HEAD -- ctn-deploy/envs; then
-    echo "released: the release commit changed nothing in ctn-deploy/envs"; false
+  if git -C "$released" diff --quiet HEAD~1 HEAD -- demonstrator-deploy/envs; then
+    echo "released: the release commit changed nothing in demonstrator-deploy/envs"; false
   fi
 
   verdicts "$main" >"$BATS_TEST_TMPDIR/main.tap"

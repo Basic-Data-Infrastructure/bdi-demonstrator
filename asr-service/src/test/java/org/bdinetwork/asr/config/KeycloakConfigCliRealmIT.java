@@ -205,7 +205,7 @@ class KeycloakConfigCliRealmIT {
                 violations.add(name + " has a KeyProvider component");
             }
             literalSecrets(realm, name, violations);
-            for (var devHost : List.of("inlandbase.com", ".svc", "asr-dev", "mailpit-dev", "asr.dev")) {
+            for (var devHost : List.of("demonstrator.bdinetwork.org", ".svc", "asr-dev", "mailpit-dev", "asr.dev")) {
                 if (text.contains(devHost)) {
                     violations.add(name + " holds the literal dev host " + devHost);
                 }

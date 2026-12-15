@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # pin-release.sh: pins image digests for one environment on main, and release.sh's deploy and verify
 # on top of it. Nothing here reaches Azure, the cluster or GitHub:
-#   - origin is a local bare repository (FAKE_ORIGIN) holding a copy of ctn-deploy/ with image pins
+#   - origin is a local bare repository (FAKE_ORIGIN) holding a copy of demonstrator-deploy/ with image pins
 #     of the fixture's own (fixture_pins) and the real commit-msg hook; the run happens in a clone
 #     of it (CHECKOUT) with a branch, a staged change and an unstaged change of its own, which
 #     every run must leave alone;
@@ -33,7 +33,7 @@ shared_tags_build() { # n revision
 }
 
 pinned() { # env file key -> what origin's main pins
-  git -C "$FAKE_ORIGIN" show "main:ctn-deploy/envs/$1/$2" | awk -v k="$3" '$1 == k":" {print $2}'
+  git -C "$FAKE_ORIGIN" show "main:demonstrator-deploy/envs/$1/$2" | awk -v k="$3" '$1 == k":" {print $2}'
 }
 
 # Gives every environment in <tree> four pins of its own: digest <n>001 to <n>004 (api, participant
@@ -44,19 +44,19 @@ fixture_pins() { # tree
   local n=0 e f
   for e in preview dev tst acc; do
     n=$((n + 1))
-    f="$1/ctn-deploy/envs/$e/asr.values.yaml"
+    f="$1/demonstrator-deploy/envs/$e/asr.values.yaml"
     sed -i.bak -E \
       -e "s/^(  api: ).*/\\1$(digest "${n}001")/" \
       -e "s/^(  participantPortal: ).*/\\1$(digest "${n}002")/" \
       -e "s/^(  adminPortal: ).*/\\1$(digest "${n}003")/" "$f"
     rm -f "$f.bak"
-    f="$1/ctn-deploy/envs/$e/keycloak.values.yaml"
+    f="$1/demonstrator-deploy/envs/$e/keycloak.values.yaml"
     sed -i.bak -E -e "s/^(  digest: ).*/\\1$(digest "${n}004")/" "$f"
     rm -f "$f.bak"
     # A key the seds no longer match would leave that pin as the repository has it.
-    grep -Fxq "  api: $(digest "${n}001")" "$1/ctn-deploy/envs/$e/asr.values.yaml" &&
-      grep -Fxq "  participantPortal: $(digest "${n}002")" "$1/ctn-deploy/envs/$e/asr.values.yaml" &&
-      grep -Fxq "  adminPortal: $(digest "${n}003")" "$1/ctn-deploy/envs/$e/asr.values.yaml" &&
+    grep -Fxq "  api: $(digest "${n}001")" "$1/demonstrator-deploy/envs/$e/asr.values.yaml" &&
+      grep -Fxq "  participantPortal: $(digest "${n}002")" "$1/demonstrator-deploy/envs/$e/asr.values.yaml" &&
+      grep -Fxq "  adminPortal: $(digest "${n}003")" "$1/demonstrator-deploy/envs/$e/asr.values.yaml" &&
       grep -Fxq "  digest: $(digest "${n}004")" "$f" ||
       { echo "fixture_pins: $e does not hold its four fixture pins" >&2; return 1; }
   done
@@ -89,7 +89,7 @@ setup() {
 
   local seed="$BATS_TEST_TMPDIR/seed"
   mkdir -p "$seed/.githooks"
-  cp -R "$REPO_ROOT/ctn-deploy" "$seed/"
+  cp -R "$REPO_ROOT/demonstrator-deploy" "$seed/"
   fixture_pins "$seed"
   cp "$REPO_ROOT/.githooks/commit-msg" "$seed/.githooks/"
   cat >"$seed/.githooks/pre-push" <<'HOOK'
@@ -101,7 +101,7 @@ echo $((n - 1)) >"$FAKE_MOVE_MAIN_FILE"
 # FAKE_MOVE_MAIN_MODE: readme (default) an unrelated commit; colleague another release to dev;
 # same the very commit being pushed, re-made (a push that landed although the client saw a failure).
 mode="${FAKE_MOVE_MAIN_MODE:-readme}"
-pushed_asr="$(git show HEAD:ctn-deploy/envs/dev/asr.values.yaml)"
+pushed_asr="$(git show HEAD:demonstrator-deploy/envs/dev/asr.values.yaml)"
 pushed_msg="$(git log -1 --format=%B HEAD)"
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX
 [ -d "$FAKE_MOVER" ] || git clone -q "$FAKE_ORIGIN" "$FAKE_MOVER"
@@ -112,13 +112,13 @@ case "$mode" in
     git -C "$FAKE_MOVER" add README
     git -C "$FAKE_MOVER" -c core.hooksPath=/dev/null commit -q -m "docs: someone else's commit" ;;
   colleague)
-    sed -i.bak -E "s/^  adminPortal: .*/  adminPortal: sha256:$(printf '%064d' 777)/" "$FAKE_MOVER/ctn-deploy/envs/dev/asr.values.yaml"
-    rm -f "$FAKE_MOVER/ctn-deploy/envs/dev/asr.values.yaml.bak"
-    git -C "$FAKE_MOVER" add ctn-deploy
+    sed -i.bak -E "s/^  adminPortal: .*/  adminPortal: sha256:$(printf '%064d' 777)/" "$FAKE_MOVER/demonstrator-deploy/envs/dev/asr.values.yaml"
+    rm -f "$FAKE_MOVER/demonstrator-deploy/envs/dev/asr.values.yaml.bak"
+    git -C "$FAKE_MOVER" add demonstrator-deploy
     git -C "$FAKE_MOVER" -c core.hooksPath=/dev/null commit -q -m "chore(COMP-9998): release dev admin@colleague" ;;
   same)
-    printf '%s\n' "$pushed_asr" >"$FAKE_MOVER/ctn-deploy/envs/dev/asr.values.yaml"
-    git -C "$FAKE_MOVER" add ctn-deploy
+    printf '%s\n' "$pushed_asr" >"$FAKE_MOVER/demonstrator-deploy/envs/dev/asr.values.yaml"
+    git -C "$FAKE_MOVER" add demonstrator-deploy
     GIT_COMMITTER_DATE="2000-01-01T00:00:00Z" git -C "$FAKE_MOVER" -c core.hooksPath=/dev/null commit -q -m "$pushed_msg" ;;
 esac
 git -C "$FAKE_MOVER" push -q origin HEAD:refs/heads/main
@@ -164,8 +164,8 @@ checkout_state() {
 # --- Releasing, and what the commit holds ------------------------------------------------------
 
 @test "dev by the shared tags: exactly the three digest lines change, one commit on origin/main, verified" {
-  before="$(git -C "$FAKE_ORIGIN" show main:ctn-deploy/envs/dev/asr.values.yaml)"
-  kc_before="$(git -C "$FAKE_ORIGIN" show main:ctn-deploy/envs/dev/keycloak.values.yaml)"
+  before="$(git -C "$FAKE_ORIGIN" show main:demonstrator-deploy/envs/dev/asr.values.yaml)"
+  kc_before="$(git -C "$FAKE_ORIGIN" show main:demonstrator-deploy/envs/dev/keycloak.values.yaml)"
   state="$(checkout_state)"
   run "$RELEASE" --env dev --yes
   echo "$output"
@@ -173,20 +173,20 @@ checkout_state() {
   release="$(git -C "$FAKE_ORIGIN" rev-parse main)"
   # Parent is origin/main at run time; the commit holds only dev's values files.
   [ "$(git -C "$FAKE_ORIGIN" rev-parse "$release^")" = "$MAIN_SHA" ]
-  [ "$(git -C "$FAKE_ORIGIN" diff-tree --no-commit-id --name-only -r "$release")" = "ctn-deploy/envs/dev/asr.values.yaml" ]
+  [ "$(git -C "$FAKE_ORIGIN" diff-tree --no-commit-id --name-only -r "$release")" = "demonstrator-deploy/envs/dev/asr.values.yaml" ]
   # Only the three digest lines differ; comments and order unchanged.
-  after="$(git -C "$FAKE_ORIGIN" show main:ctn-deploy/envs/dev/asr.values.yaml)"
+  after="$(git -C "$FAKE_ORIGIN" show main:demonstrator-deploy/envs/dev/asr.values.yaml)"
   changed="$(diff <(echo "$before") <(echo "$after") | grep '^[<>]' || true)"
   [ "$(grep -c '^>' <<<"$changed")" -eq 3 ]
   [ "$(grep -c '^<' <<<"$changed")" -eq 3 ]
   grep -q "^>   api: $(digest 121)$" <<<"$changed"
   grep -q "^>   participantPortal: $(digest 122)$" <<<"$changed"
   grep -q "^>   adminPortal: $(digest 123)$" <<<"$changed"
-  [ "$(git -C "$FAKE_ORIGIN" show main:ctn-deploy/envs/dev/keycloak.values.yaml)" = "$kc_before" ]
+  [ "$(git -C "$FAKE_ORIGIN" show main:demonstrator-deploy/envs/dev/keycloak.values.yaml)" = "$kc_before" ]
   # Subject with the standing ticket; body names old, new, source and revision; it passes the hook.
   msg="$(git -C "$FAKE_ORIGIN" log -1 --format=%B main)"
   [[ "$msg" == "chore($DEFAULT_TICKET): release dev api@"* ]]
-  [[ "$msg" == *"old:      $(git -C "$FAKE_ORIGIN" show "$MAIN_SHA:ctn-deploy/envs/dev/asr.values.yaml" | awk '$1 == "api:" {print $2}')"* ]]
+  [[ "$msg" == *"old:      $(git -C "$FAKE_ORIGIN" show "$MAIN_SHA:demonstrator-deploy/envs/dev/asr.values.yaml" | awk '$1 == "api:" {print $2}')"* ]]
   [[ "$msg" == *"new:      $(digest 121)"* ]]
   grep -q "source:   tag 1.0.0-SNAPSHOT$" <<<"$msg"
   [[ "$msg" == *"revision: $MAIN_SHA"* ]]
@@ -249,7 +249,7 @@ checkout_state() {
 @test "--keycloak-only writes only keycloak.values.yaml" {
   run "$RELEASE" --env dev --keycloak-only --yes
   [ "$status" -eq 0 ]
-  [ "$(git -C "$FAKE_ORIGIN" diff-tree --no-commit-id --name-only -r main)" = "ctn-deploy/envs/dev/keycloak.values.yaml" ]
+  [ "$(git -C "$FAKE_ORIGIN" diff-tree --no-commit-id --name-only -r main)" = "demonstrator-deploy/envs/dev/keycloak.values.yaml" ]
   [ "$(pinned dev keycloak.values.yaml digest)" = "$(digest 124)" ]
 }
 
@@ -273,8 +273,8 @@ checkout_state() {
   # Two commits on main, each touching only its own environment's values files.
   [ "$(git -C "$FAKE_ORIGIN" rev-list --count "$MAIN_SHA..main")" -eq 2 ]
   [ "$(git -C "$FAKE_ORIGIN" rev-parse "$tst_release^")" = "$dev_release" ]
-  [ "$(git -C "$FAKE_ORIGIN" diff-tree --no-commit-id --name-only -r "$dev_release")" = "$(printf 'ctn-deploy/envs/dev/asr.values.yaml\nctn-deploy/envs/dev/keycloak.values.yaml')" ]
-  [ "$(git -C "$FAKE_ORIGIN" diff-tree --no-commit-id --name-only -r "$tst_release")" = "$(printf 'ctn-deploy/envs/tst/asr.values.yaml\nctn-deploy/envs/tst/keycloak.values.yaml')" ]
+  [ "$(git -C "$FAKE_ORIGIN" diff-tree --no-commit-id --name-only -r "$dev_release")" = "$(printf 'demonstrator-deploy/envs/dev/asr.values.yaml\ndemonstrator-deploy/envs/dev/keycloak.values.yaml')" ]
+  [ "$(git -C "$FAKE_ORIGIN" diff-tree --no-commit-id --name-only -r "$tst_release")" = "$(printf 'demonstrator-deploy/envs/tst/asr.values.yaml\ndemonstrator-deploy/envs/tst/keycloak.values.yaml')" ]
 }
 
 # --- Refusals before anything is written -----------------------------------------------------------
@@ -430,7 +430,7 @@ assert_nothing_pushed() {
   echo "$output"
   [ "$status" -eq 1 ]
   [[ "$output" == *"MISMATCH: the Applications are synced, but a running image is not the pinned digest"* ]]
-  [[ "$output" == *"asr-dev/ctn-asr-api runs sha256:0000"* ]]
+  [[ "$output" == *"asr-dev/demonstrator-asr-api runs sha256:0000"* ]]
   [[ "$output" == *"revert --no-edit $(git -C "$FAKE_ORIGIN" rev-parse main)"* ]]
 }
 
@@ -440,8 +440,8 @@ assert_nothing_pushed() {
   echo "$output"
   [ "$status" -eq 1 ]
   [[ "$output" == *"MISMATCH"* ]]
-  [[ "$output" == *"OK  asr-dev/ctn-asr-api runs"* ]]
-  [[ "$output" == *"asr-dev/ctn-asr-api runs sha256:0000"* ]]
+  [[ "$output" == *"OK  asr-dev/demonstrator-asr-api runs"* ]]
+  [[ "$output" == *"asr-dev/demonstrator-asr-api runs sha256:0000"* ]]
 }
 
 @test "an Application that reports only .status.sync.revision passes the check" {
@@ -455,7 +455,7 @@ assert_nothing_pushed() {
 @test "an empty pin fails the post-release check, naming it" {
   source "$RELEASE"
   preview_select_env dev
-  read_pins "$CHECKOUT/ctn-deploy/envs/dev"
+  read_pins "$CHECKOUT/demonstrator-deploy/envs/dev"
   PINNED_KEYCLOAK=""
   ! pods_ok || false
   [[ "$POD_REPORT" == *"keycloak-dev/keycloak: no pinned digest"* ]]
@@ -483,7 +483,7 @@ assert_nothing_pushed() {
   run "$RELEASE" --env dev --yes
   echo "$output"
   [ "$status" -eq 1 ]
-  [[ "$output" == *"changed ctn-deploy/envs/dev/ meanwhile"* ]]
+  [[ "$output" == *"changed demonstrator-deploy/envs/dev/ meanwhile"* ]]
   [[ "$output" == *"release dev admin@colleague"* ]]
   [[ "$output" == *"nothing pushed"* ]]
   [ "$(git -C "$FAKE_ORIGIN" log -1 --format=%s main)" = "chore(COMP-9998): release dev admin@colleague" ]
@@ -570,9 +570,9 @@ assert_nothing_pushed() {
 @test "values_set rewrites exactly one line and refuses a missing or doubled key" {
   source "$RELEASE"
   f="$BATS_TEST_TMPDIR/v.yaml"
-  cp "$REPO_ROOT/ctn-deploy/envs/tst/asr.values.yaml" "$f"
+  cp "$REPO_ROOT/demonstrator-deploy/envs/tst/asr.values.yaml" "$f"
   values_set "$f" imageDigests participantPortal "$(digest 5)"
-  [ "$(diff "$REPO_ROOT/ctn-deploy/envs/tst/asr.values.yaml" "$f" | grep -c '^[<>]')" -eq 2 ]
+  [ "$(diff "$REPO_ROOT/demonstrator-deploy/envs/tst/asr.values.yaml" "$f" | grep -c '^[<>]')" -eq 2 ]
   [ "$(values_get "$f" imageDigests participantPortal)" = "$(digest 5)" ]
   ! values_set "$f" imageDigests nosuchkey "$(digest 5)" || false
   ! values_set "$f" imageDigests api "sha256:nothex" || false
@@ -854,8 +854,8 @@ fake_deploy_repo() {
   D="$BATS_TEST_TMPDIR/deployrepo"
   mkdir -p "$D" "$BATS_TEST_TMPDIR/bin"
   cp "$REPO_ROOT/release.sh" "$REPO_ROOT/preview-lib.sh" "$REPO_ROOT/pom.xml" "$D/"
-  mkdir -p "$D/ctn-deploy"
-  cp "$REPO_ROOT/ctn-deploy/ladder.yaml" "$D/ctn-deploy/"
+  mkdir -p "$D/demonstrator-deploy"
+  cp "$REPO_ROOT/demonstrator-deploy/ladder.yaml" "$D/demonstrator-deploy/"
   cat >"$D/pin-release.sh" <<'FAKE'
 #!/usr/bin/env bash
 # Fake pin-release.sh: sourced it defines pin_in; run it records its arguments.
@@ -1004,7 +1004,7 @@ assert_nothing_built() {
   export FAKE_PODS=mismatch
   run "$CHECKOUT/release.sh" --env dev verify
   [ "$status" -eq 1 ]
-  [[ "$output" == *"STALE  bdi/asr (ctn-asr-api): pinned $(pinned dev asr.values.yaml api), a pod runs sha256:0000"* ]]
+  [[ "$output" == *"STALE  bdi/asr (demonstrator-asr-api): pinned $(pinned dev asr.values.yaml api), a pod runs sha256:0000"* ]]
 }
 
 # --- The shim and the old direct form ---------------------------------------------------------------
@@ -1149,12 +1149,12 @@ FAKE
   cp "$REPO_ROOT/scripts/sbom-version.sh" "$D/scripts/"
 }
 
-# fake_deploy_repo plus what a versioned release reads: ctn-deploy/ with the fixture's pins (dev pins
+# fake_deploy_repo plus what a versioned release reads: demonstrator-deploy/ with the fixture's pins (dev pins
 # digests 2001 to 2004), the release-notes script, and a fake pin-release.sh that, sourced, defines
 # the real functions. Three commits with keys follow (from NOTES_BASE on); all of it is on origin/main.
 fake_versioned_repo() {
   fake_deploy_repo
-  cp -R "$REPO_ROOT/ctn-deploy" "$D/"
+  cp -R "$REPO_ROOT/demonstrator-deploy" "$D/"
   fixture_pins "$D"
   mkdir -p "$D/scripts/release"
   cp "$REPO_ROOT/scripts/release/release-notes.sh" "$D/scripts/release/"
@@ -1470,7 +1470,7 @@ released_then_changed() { # path...
 
 @test "deploy --version refuses a version when no image input changed since the previous tag, naming --force" {
   fake_versioned_repo
-  released_then_changed charts/bdi-asr/values.yaml ctn-deploy/envs/dev/notes.txt RELEASE.md
+  released_then_changed charts/bdi-asr/values.yaml demonstrator-deploy/envs/dev/notes.txt RELEASE.md
   versioned_deploy --version 0.9.1
   [ "$status" -eq 1 ]
   [[ "$output" == *"nothing an image is built from changed since v0.9.0"*"--force releases it anyway"* ]]
@@ -1952,8 +1952,8 @@ jira_writes() { grep -c -- '--request \(POST\|PUT\) ' "$STUB_LOG" || true; }
 
 # --- The ladder: dev, tst, preview, acc ----------------------------------------------------------------
 
-@test "the ladder in ctn-deploy/ladder.yaml is dev, tst, preview, acc" {
-  grep -qx 'environments: \[dev, tst, preview, acc\]' "$REPO_ROOT/ctn-deploy/ladder.yaml"
+@test "the ladder in demonstrator-deploy/ladder.yaml is dev, tst, preview, acc" {
+  grep -qx 'environments: \[dev, tst, preview, acc\]' "$REPO_ROOT/demonstrator-deploy/ladder.yaml"
 }
 
 @test "ladder: deploy builds to dev only; to tst, acc and preview it exits 2 naming the allowed source" {
@@ -2046,30 +2046,30 @@ ladder_checkout() {
 
 @test "ladder: a missing ladder, one without an environments line, and an environment it does not list exit 2" {
   ladder_checkout
-  printf 'environments: [dev, tst]\n' >"$CHECKOUT/ctn-deploy/ladder.yaml"
+  printf 'environments: [dev, tst]\n' >"$CHECKOUT/demonstrator-deploy/ladder.yaml"
   ladder_release acc --from tst
   [ "$status" -eq 2 ]
   [[ "$output" == *"acc is not on the ladder (dev tst)"* ]]
-  printf '# no list here\nrungs: dev\n' >"$CHECKOUT/ctn-deploy/ladder.yaml"
+  printf '# no list here\nrungs: dev\n' >"$CHECKOUT/demonstrator-deploy/ladder.yaml"
   ladder_release tst --from dev
   [ "$status" -eq 2 ]
-  [[ "$output" == *"ctn-deploy/ladder.yaml holds no single 'environments: [<env>, ...]' line"* ]]
-  rm "$CHECKOUT/ctn-deploy/ladder.yaml"
+  [[ "$output" == *"demonstrator-deploy/ladder.yaml holds no single 'environments: [<env>, ...]' line"* ]]
+  rm "$CHECKOUT/demonstrator-deploy/ladder.yaml"
   ladder_release tst --from dev
   [ "$status" -eq 2 ]
-  [[ "$output" == *"the ladder ctn-deploy/ladder.yaml is missing or unreadable"* ]]
+  [[ "$output" == *"the ladder demonstrator-deploy/ladder.yaml is missing or unreadable"* ]]
   [[ "$output" == *"the emergency path outside it is ./pin-release.sh"* ]]
   fake_deploy_repo
-  rm "$D/ctn-deploy/ladder.yaml"
+  rm "$D/demonstrator-deploy/ladder.yaml"
   run "$D/release.sh" --env dev deploy --no-version --dry-run --keycloak-only
   [ "$status" -eq 2 ]
-  [[ "$output" == *"the ladder ctn-deploy/ladder.yaml is missing or unreadable"* ]]
+  [[ "$output" == *"the ladder demonstrator-deploy/ladder.yaml is missing or unreadable"* ]]
   ! grep -q '^mvn ' "$STUB_LOG" || false
   assert_nothing_pushed
 }
 
 @test "ladder: pin-release.sh run directly reads no ladder (the emergency path)" {
-  rm "$CHECKOUT/ctn-deploy/ladder.yaml"
+  rm "$CHECKOUT/demonstrator-deploy/ladder.yaml"
   run "$RELEASE" --env acc --from dev --keycloak --dry-run
   echo "$output"
   [ "$status" -eq 0 ]
@@ -2100,7 +2100,7 @@ last_line() { printf '%s\n' "$output" | tail -n 1; }
 
 @test "ladder: the dev release of deploy --version names the promotion the ladder allows next" {
   fake_versioned_repo
-  printf 'environments: [dev, preview, acc]\n' >"$D/ctn-deploy/ladder.yaml"
+  printf 'environments: [dev, preview, acc]\n' >"$D/demonstrator-deploy/ladder.yaml"
   git -C "$D" -c core.hooksPath=/dev/null commit -q -am "test fixture: a shorter ladder"
   git -C "$D" push -q origin main && git -C "$D" fetch -q origin
   versioned_deploy --version 0.9.0 --notes-since "$NOTES_BASE"

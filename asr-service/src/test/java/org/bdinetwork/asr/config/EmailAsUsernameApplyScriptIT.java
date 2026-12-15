@@ -108,8 +108,8 @@ class EmailAsUsernameApplyScriptIT {
 
         assertThat(run.exitCode()).as(run.output()).isZero();
         assertThat(run.output()).contains("DRY RUN",
-                "user asr-participant/mira: email earlier-mira@elsewhere.example -> mira@inlandbase.com",
-                "user asr-admin/anneke: email earlier-anneke@elsewhere.example -> anneke@inlandbase.com",
+                "user asr-participant/mira: email earlier-mira@elsewhere.example -> mira@demonstrator.bdinetwork.org",
+                "user asr-admin/anneke: email earlier-anneke@elsewhere.example -> anneke@demonstrator.bdinetwork.org",
                 "realm asr-participant: registrationEmailAsUsername false -> true",
                 "realm asr-admin: registrationEmailAsUsername false -> true",
                 "realm eherkenning-sim: registrationEmailAsUsername false (not touched)");
@@ -126,7 +126,7 @@ class EmailAsUsernameApplyScriptIT {
 
         assertThat(first.exitCode()).as(first.output()).isZero();
         assertThat(first.output()).contains("rewrites that user's",
-                "user asr-participant/mira: email earlier-mira@elsewhere.example -> mira@inlandbase.com",
+                "user asr-participant/mira: email earlier-mira@elsewhere.example -> mira@demonstrator.bdinetwork.org",
                 "realm asr-participant: registrationEmailAsUsername false -> true",
                 "verify asr-participant/mira: found by its short username",
                 "verify asr-admin/anneke: found by its short username");

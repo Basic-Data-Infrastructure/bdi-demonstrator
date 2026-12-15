@@ -39,8 +39,9 @@ public final class AuthorizationCodeLogin {
     private AuthorizationCodeLogin() {
     }
 
-    /// The id of the seeded user, found by its `<username>@inlandbase.com` address, which holds both before and after a
-    /// profile write has rewritten the stored username to the email; the short username is the fallback.
+    /// The id of the seeded user, found by its `<username>@demonstrator.bdinetwork.org` address, which holds both
+    /// before and after a profile write has rewritten the stored username to the email; the short username is
+    /// the fallback.
     private static String userIdOf(Keycloak admin, String realm, String username) {
         var users = admin.realm(realm).users();
         var byEmail = users.searchByEmail(SeededUsers.emailOf(username), true);
@@ -55,8 +56,8 @@ public final class AuthorizationCodeLogin {
     /// @param clientId     the confidential client the code is issued to and exchanged by
     /// @param clientSecret that client's secret
     /// @param username     the seeded user to sign in, looked up by exact username, or by its
-    ///                     `<username>@inlandbase.com` address once a profile write has rewritten the stored username to
-    ///                     the email
+    ///                     `<username>@demonstrator.bdinetwork.org` address once a profile write has rewritten the
+    ///                     stored username to the email
     /// @param scope        the space-separated scopes to request, e.g. `openid`
     /// @return the access token as a compact JWT
     public static String accessToken(

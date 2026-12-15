@@ -107,7 +107,7 @@ cert-manager's DNS01 chain, proven without touching the production cert:
 !  kubectl -n default create -f - <<< 'apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata: {name: wi-probe, namespace: default}
-spec: {secretName: wi-probe-tls, dnsNames: ["wi-probe.preview.inlandbase.com"], issuerRef: {name: letsencrypt-staging, kind: ClusterIssuer}}'
+spec: {secretName: wi-probe-tls, dnsNames: ["wi-probe.preview.demonstrator.bdinetwork.org"], issuerRef: {name: letsencrypt-staging, kind: ClusterIssuer}}'
 !  kubectl -n default get certificate wi-probe -w
 ```
 
@@ -223,8 +223,8 @@ Then verify, in this order:
    Then confirm a confidential client authenticates — a client whose secret is the literal
    string `${QUARKUS_APP_CLIENT_SECRET}` fails in a way that looks like a rebuild defect.
    Compare truncated hashes if you need to compare the vault value to the live one.
-6. `curl -sSo /dev/null -w '%{http_code}\n' https://asr.preview.inlandbase.com/` and
-   `https://id.preview.inlandbase.com/`; then a browser login end to end.
+6. `curl -sSo /dev/null -w '%{http_code}\n' https://asr.preview.demonstrator.bdinetwork.org/` and
+   `https://id.preview.demonstrator.bdinetwork.org/`; then a browser login end to end.
 7. `kubectl -n ingress-nginx get svc ingress-nginx-controller` → external IP still
    **20.160.4.65**. If it is not, public DNS needs hand-editing (TDR-CORE-0005).
 

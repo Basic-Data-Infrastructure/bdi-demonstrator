@@ -59,7 +59,7 @@ Done when: every Page / State in the brief is visible in the mock, names match `
 
 ## Workflow B — hand over
 
-1. **PO validation** first. What is on `main` is online at https://design.preview.inlandbase.com (`/mock/participant/`, `/mock/admin/`, `/storybook/`), behind a Microsoft sign-in; access is the `CNCL-BDI-Design-Preview-Readers` group (`infrastructure/azure-bootstrap/environments/design-preview`). A branch is not published there yet, so for work in a PR use a demo or screenshots, whichever the designer says.
+1. **PO validation** first. What is on `main` is online at https://design.preview.demonstrator.bdinetwork.org (`/mock/participant/`, `/mock/admin/`, `/storybook/`), behind a Microsoft sign-in; access is the `CNCL-BDI-Design-Preview-Readers` group (`infrastructure/azure-bootstrap/environments/design-preview`). A branch is not published there yet, so for work in a PR use a demo or screenshots, whichever the designer says.
 2. **Jira.** Agents create only `Taak` and `Subtask`; Stories are read-only for agents. Design work is a `Taak` under the epic; if a Story is needed, give the designer paste-ready text from [templates.md](templates.md).
 3. **PR** from [templates.md](templates.md). Ready-for-review only after PO validation; then request Hartmut's review (`gh pr edit <n> --add-reviewer benzht`). The repo has no CODEOWNERS, so nobody is asked automatically.
 4. **Drop-log row**, type Drop, pointing at the PR.

@@ -35,8 +35,8 @@ class KubernetesManifestIT {
     private static final String APP_IMAGE_REPOSITORY = "bdi/asr";
     private static final String PLATFORM_IMAGE = "cnclbdidashacr.azurecr.io/bdi/asr";
     private static final Path KUSTOMIZATION = ModuleFiles.at("../infrastructure/azure-cluster/asr/kustomization.yaml");
-    private static final String MIGRATION_SECRET = "ctn-asr-db-migration";
-    private static final String RUNTIME_SECRET = "ctn-asr-db-runtime";
+    private static final String MIGRATION_SECRET = "demonstrator-asr-db-migration";
+    private static final String RUNTIME_SECRET = "demonstrator-asr-db-runtime";
     private static final int BUSINESS_PORT = 8080;
     private static final int MANAGEMENT_PORT = 9000;
 
@@ -59,7 +59,7 @@ class KubernetesManifestIT {
 
     @Test
     void deployment_name_matchesDocumentedDemonstratorAsrApi() {
-        assertThat(deployment.path("metadata").path("name").asText()).isEqualTo("ctn-asr-api");
+        assertThat(deployment.path("metadata").path("name").asText()).isEqualTo("demonstrator-asr-api");
     }
 
     @Test

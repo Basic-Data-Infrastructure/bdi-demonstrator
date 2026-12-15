@@ -50,13 +50,13 @@ setup() {
   [[ "$output" == *"FINDING bats.yml pull_request: bdi-core/docs/agents/pr-stacks.md starts nothing"* ]]
 }
 
-@test "a read under ctn-deploy is excluded and is no finding" {
+@test "a read under demonstrator-deploy is excluded and is no finding" {
   run "$CHECK" --bats "$FIXTURES/reads-deploy.fixture"
   [ "$status" -eq 0 ]
   [ -n "$output" ]
-  [[ "$output" == *"excluded ctn-deploy/envs/dev/asr.values.yaml:"* ]]
-  [[ "$output" == *"ok bats.yml pull_request: ctn-deploy/envs/dev/asr.values.yaml"* ]]
-  [[ "$output" != *"ok bats.yml push: ctn-deploy"* ]]
+  [[ "$output" == *"excluded demonstrator-deploy/envs/dev/asr.values.yaml:"* ]]
+  [[ "$output" == *"ok bats.yml pull_request: demonstrator-deploy/envs/dev/asr.values.yaml"* ]]
+  [[ "$output" != *"ok bats.yml push: demonstrator-deploy"* ]]
   [[ "$output" != *FINDING* ]]
 }
 

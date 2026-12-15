@@ -543,7 +543,7 @@
             <h1 style="font-size:23px;font-weight:700;letter-spacing:-0.02em;margin:0 0 4px;color:#f4f5f8;">Log in</h1>
             <p style="font-size:13px;color:#7c8091;margin:0 0 26px;">Association register</p>
             <div style="display:flex;flex-direction:column;gap:15px;">
-              <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:500;color:#b6bac4;">Email<input value="admin@inlandbase.com" style="height:42px;border:1px solid #2f323d;border-radius:calc(9px * var(--rf,1));padding:0 13px;font-size:14px;background:#14161c;color:#f4f5f8;"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:500;color:#b6bac4;">Email<input value="admin@demonstrator.bdinetwork.org" style="height:42px;border:1px solid #2f323d;border-radius:calc(9px * var(--rf,1));padding:0 13px;font-size:14px;background:#14161c;color:#f4f5f8;"></label>
               <label style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:500;color:#b6bac4;">Password<input type="password" value="············" style="height:42px;border:1px solid #2f323d;border-radius:calc(9px * var(--rf,1));padding:0 13px;font-size:14px;background:#14161c;color:#f4f5f8;"></label>
               <span style="font-size:12px;color:#7d8bf5;font-weight:500;cursor:pointer;align-self:flex-start;">I forgot my password</span>
               <button data-go="a_dash" style="margin-top:6px;height:46px;background:var(--accent,#2f3ee0);color:#fff;border:none;border-radius:calc(9px * var(--rf,1));font-size:14.5px;font-weight:600;cursor:pointer;">Log in</button>
@@ -922,7 +922,7 @@
           <div style="width:40px;height:40px;border-radius:calc(10px * var(--rf,1));background:{{ mail.avatarBg }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">CTN</div>
           <div style="flex:1;line-height:1.35;">
             <div style="font-size:14px;font-weight:600;">Connected Trade Network</div>
-            <div style="font-size:12px;color:#8a8f9c;">noreply@inlandbase.com</div>
+            <div style="font-size:12px;color:#8a8f9c;">noreply@demonstrator.bdinetwork.org</div>
           </div>
           <div style="text-align:right;line-height:1.35;">
             <div style="font-size:11.5px;color:#8a8f9c;">to J. van den Berg</div>
@@ -1182,19 +1182,19 @@ class Component extends DCLogic {
     const pills = (pillDefs[product]||[]).map(([id,label]) => ({ id, label, style: this.pill(id===screen) }));
 
     const urls = {
-      reg:'inlandbase.com/register', login:'inlandbase.com/login',
-      reg_sent:'inlandbase.com/register/confirm',
-      m_activate:'inlandbase.com/activate',
-      m_dash:'member.inlandbase.com/dashboard',
+      reg:'demonstrator.bdinetwork.org/register', login:'demonstrator.bdinetwork.org/login',
+      reg_sent:'demonstrator.bdinetwork.org/register/confirm',
+      m_activate:'demonstrator.bdinetwork.org/activate',
+      m_dash:'member.demonstrator.bdinetwork.org/dashboard',
       m_eherk:'login.eherkenning.nl',
-      m_dash_review:'member.inlandbase.com/dashboard', m_dash_accepted:'member.inlandbase.com/dashboard',
-      m_step1:'member.inlandbase.com/application', m_step2:'member.inlandbase.com/application',
-      m_step3:'member.inlandbase.com/application', m_pending:'member.inlandbase.com/application',
-      a_login:'admin.inlandbase.com/login', a_dash:'admin.inlandbase.com',
-      a_list:'admin.inlandbase.com/requests', a_new_form:'admin.inlandbase.com/requests/new',
-      a_new_bulk:'admin.inlandbase.com/requests/new', a_details:'admin.inlandbase.com/requests/328049328',
-      a_participants:'admin.inlandbase.com/participants',
-      a_users:'admin.inlandbase.com/users',
+      m_dash_review:'member.demonstrator.bdinetwork.org/dashboard', m_dash_accepted:'member.demonstrator.bdinetwork.org/dashboard',
+      m_step1:'member.demonstrator.bdinetwork.org/application', m_step2:'member.demonstrator.bdinetwork.org/application',
+      m_step3:'member.demonstrator.bdinetwork.org/application', m_pending:'member.demonstrator.bdinetwork.org/application',
+      a_login:'admin.demonstrator.bdinetwork.org/login', a_dash:'admin.demonstrator.bdinetwork.org',
+      a_list:'admin.demonstrator.bdinetwork.org/requests', a_new_form:'admin.demonstrator.bdinetwork.org/requests/new',
+      a_new_bulk:'admin.demonstrator.bdinetwork.org/requests/new', a_details:'admin.demonstrator.bdinetwork.org/requests/328049328',
+      a_participants:'admin.demonstrator.bdinetwork.org/participants',
+      a_users:'admin.demonstrator.bdinetwork.org/users',
     };
 
     const cid = this.countryId[this.state.regCountry] || this.countryId.Netherlands;
@@ -1256,7 +1256,7 @@ class Component extends DCLogic {
       themeVars,
       reqTabs,
       reqRows,
-      url: urls[screen] || 'inlandbase.com',
+      url: urls[screen] || 'demonstrator.bdinetwork.org',
       isBrowser: product !== 'mails',
       isMails: product === 'mails',
       tabWebsite: this.tab('website', product==='website'),

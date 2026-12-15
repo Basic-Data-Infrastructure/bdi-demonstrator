@@ -96,7 +96,7 @@
   "users" : [ {
     "username" : "sim-eherkenning",
     "enabled" : true,
-    "email" : "sim-eherkenning@inlandbase.com",
+    "email" : "sim-eherkenning@demonstrator.bdinetwork.org",
     "emailVerified" : true,
     "firstName" : "Sim",
     "lastName" : "EHerkenning",
@@ -108,7 +108,7 @@
   }, {
     "username" : "arda",
     "enabled" : true,
-    "email" : "arda@inlandbase.com",
+    "email" : "arda@demonstrator.bdinetwork.org",
     "emailVerified" : true,
     "firstName" : "Arda",
     "lastName" : "Yilmaz",
@@ -124,9 +124,9 @@
       "temporary" : false
     } ]
   }, {
-    "username" : "stathex@inlandbase.com",
+    "username" : "stathex@demonstrator.bdinetwork.org",
     "enabled" : true,
-    "email" : "stathex@inlandbase.com",
+    "email" : "stathex@demonstrator.bdinetwork.org",
     "emailVerified" : true,
     "firstName" : "Stathex",
     "lastName" : "Demo",

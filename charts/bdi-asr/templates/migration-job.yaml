@@ -1,18 +1,18 @@
-{{- /* Rendered with migrations.mode job only; initContainer mode migrates in ctn-asr-api. */}}
+{{- /* Rendered with migrations.mode job only; initContainer mode migrates in demonstrator-asr-api. */}}
 {{- if eq (include "bdi-asr.migrationMode" .) "job" }}
 # Applies the Liquibase changelog before the backend rolls: the backend image, booted in
-# Quarkus init-and-exit mode with the ctn-asr-db-migration Secret's credentials (the
-# same pgadmin login as ctn-asr-db-runtime; external-secrets.yaml). As a Helm hook it runs
+# Quarkus init-and-exit mode with the demonstrator-asr-db-migration Secret's credentials (the
+# same pgadmin login as demonstrator-asr-db-runtime; external-secrets.yaml). As a Helm hook it runs
 # on first install and on every upgrade, before the Deployment changes. The hook
 # ExternalSecret of that Secret (external-secrets.yaml) has the lower weight, so it is
 # created first.
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: ctn-asr-db-migration
+  name: demonstrator-asr-db-migration
   namespace: {{ .Values.namespace }}
   labels:
-    app.kubernetes.io/name: ctn-asr-db-migration
+    app.kubernetes.io/name: demonstrator-asr-db-migration
     {{- include "bdi-asr.labels" . | nindent 4 }}
   annotations:
     helm.sh/hook: pre-install,pre-upgrade
@@ -30,7 +30,7 @@ spec:
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: ctn-asr-db-migration
+        app.kubernetes.io/name: demonstrator-asr-db-migration
     spec:
       restartPolicy: Never
       {{- include "bdi-asr.podSecurityContext" . | nindent 6 }}

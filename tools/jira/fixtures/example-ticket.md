@@ -53,7 +53,7 @@ There is a second source of needless calls. Every time an admin opens a request 
 - Admin request view: the on-open enrichment condition.
 - `ViesClient` or a limiter around it: the choke point.
 - `ViesEnricher`: the `Budget` handed to the limiter.
-- `application.properties` (`vies.limit.*`), and `ctn-deploy/envs/*/asr.values.yaml` only for non-default values.
+- `application.properties` (`vies.limit.*`), and `demonstrator-deploy/envs/*/asr.values.yaml` only for non-default values.
 
 ## Test-automation impact
 
@@ -92,7 +92,7 @@ best-effort. E2E enrichment goes through `POST …/enrich`, which is unchanged. 
 - The admin request view's on-open enrichment (`ensureEnrichedOnce` and the watcher that calls it): the condition is read from the latest run (`getLatestEnrichmentRun`) and the request's status and `updatedAt`.
 - `ViesClient`, or a limiter wrapped around it: the one choke point.
 - `ViesEnricher`: passes its remaining `Budget` to the limiter.
-- `application.properties`: `vies.limit.*` keys, with a `%test` profile that keeps unit tests instant. Per-environment overrides go in `ctn-deploy/envs/*/asr.values.yaml`, only where a non-default value is needed.
+- `application.properties`: `vies.limit.*` keys, with a `%test` profile that keeps unit tests instant. Per-environment overrides go in `demonstrator-deploy/envs/*/asr.values.yaml`, only where a non-default value is needed.
 
 ---
 

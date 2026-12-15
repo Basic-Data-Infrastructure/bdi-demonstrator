@@ -18,7 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /// Every committed realm import keeps the CTN realms on email as username (ADR-00039) and addresses each seeded person
-/// as `<username>@inlandbase.com`.
+/// as `<username>@demonstrator.bdinetwork.org`.
 @EnabledIf("org.bdinetwork.asr.testsupport.DeploymentTree#present")
 class SeededUserEmailRealmFilesTest {
 
@@ -59,7 +59,7 @@ class SeededUserEmailRealmFilesTest {
     }
 
     @Test
-    void everySeededPerson_isAddressedAsUsernameAtInlandbase() {
+    void everySeededPerson_isAddressedAsUsernameAtTheDemonstratorDomain() {
         var wrong = new ArrayList<String>();
         var checked = 0;
         for (var file : allUserFiles()) {

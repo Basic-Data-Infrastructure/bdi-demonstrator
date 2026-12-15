@@ -16,8 +16,8 @@ setup() {
   git init -q --bare -b main "$ORIGIN"
   git init -q -b main "$W"
   git -C "$W" remote add origin "$ORIGIN"
-  mkdir -p "$W/ctn-deploy/envs/dev"
-  cp "$REPO_ROOT/ctn-deploy/envs/dev/asr.values.yaml" "$W/ctn-deploy/envs/dev/"
+  mkdir -p "$W/demonstrator-deploy/envs/dev"
+  cp "$REPO_ROOT/demonstrator-deploy/envs/dev/asr.values.yaml" "$W/demonstrator-deploy/envs/dev/"
   commit "chore(COMP-1): seed"
   git -C "$W" tag -a dev/20261101T000000Z -m "old deploy tag"
 }
@@ -36,8 +36,8 @@ push() { git -C "$W" push -q origin main --tags; }
 @test "BASE is the backend revision of the newest release commit, past a later hand edit of the file" {
   echo "f1" >"$W/f1"; commit "feat(COMP-11): built and released"
   built="$(git -C "$W" rev-parse HEAD)"
-  sed -i.bak "s/^  api: .*/  api: sha256:$(printf '%064d' 5)/" "$W/ctn-deploy/envs/dev/asr.values.yaml"
-  rm "$W/ctn-deploy/envs/dev/asr.values.yaml.bak"
+  sed -i.bak "s/^  api: .*/  api: sha256:$(printf '%064d' 5)/" "$W/demonstrator-deploy/envs/dev/asr.values.yaml"
+  rm "$W/demonstrator-deploy/envs/dev/asr.values.yaml.bak"
   commit "chore(COMP-2313): release dev api@000000000000" "Pin new image digests for dev.
 
 bdi/asr (asr.values.yaml imageDigests.api)
@@ -45,7 +45,7 @@ bdi/asr (asr.values.yaml imageDigests.api)
   new:      sha256:5
   source:   tag 1.0.0-SNAPSHOT-dev
   revision: $built-dirty"
-  echo "# hand edit" >>"$W/ctn-deploy/envs/dev/asr.values.yaml"
+  echo "# hand edit" >>"$W/demonstrator-deploy/envs/dev/asr.values.yaml"
   commit "docs(COMP-12): comment in the values file"
   echo "f2" >"$W/f2"; commit "feat(COMP-13): not yet released"
   push
@@ -89,8 +89,8 @@ bdi/asr (asr.values.yaml imageDigests.api)
   local n=0 rev
   for rev in "$first" "$second"; do
     n=$((n + 1))
-    sed -i.bak "s/^  api: .*/  api: sha256:$(printf '%064d' "$n")/" "$W/ctn-deploy/envs/dev/asr.values.yaml"
-    rm "$W/ctn-deploy/envs/dev/asr.values.yaml.bak"
+    sed -i.bak "s/^  api: .*/  api: sha256:$(printf '%064d' "$n")/" "$W/demonstrator-deploy/envs/dev/asr.values.yaml"
+    rm "$W/demonstrator-deploy/envs/dev/asr.values.yaml.bak"
     commit "chore(COMP-2313): release dev api@$n" "Pin new image digests for dev.
 
 bdi/asr (asr.values.yaml imageDigests.api)

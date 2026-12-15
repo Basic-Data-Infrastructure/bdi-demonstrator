@@ -18,8 +18,8 @@ import io.quarkus.test.security.TestSecurity;
 class AdminCrossSiteRequestTest {
 
     /// `%test.portal.allowed-origins` in application.properties.
-    private static final String OWN_ORIGIN = "https://asr-admin.test.inlandbase.com";
-    private static final String SIBLING_ORIGIN = "https://evil.inlandbase.com";
+    private static final String OWN_ORIGIN = "https://asr-admin.test.demonstrator.bdinetwork.org";
+    private static final String SIBLING_ORIGIN = "https://evil.demonstrator.bdinetwork.org";
 
     private static final String BULK_IMPORT_UPLOAD = "/api/v1/onboarding-requests/import";
     private static final String SYSTEM = "/api/v1/systems/abc";
@@ -52,7 +52,7 @@ class AdminCrossSiteRequestTest {
     @Test
     @DisplayName("the participant portal's origin is not the admin portal's")
     void participantPortalOrigin_isForbidden() {
-        given().header("Origin", "https://asr.test.inlandbase.com")
+        given().header("Origin", "https://asr.test.demonstrator.bdinetwork.org")
                 .when().delete(SYSTEM)
                 .then().statusCode(403);
     }

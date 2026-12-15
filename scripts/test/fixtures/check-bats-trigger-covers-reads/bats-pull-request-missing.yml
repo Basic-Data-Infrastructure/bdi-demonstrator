@@ -1,7 +1,7 @@
 # Shell-script test gate: runs every bats suite in the repository (scripts/test/ and
 # infrastructure/bootstrap-runner/test/) on PRs and pushes to main that touch a script they
 # cover or a file they read (a chart values file, a portal package.json or lockfile), and on PRs that touch the
-# ctn-deploy/ files they read.
+# demonstrator-deploy/ files they read.
 # Kept apart from asr-service-ci on purpose: it needs no Java and no secrets, so a scripts-only change
 # gets a check without paying for a Maven build. Most suites finish in about a minute. One does not stub
 # Docker: design-preview-install-network.bats uses the runner's real daemon, pulls the pinned node images
@@ -9,12 +9,12 @@
 # gh, curl, az, helm, kubectl and openvpn (and Docker, in every other suite) are stubbed on PATH by the
 # suites themselves; the runner needs bash, git, Docker, and the three tools pinned below.
 #
-# The push paths must never admit ctn-deploy/ or ctn-deploy-prod/: check-deploy-dirs-trigger-nothing
+# The push paths must never admit demonstrator-deploy/ or demonstrator-deploy-prod/: check-deploy-dirs-trigger-nothing
 # (one of the suites run here) fails when any workflow's push trigger fires on those directories.
 name: bats
 
-# The two path lists match except for two entries, both only in pull_request. ctn-deploy/**: release.bats
-# and tickets-since.bats copy and read files under ctn-deploy/, so a PR that changes them must run the
+# The two path lists match except for two entries, both only in pull_request. demonstrator-deploy/**: release.bats
+# and tickets-since.bats copy and read files under demonstrator-deploy/, so a PR that changes them must run the
 # suites; push must not, because check-deploy-dirs-trigger-nothing forbids a push trigger on deploy
 # dirs (it reads push triggers only). asr-service/src/test/**: check-keycloak-paths-trigger-tests reads
 # the test sources for the Keycloak files they read, so a PR that adds such a read must run it.
@@ -51,7 +51,7 @@ on:
       - "asr-admin-portal/src/main/webui/package.json"
       - "asr-admin-portal/src/main/webui/package-lock.json"
       - ".github/workflows/**"
-      - "ctn-deploy/**"
+      - "demonstrator-deploy/**"
       - "asr-service/src/test/**"
   push:
     branches: [main]

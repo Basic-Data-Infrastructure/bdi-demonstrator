@@ -9,11 +9,11 @@
 # expired stops applying, so the check turns red until someone renews or fixes it.
 misconfigurations:
   - id: AVD-KSV-0020
-    statement: "Deployments ctn-asr-api, asr-frontend, asr-admin-portal and keycloak; Jobs ctn-asr-db-migration, asr-smoke, keycloak-smoke and keycloak-master-users (the last in the operator render, charts/bdi-keycloak/master-users-run.yaml): runAsUser is not above 10000. Every workload keeps its image's own user: UID/GID 185 for the three ASR images (ubi9/openjdk-25-runtime) and 1000 for Keycloak, both below 10000."
+    statement: "Deployments demonstrator-asr-api, asr-frontend, asr-admin-portal and keycloak; Jobs demonstrator-asr-db-migration, asr-smoke, keycloak-smoke and keycloak-master-users (the last in the operator render, charts/bdi-keycloak/master-users-run.yaml): runAsUser is not above 10000. Every workload keeps its image's own user: UID/GID 185 for the three ASR images (ubi9/openjdk-25-runtime) and 1000 for Keycloak, both below 10000."
     expired_at: 2027-02-12
   - id: AVD-KSV-0021
-    statement: "Deployments ctn-asr-api, asr-frontend, asr-admin-portal and keycloak; Jobs ctn-asr-db-migration, asr-smoke, keycloak-smoke and keycloak-master-users (the last in the operator render, charts/bdi-keycloak/master-users-run.yaml): runAsGroup is not above 10000. Every workload keeps its image's own user: UID/GID 185 for the three ASR images (ubi9/openjdk-25-runtime) and 1000 for Keycloak, both below 10000."
+    statement: "Deployments demonstrator-asr-api, asr-frontend, asr-admin-portal and keycloak; Jobs demonstrator-asr-db-migration, asr-smoke, keycloak-smoke and keycloak-master-users (the last in the operator render, charts/bdi-keycloak/master-users-run.yaml): runAsGroup is not above 10000. Every workload keeps its image's own user: UID/GID 185 for the three ASR images (ubi9/openjdk-25-runtime) and 1000 for Keycloak, both below 10000."
     expired_at: 2027-02-12
   - id: AVD-KSV-0011
-    statement: "Deployments ctn-asr-api, asr-frontend, asr-admin-portal and keycloak; Jobs ctn-asr-db-migration, asr-smoke, keycloak-smoke and keycloak-master-users (the last in the operator render, charts/bdi-keycloak/master-users-run.yaml): no CPU limit. CPU is requested and deliberately not limited, so a busy pod is throttled by the node's spare capacity rather than a hard cap; memory is limited."
+    statement: "Deployments demonstrator-asr-api, asr-frontend, asr-admin-portal and keycloak; Jobs demonstrator-asr-db-migration, asr-smoke, keycloak-smoke and keycloak-master-users (the last in the operator render, charts/bdi-keycloak/master-users-run.yaml): no CPU limit. CPU is requested and deliberately not limited, so a busy pod is throttled by the node's spare capacity rather than a hard cap; memory is limited."
     expired_at: 2027-02-12

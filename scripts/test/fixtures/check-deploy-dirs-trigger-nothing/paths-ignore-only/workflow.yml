@@ -1,7 +1,7 @@
 name: fixture
 on:
   push:
-    paths-ignore: ['ctn-deploy/**']
+    paths-ignore: ['demonstrator-deploy/**']
 jobs:
   j:
     runs-on: ubuntu-latest

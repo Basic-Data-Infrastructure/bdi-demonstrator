@@ -1,7 +1,7 @@
 name: fixture
 on:
   pull_request:
-    paths: [&deploy 'ctn-deploy/**']
+    paths: [&deploy 'demonstrator-deploy/**']
   push:
     paths: [*deploy]
 jobs:

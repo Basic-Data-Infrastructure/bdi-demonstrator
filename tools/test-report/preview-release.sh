@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Which release preview runs, per image, from the commits that touched ctn-deploy/envs/preview.
+# Which release preview runs, per image, from the commits that touched demonstrator-deploy/envs/preview.
 #
 # stdin: those commits newest first, each record "<sha>\n<full message>", records separated by \001
-#        (the shape `gh api repos/…/commits?path=ctn-deploy/envs/preview --jq` writes in
+#        (the shape `gh api repos/…/commits?path=demonstrator-deploy/envs/preview --jq` writes in
 #        test-reports-publish.yml).
 # stdout: key=value lines — asr_version, keycloak_version, api, frontend, admin, keycloak (each image's
 #         short source revision). A key is empty when no release in the input names it.

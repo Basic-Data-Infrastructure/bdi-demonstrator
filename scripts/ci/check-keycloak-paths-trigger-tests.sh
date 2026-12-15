@@ -23,7 +23,7 @@
 # mode reads that push list from the workflow file and fails when a path has no row whose file
 # the path admits. The files that workflow's start tests read are the ones it renders from
 # those paths, so the list is the one source of truth; pull_request adds only the
-# ctn-deploy values, which the deploy-dirs check keeps out of every push trigger.
+# demonstrator-deploy values, which the deploy-dirs check keeps out of every push trigger.
 #
 # Output: one line per row and event, "ok <workflow> <event>: <sample>" or "FINDING <workflow>
 # <event>: <sample> starts nothing". With --drift: "ok <path>" or "DRIFT <path>: no table row"

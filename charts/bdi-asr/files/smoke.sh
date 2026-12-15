@@ -106,9 +106,9 @@ list_pods() {
 check_backend() {
   local code kind name ip ips bads why="" i
   for ((i = 1; i <= ATTEMPTS; i++)); do
-    code="$(list_pods ctn-asr-api ready)"
+    code="$(list_pods demonstrator-asr-api ready)"
     if [[ "$code" != 200 ]]; then
-      why="the Kubernetes API answered $code for the ctn-asr-api pods"
+      why="the Kubernetes API answered $code for the demonstrator-asr-api pods"
     else
       ips="" bads=""
       while read -r kind name ip; do
@@ -118,7 +118,7 @@ check_backend() {
         [[ "$code" == 200 ]] || bads+="; pod $name: http://$ip:9000/q/health/ready answered ${code:-000}, want 200"
       done <"$PODS"
       if [[ -z "$ips" ]]; then
-        why="no running, Ready ctn-asr-api pod has an IP"
+        why="no running, Ready demonstrator-asr-api pod has an IP"
       elif [[ -z "$bads" ]]; then
         ok "backend ready: /q/health/ready answered 200 on port 9000 of every Ready pod:$ips"
         return

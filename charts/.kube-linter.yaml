@@ -3,7 +3,7 @@
 # Every exclusion below names its check id, the objects it covers and the reason. A
 # per-object exclusion that needs no global switch is an ignore-check.kube-linter.io
 # annotation in the template instead (env-var-secret and job-ttl-seconds-after-finished on the
-# ctn-asr-db-migration Job; job-ttl-seconds-after-finished on the asr-smoke and keycloak-smoke Jobs).
+# demonstrator-asr-db-migration Job; job-ttl-seconds-after-finished on the asr-smoke and keycloak-smoke Jobs).
 checks:
   exclude:
     # schema-validation: KubeLinter fetches the Kubernetes JSON schemas from GitHub at run

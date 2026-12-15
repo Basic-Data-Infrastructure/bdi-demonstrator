@@ -39,7 +39,7 @@ class AdminRealmFilesTest {
 
     private static final String PORTAL_CLIENT = "asr-admin-portal";
     private static final String SERVICE_ADMIN_CLIENT = "asr-service-admin";
-    private static final String PREVIEW_ORIGIN = "https://asr-admin.preview.inlandbase.com/*";
+    private static final String PREVIEW_ORIGIN = "https://asr-admin.preview.demonstrator.bdinetwork.org/*";
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
@@ -166,7 +166,8 @@ class AdminRealmFilesTest {
         var copy = Files.readString(ModuleFiles
                 .at("../infrastructure/azure-cluster/envs/" + environment + "/keycloak/realms/asr-admin-realm.json"));
         var previewToEnvironment = Map.of(
-                "asr-admin.preview.inlandbase.com", "asr-admin." + environment + ".preview.inlandbase.com",
+                "asr-admin.preview.demonstrator.bdinetwork.org",
+                "asr-admin." + environment + ".preview.demonstrator.bdinetwork.org",
                 "mailpit.mailpit.svc", "mailpit.mailpit-" + environment + ".svc");
 
         var inPreviewCoordinates = copy;
@@ -300,12 +301,12 @@ class AdminRealmFilesTest {
 
         if (!file.toString().contains("/src/dev-services/")) { // Quarkus imports those over REST: no placeholders
             assertThat(smtp.path("from").asText()).as("sender placeholder in %s", file)
-                    .isEqualTo("${ASR_MAIL_FROM_ADDRESS:noreply@inlandbase.com}");
+                    .isEqualTo("${ASR_MAIL_FROM_ADDRESS:noreply@demonstrator.bdinetwork.org}");
             assertThat(smtp.path("fromDisplayName").asText()).as("sender name placeholder in %s", file)
                     .isEqualTo("${ASR_MAIL_FROM_NAME:Connected Trade Network}");
         }
         assertThat(rendered(smtp.path("from").asText())).as("rendered sender address in %s", file)
-                .isEqualTo("noreply@inlandbase.com");
+                .isEqualTo("noreply@demonstrator.bdinetwork.org");
         assertThat(rendered(smtp.path("fromDisplayName").asText())).as("rendered sender name in %s", file)
                 .isEqualTo("Connected Trade Network");
     }

@@ -7,13 +7,13 @@ app.kubernetes.io/instance: {{ .Release.Name | quote }}
 
 {{/* Public hosts. */}}
 {{- define "bdi-asr.host" -}}
-asr.{{ .Values.domainLabel }}.inlandbase.com
+asr.{{ .Values.domainLabel }}.demonstrator.bdinetwork.org
 {{- end }}
 {{- define "bdi-asr.adminHost" -}}
-asr-admin.{{ .Values.domainLabel }}.inlandbase.com
+asr-admin.{{ .Values.domainLabel }}.demonstrator.bdinetwork.org
 {{- end }}
 {{- define "bdi-asr.idHost" -}}
-id.{{ .Values.domainLabel }}.inlandbase.com
+id.{{ .Values.domainLabel }}.demonstrator.bdinetwork.org
 {{- end }}
 
 {{/*
@@ -69,7 +69,7 @@ an empty repository, or an empty tag without a digest, fails the render, naming 
 {{- end }}
 
 {{/*
-The image and imagePullPolicy lines of the backend image. The ctn-asr-api container and the
+The image and imagePullPolicy lines of the backend image. The demonstrator-asr-api container and the
 liquibase-update container both render it, so the two run one reference.
 */}}
 {{- define "bdi-asr.apiImage" -}}
@@ -78,7 +78,7 @@ liquibase-update container both render it, so the two run one reference.
 
 {{/*
 Where the migration runs: "job" (the pre-install/pre-upgrade hook Job) or "initContainer" (the
-liquibase-update init container of ctn-asr-api). Any other value fails the render.
+liquibase-update init container of demonstrator-asr-api). Any other value fails the render.
 */}}
 {{- define "bdi-asr.migrationMode" -}}
 {{- $mode := .Values.migrations.mode | default "job" -}}
@@ -89,11 +89,11 @@ liquibase-update init container of ctn-asr-api). Any other value fails the rende
 {{- end }}
 
 {{/*
-The labels ctn-asr-api's Deployment selects on and its Service selects by: the name, plus
+The labels demonstrator-asr-api's Deployment selects on and its Service selects by: the name, plus
 app.kubernetes.io/version when apiSelectorVersion is set.
 */}}
 {{- define "bdi-asr.apiSelectorLabels" -}}
-app.kubernetes.io/name: ctn-asr-api
+app.kubernetes.io/name: demonstrator-asr-api
 {{- with .Values.apiSelectorVersion }}
 app.kubernetes.io/version: {{ . | quote }}
 {{- end }}
@@ -101,7 +101,7 @@ app.kubernetes.io/version: {{ . | quote }}
 
 {{/*
 The liquibase-update container: the backend image in Quarkus init-and-exit mode with the
-ctn-asr-db-migration Secret's credentials. The migration Job and the init container both
+demonstrator-asr-db-migration Secret's credentials. The migration Job and the init container both
 render it, so the two modes run one command.
 */}}
 {{- define "bdi-asr.migrationContainer" -}}
@@ -114,9 +114,9 @@ render it, so the two modes run one command.
       value: unused-during-migration
     - name: ASR_ONBOARDING_PARTICIPANT_PORTAL_BASE_URI
       value: http://unused-during-migration.invalid
-    {{- include "bdi-asr.secretEnv" (dict "name" "QUARKUS_DATASOURCE_PASSWORD" "secret" "ctn-asr-db-migration" "key" "password") | nindent 4 }}
-    {{- include "bdi-asr.secretEnv" (dict "name" "QUARKUS_DATASOURCE_USERNAME" "secret" "ctn-asr-db-migration" "key" "username") | nindent 4 }}
-    {{- include "bdi-asr.secretEnv" (dict "name" "QUARKUS_DATASOURCE_JDBC_URL" "secret" "ctn-asr-db-migration" "key" "jdbc-url") | nindent 4 }}
+    {{- include "bdi-asr.secretEnv" (dict "name" "QUARKUS_DATASOURCE_PASSWORD" "secret" "demonstrator-asr-db-migration" "key" "password") | nindent 4 }}
+    {{- include "bdi-asr.secretEnv" (dict "name" "QUARKUS_DATASOURCE_USERNAME" "secret" "demonstrator-asr-db-migration" "key" "username") | nindent 4 }}
+    {{- include "bdi-asr.secretEnv" (dict "name" "QUARKUS_DATASOURCE_JDBC_URL" "secret" "demonstrator-asr-db-migration" "key" "jdbc-url") | nindent 4 }}
     - name: QUARKUS_LIQUIBASE_MIGRATE_AT_START
       value: "true"
     - name: QUARKUS_INIT_AND_EXIT
@@ -210,7 +210,7 @@ starting, so IgnoreUnrecognizedVMOptions comes first. UseBASE64Intrinsics exists
   value: "-XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics -XX:UseAVX=2"
 {{- end }}
 
-{{/* The chart's own env of the ctn-asr-api container. */}}
+{{/* The chart's own env of the demonstrator-asr-api container. */}}
 {{- define "bdi-asr.apiEnv" -}}
 {{ include "bdi-asr.javaToolOptionsEnv" . }}
 - name: JAVA_MAX_MEM_RATIO
@@ -266,9 +266,9 @@ starting, so IgnoreUnrecognizedVMOptions comes first. UseBASE64Intrinsics exists
   valueFrom:
     fieldRef:
       fieldPath: metadata.namespace
-{{- include "bdi-asr.secretEnv" (dict "name" "QUARKUS_DATASOURCE_PASSWORD" "secret" "ctn-asr-db-runtime" "key" "password") | nindent 0 }}
-{{- include "bdi-asr.secretEnv" (dict "name" "QUARKUS_DATASOURCE_USERNAME" "secret" "ctn-asr-db-runtime" "key" "username") | nindent 0 }}
-{{- include "bdi-asr.secretEnv" (dict "name" "QUARKUS_DATASOURCE_JDBC_URL" "secret" "ctn-asr-db-runtime" "key" "jdbc-url") | nindent 0 }}
+{{- include "bdi-asr.secretEnv" (dict "name" "QUARKUS_DATASOURCE_PASSWORD" "secret" "demonstrator-asr-db-runtime" "key" "password") | nindent 0 }}
+{{- include "bdi-asr.secretEnv" (dict "name" "QUARKUS_DATASOURCE_USERNAME" "secret" "demonstrator-asr-db-runtime" "key" "username") | nindent 0 }}
+{{- include "bdi-asr.secretEnv" (dict "name" "QUARKUS_DATASOURCE_JDBC_URL" "secret" "demonstrator-asr-db-runtime" "key" "jdbc-url") | nindent 0 }}
 {{- end }}
 
 {{/* The chart's own env of the asr-admin-portal container. */}}
@@ -287,7 +287,7 @@ starting, so IgnoreUnrecognizedVMOptions comes first. UseBASE64Intrinsics exists
 - name: PORTAL_ALLOWED_ORIGINS
   value: "https://{{ include "bdi-asr.adminHost" . }}"
 - name: ASR_SERVICE_API_URL
-  value: http://ctn-asr-api
+  value: http://demonstrator-asr-api
 {{- end }}
 
 {{/*
@@ -297,7 +297,7 @@ Job would have nothing to compare the running pods against.
 */}}
 {{- define "bdi-asr.smokeImages" -}}
 {{- $out := list -}}
-{{- range $key, $app := dict "api" "ctn-asr-api" "participantPortal" "asr-frontend" "adminPortal" "asr-admin-portal" -}}
+{{- range $key, $app := dict "api" "demonstrator-asr-api" "participantPortal" "asr-frontend" "adminPortal" "asr-admin-portal" -}}
 {{- $hex := trimPrefix "sha256:" (default "" (index ($.Values.imageDigests | default dict) $key)) -}}
 {{- if not $hex -}}
 {{- fail (printf "smoke.enabled needs imageDigests.%s: the smoke Job compares the running pods against it" $key) -}}
@@ -323,5 +323,5 @@ Job would have nothing to compare the running pods against.
 - name: PORTAL_ALLOWED_ORIGINS
   value: "https://{{ include "bdi-asr.host" . }}"
 - name: ASR_SERVICE_API_URL
-  value: http://ctn-asr-api
+  value: http://demonstrator-asr-api
 {{- end }}

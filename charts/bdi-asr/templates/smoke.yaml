@@ -46,7 +46,7 @@ subjects:
 ---
 # Read-only check after every sync: the backend answers ready, both portals answer, and the pods
 # run the images imageDigests names. It runs on the backend image, at the reference the
-# ctn-asr-api container renders (bdi-asr.apiImage); its base has bash and curl. A failed check fails the Job and with it the sync. Each
+# demonstrator-asr-api container renders (bdi-asr.apiImage); its base has bash and curl. A failed check fails the Job and with it the sync. Each
 # sync deletes the previous Job before it creates the next, so a failed run's pod and log stay
 # readable until then, which is why it has no ttlSecondsAfterFinished.
 apiVersion: batch/v1

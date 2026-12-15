@@ -31,7 +31,7 @@ class UpstreamUnreachableRelayTest {
 
     @Test
     @TestSecurity(user = "req", roles = "requestor")
-    @OidcSecurity(claims = @Claim(key = "email", value = "requester@inlandbase.com"))
+    @OidcSecurity(claims = @Claim(key = "email", value = "requester@demonstrator.bdinetwork.org"))
     @DisplayName("the onboarding edit relay answers a refused connection with 502 upstream-unreachable")
     void onboardingEdit_refusedConnection_isUnreachable() {
         assertUpstreamUnreachable(given().when().get("/api/v1/onboarding/edit?country=NL").then());

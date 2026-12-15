@@ -85,7 +85,7 @@ class AdminRealmIssuerIT {
         assertThat(claims(token).path("preferred_username")
                 .asText())
                 .as("precondition: the token offers a username the principal could wrongly be taken from; it is the short one until a profile write rewrites it to the email (ADR-00039)")
-                .isIn("anneke", "anneke@inlandbase.com");
+                .isIn("anneke", "anneke@demonstrator.bdinetwork.org");
         try {
             given().auth().oauth2(token).contentType(ContentType.TEXT).body("en").when().put("/v1/me/locale").then()
                     .statusCode(204);

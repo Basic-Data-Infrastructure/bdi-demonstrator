@@ -15,10 +15,10 @@ helmOnly:
     reason: Helm's standard release label; Kustomize renders none. Metadata only; Argo CD tracks by annotation.
   - expr: del(.metadata.labels | select(length == 0))
     reason: Objects that carry only Helm's labels would otherwise show an empty map.
-  - expr: del(select(.kind == "Deployment" and .metadata.name == "ctn-asr-api") | .metadata.annotations."ignore-check.kube-linter.io/env-var-secret")
+  - expr: del(select(.kind == "Deployment" and .metadata.name == "demonstrator-asr-api") | .metadata.annotations."ignore-check.kube-linter.io/env-var-secret")
     reason: KubeLinter waiver for the init container's placeholder variable, which the chart lints and Kustomize does not. Deployment metadata only, not the pod template.
   - expr: del(.metadata.annotations | select(length == 0))
-    reason: The waiver is the chart's only annotation on ctn-asr-api.
+    reason: The waiver is the chart's only annotation on demonstrator-asr-api.
   - expr: (.. | select(tag == "!!map" and has("image"))) |= (.image |= sub("@sha256:[0-9a-f]{64}$", "") | del(.imagePullPolicy))
     reason: The Application pins every image by digest (IfNotPresent), Kustomize by tag (Always); the repository is still compared. test-render.sh checks the digests and the pull policy.
   - expr: (select(.kind == "Deployment") | .spec.template.spec | (.containers[], .initContainers[]?) | .env) |= sort_by(.name)
@@ -28,7 +28,7 @@ kustomizeOnly:
   - expr: del(.metadata.annotations | select(. != null) | .. | select(key | test("^app\\.quarkus\\.io/")))
     reason: Build metadata (version, commit, timestamp) the Quarkus Kubernetes extension stamped into the generated base; the chart carries none.
   - expr: del(.spec.template.metadata.annotations | select(. != null) | .. | select(key | test("^app\\.quarkus\\.io/")))
-    reason: The same build metadata on the pod template; dropping it changes the pod template, so ctn-asr-api rolls once (RollingUpdate).
+    reason: The same build metadata on the pod template; dropping it changes the pod template, so demonstrator-asr-api rolls once (RollingUpdate).
   - expr: del(.metadata.annotations | select(length == 0))
     reason: The build metadata is the generated objects' only annotations.
   - expr: del(.spec.template.metadata.annotations | select(length == 0))

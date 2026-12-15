@@ -2,10 +2,10 @@
 # Secrets (client secrets, SMTP credentials) come from the secret store, never from this file.
 # devOnlyRealms selects the files under dev-only/; it is not a keycloak-config-cli variable.
 devOnlyRealms: true
-ASR_PORTAL_HOST: asr.dev.preview.inlandbase.com
-ASR_ADMIN_PORTAL_HOST: asr-admin.dev.preview.inlandbase.com
-KEYCLOAK_PUBLIC_HOST: id.dev.preview.inlandbase.com
-DEMONSTRATOR_ASR_API_HOST: ctn-asr-api.asr-dev.svc
+ASR_PORTAL_HOST: asr.dev.preview.demonstrator.bdinetwork.org
+ASR_ADMIN_PORTAL_HOST: asr-admin.dev.preview.demonstrator.bdinetwork.org
+KEYCLOAK_PUBLIC_HOST: id.dev.preview.demonstrator.bdinetwork.org
+DEMONSTRATOR_ASR_API_HOST: demonstrator-asr-api.asr-dev.svc
 SMTP_HOST: mailpit.mailpit-dev.svc
-ASR_MAIL_FROM_ADDRESS: noreply@inlandbase.com
+ASR_MAIL_FROM_ADDRESS: noreply@demonstrator.bdinetwork.org
 ASR_MAIL_FROM_NAME: Connected Trade Network

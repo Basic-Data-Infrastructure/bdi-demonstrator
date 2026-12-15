@@ -131,7 +131,7 @@ class EHerkenningRealmClaimChainTest {
                 u -> u.path("username").asText(),
                 u -> u));
 
-        assertThat(userMap).containsKeys("arda", "stathex@inlandbase.com", "sim-eherkenning");
+        assertThat(userMap).containsKeys("arda", "stathex@demonstrator.bdinetwork.org", "sim-eherkenning");
 
         var arda = userMap.get("arda");
         assertThat(arda.path("attributes").path("kvk").get(0).asText()).isEqualTo("90012345");
@@ -140,8 +140,8 @@ class EHerkenningRealmClaimChainTest {
                 .isEqualTo("substantial");
         assertThat(arda.path("attributes").path("represents").get(0).asText()).isEqualTo("true");
 
-        var stathex = userMap.get("stathex@inlandbase.com");
-        assertThat(stathex.path("email").asText()).isEqualTo("stathex@inlandbase.com");
+        var stathex = userMap.get("stathex@demonstrator.bdinetwork.org");
+        assertThat(stathex.path("email").asText()).isEqualTo("stathex@demonstrator.bdinetwork.org");
         assertThat(stathex.path("attributes").path("kvk").get(0).asText()).isEqualTo("55505201");
         assertThat(stathex.path("attributes").path("acting_subject").get(0).asText()).isEqualTo("as-pseudo-stathex");
         assertThat(stathex.path("attributes").path("loa").get(0).asText())

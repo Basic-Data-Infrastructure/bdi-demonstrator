@@ -1,5 +1,5 @@
 {{- if eq .Values.exposure "ingress" -}}
-# Public HTTPS entry at id.<domainLabel>.inlandbase.com. Without a certificate the
+# Public HTTPS entry at id.<domainLabel>.demonstrator.bdinetwork.org. Without a certificate the
 # controller's default (wildcard) certificate serves the host.
 apiVersion: networking.k8s.io/v1
 kind: Ingress

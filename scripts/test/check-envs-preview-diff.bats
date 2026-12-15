@@ -2,7 +2,7 @@
 # infrastructure/azure-cluster/envs/check-envs.sh: step 1 reports a successful preview render that
 # differs from the base ref as information (a DIFF line, exit 0), while a render error and every
 # other check (isolation, argo) stay fatal. Each test runs the script inside a scratch repository
-# of its own: the real infrastructure/azure-cluster, charts and ctn-deploy committed as the
+# of its own: the real infrastructure/azure-cluster, charts and demonstrator-deploy committed as the
 # baseline, then one change planted in the working tree, then `check-envs.sh HEAD`.
 #
 # Needs real kubectl (kustomize) and mikefarah yq v4; the suite does not skip without them.
@@ -14,7 +14,7 @@ setup() {
   mkdir -p "$SCRATCH/infrastructure"
   cp -R "$REPO_ROOT/infrastructure/azure-cluster" "$SCRATCH/infrastructure/azure-cluster"
   cp -R "$REPO_ROOT/charts" "$SCRATCH/charts"
-  cp -R "$REPO_ROOT/ctn-deploy" "$SCRATCH/ctn-deploy"
+  cp -R "$REPO_ROOT/demonstrator-deploy" "$SCRATCH/demonstrator-deploy"
   cd "$SCRATCH"
   git init --quiet .
   git add -A
@@ -59,7 +59,7 @@ DIFF_LINE='DIFF  mailpit differs from HEAD (review it; preview deploys from the 
 }
 
 @test "a planted isolation violation still fails" {
-  printf '\ncommonAnnotations:\n  planted: tst.preview.inlandbase.com\n' >>infrastructure/azure-cluster/envs/dev/asr/kustomization.yaml
+  printf '\ncommonAnnotations:\n  planted: tst.preview.demonstrator.bdinetwork.org\n' >>infrastructure/azure-cluster/envs/dev/asr/kustomization.yaml
   run "$CHECK" HEAD
   echo "$output"
   [ "$status" -eq 1 ]

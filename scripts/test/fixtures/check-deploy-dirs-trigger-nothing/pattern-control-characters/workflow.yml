@@ -1,7 +1,7 @@
 name: fixture
 on:
   push:
-    paths: ["ctn-deploy/[]\r::error::injected\t"]
+    paths: ["demonstrator-deploy/[]\r::error::injected\t"]
 jobs:
   j:
     runs-on: ubuntu-latest

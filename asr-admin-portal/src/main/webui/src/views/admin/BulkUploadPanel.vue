@@ -196,7 +196,7 @@ const downloadingTemplate = ref(false)
 const templateError = ref(false)
 
 /** asr-service serves one template regardless of country (COMP-242). */
-const TEMPLATE_FILENAME = 'ctn-import-template.xlsx'
+const TEMPLATE_FILENAME = 'demonstrator-import-template.xlsx'
 
 async function downloadTemplate() {
   if (downloadingTemplate.value) return

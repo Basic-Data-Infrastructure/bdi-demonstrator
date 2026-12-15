@@ -12,7 +12,7 @@
 # scratch directory), is not. For every read the check evaluates a push to main and a pull
 # request against main with the matcher in lib/workflow-triggers.sh.
 #
-# A read under ctn-deploy/ or ctn-deploy-prod/ is excluded from the push evaluation only: the push
+# A read under demonstrator-deploy/ or demonstrator-deploy-prod/ is excluded from the push evaluation only: the push
 # trigger must never admit those directories (scripts/check-deploy-dirs-trigger-nothing.sh). It is
 # still evaluated against the pull_request list.
 #
@@ -107,7 +107,7 @@ all_samples=()
 while IFS= read -r r; do
   all_samples+=("$r")
   case $r in
-    ctn-deploy/* | ctn-deploy-prod/*)
+    demonstrator-deploy/* | demonstrator-deploy-prod/*)
       echo "excluded $r: deploy directories are held out of the push trigger" ;;
     *) push_samples+=("$r") ;;
   esac
