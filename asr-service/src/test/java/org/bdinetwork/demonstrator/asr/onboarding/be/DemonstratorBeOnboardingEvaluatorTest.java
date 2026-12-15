@@ -89,7 +89,7 @@ class DemonstratorBeOnboardingEvaluatorTest {
     }
 
     /// Belgium composes no KBO verification check: the valid-registered-company judgement already covers the KBO number
-    /// (TDR-INLANDBASE-0064), the same as NL composes no KvK verification check.
+    /// (TDR-BDI-DEMONSTRATOR-0064), the same as NL composes no KvK verification check.
     @Test
     void evaluate_doesNotComposeIdentifierKboVerified() {
         var evaluation = evaluator.evaluationOf(CheckView.of(request()));

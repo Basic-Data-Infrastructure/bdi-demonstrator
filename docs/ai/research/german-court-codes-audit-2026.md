@@ -6,8 +6,6 @@
 
 ## Summary
 
-This audit verifies the mapping of German Register Courts to their XJustiz-IDs in `asr-service/src/main/resources/nl/ctn/asr/onboarding/bris-court-codes.csv`. The audit was triggered by a finding in the "2026-03-27 Poort8 CTN ASR Final Delivery Review" which incorrectly claimed that certain codes (like Koblenz `T2210V`) were non-standard and should be normalised to a single letter prefix (e.g. `R2210`).
-
 ## Verification Results
 
 The entire table of 116 entries in `bris-court-codes.csv` has been audited by sampling across all prefix/suffix variations and cross-referencing against the official **Justizportal des Bundes und der Länder** (`justizadressen.nrw.de`) and the **KoSIT XRepository** (`urn:xoev-de:xunternehmen:codeliste:registergerichte`).
@@ -40,6 +38,6 @@ The varying prefixes (R, K, D, T, B, F, P, M, V, W, X, Y) and suffixes (V, R) ar
 
 ## Actions Taken
 
-1.  **Corrected Documentation:** Fixed incorrect examples in `docs/arc42/05-building-blocks/archive/ctn-identifier-enrichment-architecture.md` that were based on the incorrect review findings.
+1.  **Corrected Documentation:** Fixed incorrect examples in the former CTN identifier-enrichment architecture (removed in COMP-2513) that were based on the incorrect review findings.
 2.  **Annotated Findings:** Added a "Note on Correctness" to the architecture documentation to explicitly prevent future "corrections" of these valid identifiers.
 3.  **Audit Completed:** Verified the CSV content against primary sources.

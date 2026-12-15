@@ -871,9 +871,9 @@ tool helm template asr "$CHART_DIR" -f "$CHART_DIR/ci/dev-values.yaml" --set mig
   && fail "migrations.mode bogus rendered instead of failing" \
   || pass "migrations.mode bogus fails the render"
 
-# The range compares the keycloak unit's own SemVer (TDR-INLANDBASE-0087), not upstream Keycloak's version: a
+# The range compares the keycloak unit's own SemVer (TDR-BDI-DEMONSTRATOR-0087), not upstream Keycloak's version: a
 # lower bound of major 26 or more is the upstream version standing in for the unit's. The upper bound
-# may be a bare major, as TDR-INLANDBASE-0087 writes it ('<N'), or a partial or full version (RANGE_FORM), and
+# may be a bare major, as TDR-BDI-DEMONSTRATOR-0087 writes it ('<N'), or a partial or full version (RANGE_FORM), and
 # must be above the lower bound, or no keycloak version satisfies the range.
 range="$(q "$CHART_DIR/Chart.yaml" '.annotations."requires.keycloak" // ""')"
 if [[ ! "$range" =~ $RANGE_FORM ]]; then

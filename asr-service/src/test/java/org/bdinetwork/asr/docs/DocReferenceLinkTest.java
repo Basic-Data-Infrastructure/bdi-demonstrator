@@ -43,8 +43,7 @@ class DocReferenceLinkTest {
     private static final DocReferenceIndex INDEX = DocReferenceIndex.over(REPOSITORY_ROOT);
 
     /// The one scan every finding-based test method reads from, built once alongside [#INDEX] for the same reason.
-    /// References into BDI Core, BDI Marketplace and Inlandbase ASR are left out: those repositories check their
-    /// own documents.
+    /// References into BDI Core and BDI Marketplace are left out: those repositories check their own documents.
     private static final List<Finding> FINDINGS = new DocReferenceScanner(INDEX).scan().stream()
             .filter(finding -> !new ExternalReferences(REPOSITORY_ROOT).covers(finding)).toList();
 
@@ -58,8 +57,8 @@ class DocReferenceLinkTest {
         assertLibraryDecisionFoldersExist();
     }
 
-    /// The one place that names this repository's decision folder as a directory on the disk. It holds no records yet:
-    /// Core's, Marketplace's and Inlandbase's decisions live in their own repositories.
+    /// The one place that names this repository's decision folder as a directory on the disk. It holds the
+    /// demonstrator's own TDRs; Core's and Marketplace's decisions live in their own repositories.
     private static void assertLibraryDecisionFoldersExist() {
         assertThat(REPOSITORY_ROOT.resolve("docs/arc42/09-decisions")).isDirectory();
     }
@@ -100,10 +99,10 @@ class DocReferenceLinkTest {
         assertThat(INDEX.decisionTrees()).as("""
                 The decision trees, measured from the repository rather than listed in source. A tree appearing or \
                 disappearing changes what every bare citation in the affected subtree means, so it may not pass \
-                unnoticed — update this list deliberately, and check the citations that shift with it. None are \
-                here yet: Core's, Marketplace's and Inlandbase's decisions live in their own repositories, and \
-                citations of them are external references this check does not follow.""")
-                .isEmpty();
+                unnoticed — update this list deliberately, and check the citations that shift with it. The one \
+                tree is the demonstrator's own TDR series: Core's and Marketplace's decisions live in their own \
+                repositories, and citations of them are external references this check does not follow.""")
+                .containsExactly("TDR-BDI-DEMONSTRATOR docs/arc42/09-decisions/tdr");
     }
 
     @Test

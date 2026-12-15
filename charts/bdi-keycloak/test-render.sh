@@ -43,7 +43,7 @@
 #     a realm file changes it;
 #   - the acc render holds the admin-realm password ExternalSecret and the container env that reads it;
 #   - the acc render holds the eHerkenning broker client-secret ExternalSecret and the container env
-#     that reads it (inlandbase/docs/arc42/09-decisions/tdr/TDR-INLANDBASE-0031-acc-brokers-the-real-eherkenning-under-the-sim-alias.md);
+#     that reads it (docs/arc42/09-decisions/tdr/TDR-BDI-DEMONSTRATOR-0031-acc-brokers-the-real-eherkenning-under-the-sim-alias.md);
 #   - logLevel renders KC_LOG_LEVEL with its value as the Keycloak container's first env entry,
 #     ahead of extraEnv, exactly once; the preview render, which leaves logLevel empty, has none;
 #   - an extraEnv entry that reuses a name the chart sets (KC_DB_URL; KC_LOG_LEVEL while logLevel is
@@ -670,7 +670,7 @@ else
   fail "an environment-specific name is in templates/ or values.yaml"
 fi
 
-# The chart version is the keycloak unit's version (TDR-INLANDBASE-0087), which the image tag carries after
+# The chart version is the keycloak unit's version (TDR-BDI-DEMONSTRATOR-0087), which the image tag carries after
 # the upstream version: <upstream>-<unit>. The unit version must also satisfy the range bdi-asr's
 # Chart.yaml declares in requires.keycloak, or the chart pair this tree ships is incompatible.
 version="$(tool yq eval -N '.version // ""' "$CHART_DIR/Chart.yaml")"

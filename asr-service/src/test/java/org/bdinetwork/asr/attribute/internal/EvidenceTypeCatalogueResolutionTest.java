@@ -66,7 +66,7 @@ class EvidenceTypeCatalogueResolutionTest {
         assertThat(beTargets).isNotEmpty().doesNotContainAnyElementsOf(deTargets);
     }
 
-    /// TDR-INLANDBASE-0081: the CTN use case no longer derives an RSIN, so the NL Register Extract attests none.
+    /// TDR-BDI-DEMONSTRATOR-0081: the CTN use case no longer derives an RSIN, so the NL Register Extract attests none.
     @Test
     void nlRegisterExtract_declaresNoRsinDerivation() {
         var rsinScheme = new org.bdinetwork.asr.common.SchemeUri("urn:bdi:legal-id:rsin");

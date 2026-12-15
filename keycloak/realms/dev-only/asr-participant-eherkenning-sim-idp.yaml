@@ -1,5 +1,5 @@
 # Realm asr-participant: the eherkenning-sim broker, loaded only where dev-only realms are on.
-# keycloak-config-cli applies this file (TDR-INLANDBASE-0090). Variable values: keycloak/realms/env/<environment>.yaml and the secret store.
+# keycloak-config-cli applies this file (TDR-BDI-DEMONSTRATOR-0090). Variable values: keycloak/realms/env/<environment>.yaml and the secret store.
 ---
 realm: asr-participant
 identityProviders:

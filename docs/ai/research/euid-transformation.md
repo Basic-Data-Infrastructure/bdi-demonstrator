@@ -178,7 +178,7 @@ hard-coded stub has been replaced by the 116-court table (issue #94 fill).
 - `asr-service/src/main/java/org/bdinetwork/asr/common/SchemeMint.java`
 - `bdi-core/docs/arc42/09-decisions/00011-uri-based-legal-entity-identifier-scheme.md`
 - `bdi-core/docs/arc42/09-decisions/tdr/TDR-CORE-0002-onboarding-stores-registry-identifier-as-identifier-uri.md`
-- `docs/arc42/05-building-blocks/archive/ctn-identifier-enrichment-architecture.md`
+- the former CTN identifier-enrichment architecture (removed in COMP-2513)
 
 ---
 

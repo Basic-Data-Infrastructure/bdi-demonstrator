@@ -21,7 +21,7 @@ import org.testcontainers.utility.MountableFile;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/// Applies the Core starting templates with kcc to a Keycloak without the Inlandbase theme.
+/// Applies the Core starting templates with kcc to a Keycloak without the demonstrator theme.
 @Tag("requires-database")
 class CoreRealmTemplatesIT {
 

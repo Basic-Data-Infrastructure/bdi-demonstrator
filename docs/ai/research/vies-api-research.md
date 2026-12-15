@@ -5,11 +5,8 @@ European Commission (DG TAXUD). VIES is a *search engine, not a database*: it re
 query to the relevant member-state tax authority in real time. Companion to
 [`docs/ai/research/kvk-api-research.md`](kvk-api-research.md) (KVK = Dutch companies) and the KBO
 research (Belgian companies) — VIES is the pan-EU layer that confirms a VAT number is
-*valid for intra-Community trade*, across all member states. Same two-track method:
+*valid for intra-Community trade*, across all member states. Method:
 
-- **Track 1** — what the old Poort8 experiment
-  (`/Users/hartmut/workspaces/BDI/Poort8.Dataspace.CTN`, read-only) actually did.
-  **Historical**, concept-only, not a copy/paste source.
 - **Track 2** — what the current official VIES service (REST + legacy SOAP) says today.
   **Authoritative.**
 
@@ -25,31 +22,14 @@ mirror of it. Response shapes below were captured by calling the live REST API o
 
 ## TL;DR
 
-- **Poort8 has a real, live VIES integration** — it calls the **REST** facade, endpoint
-  `POST check-vat-number`, to confirm a VAT number is valid and (optionally) read the
-  trader name
-  ([`ViesService.cs:22,65`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs)).
-- **What Poort8 sends & keeps:** it splits an `euVatNumber` into `countryCode` (first 2
-  chars) + `vatNumber` (rest), POSTs `{countryCode, vatNumber}`, and keeps only two fields
-  from the response — `valid` → `IsValid` and `name` → `TraderName`
-  ([`ViesService.cs:62-84`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs)).
-  It models the full response (`traderName/Street/PostalCode/City/CompanyType` + fuzzy
-  `*Match` results) but discards everything except `valid` and `name`
-  ([`ViesResponse.cs`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/Models/ViesResponse.cs)).
-  Purpose: a `VatCheck` verification during org onboarding/provisioning
-  ([`OrganizationProvisioningService.cs:187`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/OrganizationProvisioning/OrganizationProvisioningService.cs),
-  [`VerificationsService.cs:141`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/Verifications/VerificationsService.cs)).
 - **Official channel today, by need:**
   - Validate ONE EU VAT number, get `valid` + (per-MS) name/address → **REST
-    `POST /rest-api/check-vat-number`** (what Poort8 uses) or **SOAP `checkVat`**.
+    `POST /rest-api/check-vat-number`** or **SOAP `checkVat`**.
   - Same, **plus** a *consultation number* to prove to a tax authority that you checked →
     supply your own requester VAT (`requesterMemberStateCode`/`requesterNumber` in REST,
     `requesterCountryCode`/`requesterVatNumber` in SOAP `checkVatApprox`).
   - Check whether a member state's database is reachable *before* querying → **REST
     `GET /rest-api/check-status`**.
-- **Auth model:** **none.** No API key, no token, no signup. The service is **free** and
-  public. Poort8 sets only a `BaseAddress` and sends no auth header
-  ([`ViesService.cs:21-22`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs)).
 - **Cost:** free. Constraint is a **fair-use policy** enforced by **IP/VAT blocking on
   abuse** (documented error codes `IP_BLOCKED`, `VAT_BLOCKED`), plus per-MS and global
   concurrency caps (`MS_MAX_CONCURRENT_REQ`, `GLOBAL_MAX_CONCURRENT_REQ`). Cache and
@@ -57,109 +37,11 @@ mirror of it. Response shapes below were captured by calling the live REST API o
   ([`checkVatService.wsdl`](vies/checkVatService.wsdl)).
 
 **Top 3 quirks:**
-1. **Errors come back as HTTP 200 with an error body, not an HTTP error status.** A bad
-   input returns `200 OK` + `{"actionSucceed":false,"errorWrappers":[{"error":"INVALID_INPUT"}]}`
-   (verified live). Poort8 branches only on `response.IsSuccessStatusCode`
-   ([`ViesService.cs:70`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs)),
-   so application-level errors slip through as a "successful" deserialize — the
-   `errorWrappers` shape is never handled. Check `valid`/`errorWrappers`, not the status.
-2. **The consultation number only appears if you send a requester VAT.** `requestIdentifier`
-   is `""` for a bare `{countryCode, vatNumber}` call and only populated (e.g.
-   `WAPIAAAAZ9Slz1Qr`) when `requesterMemberStateCode`/`requesterNumber` are supplied
-   (both verified live). Poort8 never sends them, so it can never produce the audit-proof
-   number VIES exists to give.
 3. **Name/address are per-member-state and frequently `"---"` or absent.** Several MS
    withhold name/address for data-protection reasons; the trader-match (`traderName*`)
    fields stay `NOT_PROCESSED` unless you send trader data via `checkVatApprox`. Live BE
    returns a `name`+`address` but `traderName` = `"---"`. Don't rely on VIES for
    enrichment — treat `name` as best-effort.
-
----
-
-## Track 1 — Poort8 experiment (historical)
-
-A **full VIES REST client with caching, client-side validation and (coarse) error
-mapping**, wired as a `VatCheck` onboarding verification.
-
-### Which VIES data is pulled
-
-Endpoint: `POST https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number` —
-the REST facade, one VAT number per call
-([`ViesService.cs:22,65`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs)).
-
-Request body sent: `{ countryCode, vatNumber }`, where `euVatNumber` is split into
-`countryCode = euVatNumber[..2]` and `vatNumber = euVatNumber[2..]`
-([`ViesService.cs:62-68`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs)).
-**No requester fields** are sent.
-
-Fields actually consumed into the app's `VatCheckResult`
-([`IViesService.cs:8-13`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/IViesService.cs),
-[`ViesService.cs:80-84`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs)):
-
-- `valid` → `IsValid`
-- `name` → `TraderName`
-
-The response model `ViesResponse` maps *much more* than is used — `requestDate`,
-`requestIdentifier`, `address`, `traderName`, `traderStreet`, `traderPostalCode`,
-`traderCity`, `traderCompanyType`, and five fuzzy `*Match` results with a
-`VALID/INVALID/NOT_PROCESSED` enum — but these are deserialized and then discarded
-([`ViesResponse.cs:5-31`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/Models/ViesResponse.cs)).
-Useful as a map of what `check-vat-number` returns.
-
-**Consumers:** two paths call `CheckVat`:
-- `OrganizationProvisioningService` runs it for a `VatCheck` verification during org
-  onboarding — `Approved` if `IsValid`, else `Rejected`; the trader name is stored as
-  evidence (`"Trader name from VIES: {…}"`)
-  ([`OrganizationProvisioningService.cs:186-203`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/OrganizationProvisioning/OrganizationProvisioningService.cs)).
-- `VerificationsService.CheckOrganizationVat` re-runs the same check on demand
-  ([`VerificationsService.cs:137-158`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/Verifications/VerificationsService.cs)).
-
-Note Poort8 has sibling `KvKService`, `KboService`, `GleifService` alongside VIES — VIES
-is the VAT-validity layer, the others resolve company identity in NL/BE/globally.
-
-### Which VIES product
-
-- **Product:** VIES **REST** facade, `check-vat-number`. No SOAP, no `check-status`, no
-  `checkVatApprox`.
-- **Base URL (hardcoded):** `https://ec.europa.eu/taxation_customs/vies/rest-api/`
-  ([`ViesService.cs:22`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs)),
-  path `check-vat-number`
-  ([`ViesService.cs:65`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs)).
-
-### Quirks / workarounds in Poort8's usage
-
-- **No auth** — only `BaseAddress` set, no headers, no key; matches VIES being keyless
-  ([`ViesService.cs:21-22`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs)).
-- **Named HttpClient `"Vies"`** via `IHttpClientFactory`
-  ([`ViesService.cs:21`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs));
-  registered as a singleton in
-  [`Program.cs:96`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.CoreManager/Program.cs).
-  No Polly/retry — a single `PostAsJsonAsync`, no backoff (VIES timeouts/`MS_UNAVAILABLE`
-  are not retried).
-- **Client-side validation before the call:** rejects empty/whitespace, then requires
-  `^[A-Z]{2}[A-Za-z0-9]+$` (2-letter country code + alphanumerics) or short-circuits with
-  an error and never hits the API
-  ([`ViesService.cs:31-41,87`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs)).
-  Looser than the official SOAP pattern (`[0-9A-Za-z\+\*\.]{2,12}` for the number part).
-- **HybridCache, 4-hour TTL**, keyed `Vies-VatCheck-{euVatNumber}` — dedupes calls and
-  respects fair-use
-  ([`ViesService.cs:11,45-51`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs)).
-- **Error mapping is coarse:** only `!IsSuccessStatusCode` → generic
-  `"VIES API error: {StatusCode}"`
-  ([`ViesService.cs:70-74`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/ViesService.cs)).
-  Because VIES returns application errors as **HTTP 200 + `errorWrappers`** (see quirk #1),
-  an `INVALID_INPUT`/`MS_UNAVAILABLE` deserializes into a `ViesResponse` with default
-  fields (`valid=false`) rather than surfacing the real cause.
-- **Requester fields omitted** — so `requestIdentifier` (consultation number) is always
-  empty and the `traderName*`/`*Match` fields never populate (see quirks #2, #3). Poort8
-  gets validity + a best-effort name, nothing archivable.
-- **Test approach (informative):** `ViesServiceTests` uses a fake `HttpMessageHandler`
-  with canned JSON (a valid BE `SA BRUSSELS AIRLINES NV` fixture and an invalid `"---"`
-  fixture) plus one `Skip`-gated live test against real BE VAT `BE0439291125`
-  ([`ViesServiceTests.cs:82-168`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services.Tests/ViesServiceTests.cs)).
-  Integration tests swap in a `FakeViesService` returning a fixed valid result
-  ([`FakeViesService.cs`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.API.IntegrationTests/Fakes/FakeViesService.cs)).
-- History: single squashed "Initial import" commit — no incremental intent to mine.
 
 ---
 
@@ -172,14 +54,12 @@ VIES exposes two channels for the same underlying check. Shared facts:
   intra-Community supply (Council Regulation (EC) No 904/2010, art. 31). Bulk
   extraction/retransmission is expressly forbidden by the service disclaimer
   ([`checkVatService.wsdl`](vies/checkVatService.wsdl)).
-- **Fair use:** enforced by **IP/VAT blocking on abuse** and concurrency caps — see the
-  fault codes below. No published quota; cache and throttle (Poort8 uses a 4h cache).
 - **Data caveat:** VIES is a *search engine, not a database* — it relays to national
   databases, which may be down for backups (`MS_UNAVAILABLE`) and may withhold name/address
   for data-protection reasons
   ([Your Europe — Check a VAT number](https://europa.eu/youreurope/business/taxation/vat/check-vat-number-vies/index_en.htm)).
 
-### Product A — REST facade (the one Poort8 uses)
+### Product A — REST facade
 
 Base: `https://ec.europa.eu/taxation_customs/vies/rest-api/`. JSON in/out. No OpenAPI
 published (spec paths 404). Shapes below verified by one live call each (2026-07-11).
@@ -293,9 +173,6 @@ Observed 2026-11-23, against the REST test service and in the ASR's own operator
 
 ## Quirks & gotchas (consolidated)
 
-1. **Application errors are HTTP 200.** Errors ride in `{"actionSucceed":false,
-   "errorWrappers":[{"error":"…"}]}` (REST) or a SOAP fault, not an HTTP status. Never gate
-   only on `IsSuccessStatusCode` (Poort8 does — quirk it inherits).
 2. **Consultation number requires a requester VAT.** No `requesterMemberStateCode`/
    `requesterNumber` (REST) or `requesterCountryCode`/`requesterVatNumber` (SOAP
    `checkVatApprox`) → `requestIdentifier` is empty. You need it to prove a check to a tax
@@ -303,11 +180,6 @@ Observed 2026-11-23, against the REST test service and in the ASR's own operator
 3. **Name/address are per-MS and often `"---"` or missing** (data protection / MS choice).
    `traderName*` match fields stay `NOT_PROCESSED` unless you send trader data. Don't treat
    VIES as an enrichment source; it's a *validity* oracle.
-4. **No auth, but strict fair use.** Free and keyless, yet abuse → `IP_BLOCKED`/`VAT_BLOCKED`
-   and concurrency caps. Cache aggressively (4h in Poort8), throttle, don't poll.
-5. **`MS_UNAVAILABLE` is normal.** National databases go down for backups. Call
-   `GET /check-status` first, and retry transient `SERVICE_UNAVAILABLE`/`TIMEOUT`
-   (Poort8 does neither).
 6. **No OpenAPI for REST.** The SOAP **WSDL is the authoritative contract**; REST is an
    undocumented JSON mirror whose `GET /ms/{ms}/vat/{vat}` variant even uses *different*
    field names (`isValid`, `userError`, `viesApproximate`) than `check-vat-number`.

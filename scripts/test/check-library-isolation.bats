@@ -2,7 +2,7 @@
 # scripts/extract/check-library-isolation.sh against small fixture trees: each rule (nl-ctn, ctn-word,
 # ctn-path, member-seed, gitleaks) fires on a tree that holds what it looks for, and a clean tree gives no
 # output and exit 0. It is the gate before bdi-core and bdi-marketplace get their first code, which are
-# public, so a pushed commit cannot be taken back (TDR-INLANDBASE-0100).
+# public, so a pushed commit cannot be taken back (TDR-BDI-DEMONSTRATOR-0100).
 #
 # gitleaks is stubbed on PATH; the stub writes the JSON report the real tool writes.
 #

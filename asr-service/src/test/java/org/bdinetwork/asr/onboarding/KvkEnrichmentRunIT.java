@@ -97,7 +97,7 @@ class KvkEnrichmentRunIT {
         assertThat(outcomeOf(after, "register.active")).isEqualTo(CheckOutcome.SATISFIED);
         // Intake name "Kvk Probe" vs register "Test BV Donald": a real discrepancy, surfaced FAILED, never blocking.
         assertThat(outcomeOf(after, "register.name-match")).isEqualTo(CheckOutcome.FAILED);
-        // The run derives no RSIN identifier from the register profile (TDR-INLANDBASE-0081).
+        // The run derives no RSIN identifier from the register profile (TDR-BDI-DEMONSTRATOR-0081).
         assertThat(identifierUris(requestId)).contains(new IdentifierUri(KVK, kvkNummer))
                 .noneMatch(uri -> uri.scheme().equals(RSIN));
         // The run report is on the read side, SUCCEEDED, trigger REVIEW.
@@ -105,7 +105,7 @@ class KvkEnrichmentRunIT {
         assertThat(run.status()).isEqualTo("SUCCEEDED");
         assertThat(run.trigger()).isEqualTo("REVIEW");
 
-        // Exactly one RegisterExtract evidence hangs off the KvK identifier, and it stores no RSIN (TDR-INLANDBASE-0081).
+        // Exactly one RegisterExtract evidence hangs off the KvK identifier, and it stores no RSIN (TDR-BDI-DEMONSTRATOR-0081).
         QuarkusTransaction.requiringNew().run(() -> {
             var req = repository.findById(requestId);
             var kvkId = req.legalEntityIdentifiersViaJoin().stream()

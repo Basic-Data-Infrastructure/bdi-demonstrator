@@ -7,7 +7,7 @@ import { REPO_ROOT } from './designFeedback'
 
 /**
  * Portal tests read the portal libraries only as installed packages, under `node_modules/@basic-data-infrastructure/…`. Their
- * source is not in this repository after the split (TDR-INLANDBASE-0100), and scripts/publish/consumer-build.sh hides it. That
+ * source is not in this repository after the split (TDR-BDI-DEMONSTRATOR-0100), and scripts/publish/consumer-build.sh hides it. That
  * job runs only when the publishing scripts change, so this guard keeps the rule in every portal build.
  *
  * @implNote A literal that starts with a library directory (`'bdi-core/portal-shared'`) or holds one as a path segment

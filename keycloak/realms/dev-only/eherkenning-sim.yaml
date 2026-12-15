@@ -1,5 +1,5 @@
 # Realm eherkenning-sim: simulated eHerkenning broker, dev-only.
-# keycloak-config-cli applies this file (TDR-INLANDBASE-0090). Variable values: keycloak/realms/env/<environment>.yaml and the secret store.
+# keycloak-config-cli applies this file (TDR-BDI-DEMONSTRATOR-0090). Variable values: keycloak/realms/env/<environment>.yaml and the secret store.
 ---
 realm: eherkenning-sim
 enabled: true

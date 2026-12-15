@@ -53,9 +53,9 @@ import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/// The realm structure files under `keycloak/realms/` (TDR-INLANDBASE-0090), applied by keycloak-config-cli (kcc) to a
-/// real Keycloak. The file-rule tests read only the files and the chart metadata; every other claim is about what a real
-/// Keycloak holds after a real kcc container ran, so nothing there is stubbed.
+/// The realm structure files under `keycloak/realms/` (TDR-BDI-DEMONSTRATOR-0090), applied by keycloak-config-cli (kcc)
+/// to a real Keycloak. The file-rule tests read only the files and the chart metadata; every other claim is about what a
+/// real Keycloak holds after a real kcc container ran, so nothing there is stubbed.
 ///
 /// @implNote The tests share one Keycloak and run in order: the first kcc run, its equivalence to the realms imported
 ///           from the interim JSON, the objects the test creates and the drift it introduces through the admin API
@@ -457,11 +457,11 @@ class KeycloakConfigCliRealmIT {
 
     // --- a grant the file drops ---------------------------------------------------------------------------------
 
-    /// TDR-INLANDBASE-0090 relies on kcc taking a client role off a service account once the file no longer grants it,
-    /// so that narrowing a grant in the files narrows it in Keycloak. A file can drop a grant three ways: an emptied
-    /// role list, a deleted client key, a deleted `users` entry; each is applied after a run of the real files restored
-    /// the grant. The first two revoke it; the third does not, which is why TDR-INLANDBASE-0090 forbids it. Runs on a
-    /// Keycloak of its own, over copies of the files.
+    /// TDR-BDI-DEMONSTRATOR-0090 relies on kcc taking a client role off a service account once the file no longer
+    /// grants it, so that narrowing a grant in the files narrows it in Keycloak. A file can drop a grant three ways: an
+    /// emptied role list, a deleted client key, a deleted `users` entry; each is applied after a run of the real files
+    /// restored the grant. The first two revoke it; the third does not, which is why TDR-BDI-DEMONSTRATOR-0090 forbids
+    /// it. Runs on a Keycloak of its own, over copies of the files.
     @Test
     @Order(10)
     void aSecondRun_removesAGrantTheFileNoLongerLists_butNotOneWhoseUserEntryIsGone() throws Exception {
@@ -516,7 +516,7 @@ class KeycloakConfigCliRealmIT {
                     kept.add(drop.getKey());
                 }
             }
-            // kcc acts only on the users a file names, so a deleted entry leaves its grants in place: TDR-INLANDBASE-0090 says to
+            // kcc acts only on the users a file names, so a deleted entry leaves its grants in place: TDR-BDI-DEMONSTRATOR-0090 says to
             // empty the role lists instead. Should a kcc release revoke there too, this fails and the TDR can relax.
             assertThat(kept).as("ways of dropping read-claims from %s after which Keycloak still holds it", account)
                     .containsExactly("deleted users entry");

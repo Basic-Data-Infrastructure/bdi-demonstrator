@@ -171,7 +171,7 @@
             <version>${revision}</version>
         </dependency>
         <!-- Apache POI: server-side .xlsx parsing for the spreadsheet bulk import
-             (TDR-INLANDBASE-0003). poi-ooxml pulls in poi (the core) transitively. -->
+             (TDR-BDI-DEMONSTRATOR-0003). poi-ooxml pulls in poi (the core) transitively. -->
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi-ooxml</artifactId>
@@ -634,7 +634,7 @@
                  -Prelease (COMP-623), so a plain `./mvnw verify` no longer pays for coverage
                  instrumentation/report generation or SBOM generation (~1-2 min). See the `release`
                  profile below for their full declarations, unchanged from before the move. -->
-            <!-- Build-enforced Java formatting (ADR-00018; fills the #111 / TDR-INLANDBASE-0004 format gate).
+            <!-- Build-enforced Java formatting (ADR-00018; fills the #111 / TDR-BDI-DEMONSTRATOR-0004 format gate).
                  Single source of truth: config/eclipse-formatter.xml (profile asr-style) consumed
                  identically by the build, Eclipse, IntelliJ (Adapter for Eclipse Code Formatter
                  plugin) and VS Code. The <eclipse> step is pinned (<version>) to keep the headless
@@ -880,7 +880,7 @@
             </build>
         </profile>
         <profile>
-            <!-- ON-DEMAND keycloak-config-cli spike (TDR-INLANDBASE-0090): run ONLY KeycloakConfigCliSpikeIT, which
+            <!-- ON-DEMAND keycloak-config-cli spike (TDR-BDI-DEMONSTRATOR-0090): run ONLY KeycloakConfigCliSpikeIT, which
                  needs Docker and the network for the kcc image. Re-opens database-integration-tests by id,
                  selects the keycloak-config-cli-spike tag and clears the base exclusion of that same tag
                  (combine.self="override": an empty child would otherwise keep the parent's value), and

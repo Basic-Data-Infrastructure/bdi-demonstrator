@@ -17,12 +17,6 @@
 .claude/skills/onboard-offline-consumer/SKILL.md -> docs/consumer-probe.md  # Class B: proposed but never written; tracked in COMP-1008
 .claude/workflows/AfkBuild.js -> docs/afkbuild-ledger.md  # Class B: proposed ledger doc in upstream AfkBuild harness; not committed in this repository
 .claude/workflows/AfkBuild.js -> docs/verification-ladder-proposal.md  # Class B: the proposal document was never committed; the harness text is kept as written
-asr-service/docs/CTN-M2M-API-extraction.md -> docs/ctn/README.md  # Class C: a path in another repository (Poort8 CTN / ctn-asr-demo), quoted deliberately; not resolvable here by design
-asr-service/docs/CTN-M2M-API-extraction.md -> docs/ctn/requesting-api-access.md  # Class C: a path in another repository (Poort8 CTN / ctn-asr-demo), quoted deliberately; not resolvable here by design
-asr-service/docs/CTN-M2M-API-extraction.md -> docs/ctn/validating-api-tokens.md  # Class C: a path in another repository (Poort8 CTN / ctn-asr-demo), quoted deliberately; not resolvable here by design
-asr-service/docs/CTN-M2M-API-extraction.md -> docs/ctn/validations.md  # Class C: a path in another repository (Poort8 CTN / ctn-asr-demo), quoted deliberately; not resolvable here by design
-asr-service/docs/CTN-M2M-API-extraction.md -> docs/noodlebar/README.md  # Class C: a path in another repository (Poort8 CTN / ctn-asr-demo), quoted deliberately; not resolvable here by design
-asr-service/docs/M2M-API-comparison.md -> docs/KEYCLOAK_M2M_AUTHENTICATION.md  # Class C: a path in another repository (Poort8 CTN / ctn-asr-demo), quoted deliberately; not resolvable here by design
 docs/ai/research/bff-token-rescoping-organization-scope-2026-08-03.md -> docs/documentation/server_admin/topics/clients/con-client-scopes.adoc  # Class D: an upstream Keycloak documentation path (keycloak/keycloak repo); indistinguishable from a genuine internal miss by path shape, so excluded explicitly
 docs/ai/research/bff-token-rescoping-organization-scope-2026-08-03.md -> docs/guides/securing-apps/token-exchange.adoc  # Class D: an upstream Keycloak documentation path (keycloak/keycloak repo); indistinguishable from a genuine internal miss by path shape, so excluded explicitly
 docs/ai/research/javadoc-quality-2026-07-29.md -> docs/arc42/05-building-blocks/enrichment-run.md  # Class B: a dated research snapshot proposing a building-block page that was never written

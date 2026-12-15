@@ -8,11 +8,6 @@ specifically: are denomination type codes/languages and the registration end dat
 
 Two sources, cross-checked:
 
-1. **Historical wrapper client** — the old Poort8 experiment's C# models
-   (`Poort8.Dataspace.CTN/Poort8.Dataspace.Services/Models/Kbo*.cs`, read-only sibling repo), which called this exact
-   product (`api.kbodata.app` v2) and deserialise its JSON verbatim via `JsonPropertyName` attributes. Concrete,
-   field-accurate, but **historical** (whatever version of v2 that code targeted) and only maps the three fields
-   Poort8 needed (`active`, official name, address) — no `dateEnd` field is modelled there at all.
 2. **Live docs** (`kruispuntdatabank.be/documentatie/v2`), fetched 2026-07-14 via an AI web-fetch summarisation tool
    (not a raw curl of the OpenAPI/JSON schema itself) — treat as **moderate-confidence**, not a verbatim schema dump.
    The skip-gated `KbodataLiveSmokeIT` is the real verification net: a human with sandbox access must confirm the wire
@@ -39,9 +34,6 @@ Two sources, cross-checked:
 - The reply shapes recorded from production are the fixtures of `KbodataCbeClientTest`; the sandbox shape (no envelope,
   names and address embedded) is no longer read. Legal form maps from `JuridicalForm.description.nl`, falling back to
   `en`, `fr`, `de`.
-- Enterprise number in the path: **bare digits, dots stripped** (Poort8: `kboNumber.Replace(".", "")`) — same wire
-  form [`CbeSoapClient`](../../../asr-service/src/main/java/nl/ctn/asr/onboarding/be/kbo/CbeSoapClient.java) uses for
-  the SOAP `EnterpriseNumber` element, so `KbodataCbeClient` reuses the identical `[0-9]{10}` bare-number contract.
 - 404 for a non-existent enterprise number (live docs: `"The enterprise item specified could not be found"`, code
   `-2`) — mapped to `IllegalStateException` via the generic non-2xx handling in `KbodataCbeClient#readEnterprise`.
 - Error body shape (both sources agree): `{"error": "<description>", "type": "<exception type>", "code": <int>}` —
@@ -78,11 +70,6 @@ registration is open-ended — the direct counterpart of the SOAP reply's `Perio
 entities per the cookbook). **No architectural degradation is needed**: `KbodataCbeClient` maps `dateEnd` to
 `EnterpriseSnapshot.cessationDate()` exactly like `CbeSoapClient` maps `Period/End`.
 
-This is notable because the *historical* Poort8 model (source 1) does **not** carry a `dateEnd` field at all on its
-`KboEnterprise` record — either that C# code simply didn't bother modelling it (Poort8 only needed the active flag),
-or the wrapper added the field to its schema after Poort8's integration was written. Either explanation is consistent
-with "the field exists today"; there is no evidence the field was ever *removed*.
-
 **Defensive convention** (documented in [TDR-MARKETPLACE-0009 Amendment 1](../../../bdi-marketplace/docs/arc42/09-decisions/tdr/TDR-MARKETPLACE-0009-cbe-public-search-soap-channel.md)):
 because this finding rests on a moderate-confidence source (an AI-summarised doc fetch, not a verbatim JSON schema or
 a live sandbox call), `KbodataCbeClient` treats a present-but-unparseable `dateEnd` as a WARN-logged degrade to `null`
@@ -91,12 +78,6 @@ loud log line and one missing register fact, never a crashed Enrichment Run and 
 skip-gated `KbodataLiveSmokeIT` is what actually closes this loop against the real sandbox.
 
 ## Address shape
-
-Both sources agree the address is multilingual (`nl`/`fr` renderings of `street` and `city`) plus `addressNumber`,
-`zipcode`, `countryCode`. `KbodataCbeClient` prefers the Dutch rendering, falling back to French — mirroring the
-documented Poort8 quirk ("prefers `social` denomination, reads NL address only") and the SOAP channel's own `nl`
-`RequestContext/Language` choice, so a Walloon-only entity degrades to its French rendering rather than a blank
-address, and the two channels' address-line convention stays consistent.
 
 ## Auth
 

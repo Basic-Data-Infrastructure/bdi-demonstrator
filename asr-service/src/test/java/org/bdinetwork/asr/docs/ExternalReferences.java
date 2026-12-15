@@ -5,23 +5,23 @@ import java.util.Set;
 
 import org.bdinetwork.asr.docs.DocReferenceScanner.Finding;
 
-/// Recognises a finding that reports a reference into BDI Core, BDI Marketplace or Inlandbase ASR, which live in their
-/// own repositories at a version this one does not pin. The doc-link check leaves such references unchecked: here they
-/// could only pass by the accident of a sibling checkout.
+/// Recognises a finding that reports a reference into BDI Core or BDI Marketplace, which live in their own repositories
+/// at a version this one does not pin. The doc-link check leaves such references unchecked: here they could only pass by
+/// the accident of a sibling checkout.
 ///
-/// External are a `TDR-CORE-`, `TDR-MARKETPLACE-` or `TDR-INLANDBASE-` citation, an `ADR-` citation no decision file
-/// here carries (this repository keeps no ADRs, and ADR numbers are unique across repositories), and a path that lands
-/// under `bdi-core/`, `bdi-marketplace/` or `inlandbase/`.
+/// External are a `TDR-CORE-` or `TDR-MARKETPLACE-` citation, an `ADR-` citation no decision file here carries (this
+/// repository keeps no ADRs, and ADR numbers are unique across repositories), and a path that lands under `bdi-core/` or
+/// `bdi-marketplace/`. The demonstrator's own `TDR-BDI-DEMONSTRATOR-` records live here and are checked.
 ///
 /// @implNote The price is that a mistyped ADR number or Core path is no longer caught here; checking against a pinned
 ///           Core release would catch it.
 final class ExternalReferences {
 
     /// The top-level directories of the former monorepo whose content lives in repositories of their own.
-    private static final Set<String> REPOSITORIES = Set.of("bdi-core", "bdi-marketplace", "inlandbase");
+    private static final Set<String> REPOSITORIES = Set.of("bdi-core", "bdi-marketplace");
 
     /// The decision series only those repositories keep.
-    private static final Set<String> SERIES = Set.of("TDR-CORE", "TDR-MARKETPLACE", "TDR-INLANDBASE");
+    private static final Set<String> SERIES = Set.of("TDR-CORE", "TDR-MARKETPLACE");
 
     private final Path repositoryRoot;
 

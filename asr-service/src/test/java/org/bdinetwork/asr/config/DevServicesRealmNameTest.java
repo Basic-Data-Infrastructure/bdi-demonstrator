@@ -61,7 +61,7 @@ class DevServicesRealmNameTest {
 
     @EnabledIf("org.bdinetwork.asr.testsupport.DeploymentTree#present")
     @ParameterizedTest
-    @ValueSource(strings = { "asr-service/README.md", "inlandbase/docs/arc42/07-deployment/dev-demo-walkthrough.md" })
+    @ValueSource(strings = { "asr-service/README.md", "docs/arc42/07-deployment/dev-demo-walkthrough.md" })
     @DisplayName("the dev docs state the start order rule")
     void devDocs_stateTheStartOrderRule(String repositoryPath) throws IOException {
         // Repository-root paths, so DocReferenceLinkTest checks the walkthrough reference instead of misreading it.

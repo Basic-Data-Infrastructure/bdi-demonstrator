@@ -1113,10 +1113,10 @@ key() { echo "$K-$1"; }
 # on a line of its own starting "generate-sbom.sh env". The renderer writes its --output. The real
 # sbom-version.sh is copied in, since it is what decides whether the checkout is a release.
 fake_sbom_scripts() {
-  mkdir -p "$D/scripts" "$D/inlandbase/docs/arc42/07-deployment"
+  mkdir -p "$D/scripts" "$D/docs/arc42/07-deployment"
   # The catalog's name in a variable: the fixture copy is no document reference, and the doc-link check reads one.
   local catalog=asr-deployable-components-and-sbom.md
-  echo "# catalog" >"$D/inlandbase/docs/arc42/07-deployment/$catalog"
+  echo "# catalog" >"$D/docs/arc42/07-deployment/$catalog"
   # As in the repository, dist/ is build output and does not make the checkout dirty.
   echo "dist/" >>"$D/.gitignore"
   cat >"$D/scripts/generate-sbom.sh" <<'FAKE'
@@ -1653,12 +1653,12 @@ manifest.json"
 
 @test "deploy --version: a catalog that cannot be copied to render from still ends with the ACR tags and the report" {
   fake_versioned_repo
-  git -C "$D" rm -q inlandbase/docs/arc42/07-deployment/asr-deployable-components-and-sbom.md
+  git -C "$D" rm -q docs/arc42/07-deployment/asr-deployable-components-and-sbom.md
   git -C "$D" -c core.hooksPath=/dev/null commit -q -m "chore: no catalog"
   git -C "$D" push -q origin main
   versioned_deploy --version 0.9.0 --notes-since "$NOTES_BASE"
   [ "$status" -eq 0 ]
-  [[ "$output" == *"no copy of inlandbase/docs/arc42/07-deployment/asr-deployable-components-and-sbom.md could be made to render from"* ]]
+  [[ "$output" == *"no copy of docs/arc42/07-deployment/asr-deployable-components-and-sbom.md could be made to render from"* ]]
   [[ "$output" == *"Attestation PDF:         NOT rendered"* ]]
   [ "$(grep -c '^az acr import ' "$STUB_LOG")" -eq 4 ]
   [[ "$output" == *"bdi/keycloak:0.9.0 tagged"* ]]

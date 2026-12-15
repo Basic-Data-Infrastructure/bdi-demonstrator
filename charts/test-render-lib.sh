@@ -196,7 +196,7 @@ check_semver_cmp() {
 
 # RANGE_FORM matches a requires.keycloak range, '>=X.Y.Z[-pre] <N[.M[.P[-pre]]]': BASH_REMATCH[1]
 # is its lower bound and BASH_REMATCH[3] its upper bound. The upper bound may be a bare major, as
-# TDR-INLANDBASE-0087 writes it ('<N').
+# TDR-BDI-DEMONSTRATOR-0087 writes it ('<N').
 RANGE_FORM='^>=([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?) <([0-9]+(\.[0-9]+(\.[0-9]+(-[0-9A-Za-z.-]+)?)?)?)$'
 
 # semver_satisfies <version> <range>: succeeds when range has RANGE_FORM and version is at or

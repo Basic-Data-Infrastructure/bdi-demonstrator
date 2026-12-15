@@ -17,7 +17,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
 
 /// keycloak-config-cli (kcc) as a one-shot container against a Keycloak container on the same Testcontainers network,
-/// and the environment file that feeds its `$(env:NAME)` variables (TDR-INLANDBASE-0090).
+/// and the environment file that feeds its `$(env:NAME)` variables (TDR-BDI-DEMONSTRATOR-0090).
 ///
 /// @apiNote [#IMAGE] is the one place the kcc build is pinned in this repository's tests.
 /// @implNote kcc is configured only through its environment. The wrapper `sh -c 'java -jar …; echo KCC_EXIT=$?'` keeps

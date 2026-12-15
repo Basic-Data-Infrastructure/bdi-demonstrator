@@ -10,7 +10,7 @@
 ## Guidelines & Best Practices
 - **Glossary & naming**: the authority for naming and concepts is [`bdi-core/docs/arc42/12-glossary/bdi-and-ctn-glossary.md`](bdi-core/docs/arc42/12-glossary/bdi-and-ctn-glossary.md) (see [ADR-00004](bdi-core/docs/arc42/09-decisions/00004-naming-follows-glossary.md)). For day-to-day AI work, use the condensed [`bdi-core/docs/arc42/12-glossary/GLOSSARY.md`](bdi-core/docs/arc42/12-glossary/GLOSSARY.md); consult the arc42 sources on conflict or doubt.
 - **ADRs**: Record architecturally significant decisions in the accountable owner's `09-decisions/` tree using the shared [`ADR-TEMPLATE.md`](bdi-core/docs/arc42/09-decisions/ADR-TEMPLATE.md). The repository-wide index is [`docs/arc42/09-decisions/README.md`](docs/arc42/09-decisions/README.md).
-- **TDRs**: Store technical decisions in the owner's `09-decisions/tdr/` tree using the shared [`TDR-TEMPLATE.md`](bdi-core/docs/arc42/09-decisions/tdr/TDR-TEMPLATE.md). New TDRs use `TDR-CORE-NNNN`, `TDR-MARKETPLACE-NNNN`, or `TDR-INLANDBASE-NNNN`; the global index is [`docs/ai/adrs/README.md`](docs/ai/adrs/README.md).
+- **TDRs**: Store technical decisions in the owner's `09-decisions/tdr/` tree using the shared [`TDR-TEMPLATE.md`](bdi-core/docs/arc42/09-decisions/tdr/TDR-TEMPLATE.md). New TDRs use `TDR-CORE-NNNN`, `TDR-MARKETPLACE-NNNN`, or `TDR-BDI-DEMONSTRATOR-NNNN`; the global index is [`docs/ai/adrs/README.md`](docs/ai/adrs/README.md).
 - **Language**: English first for code and documentation.
 - **PR stacks**: a stack whose hops catch up via merges must keep it that way — never GitHub's "Rebase stack" button, never a squash-merge of a stack member; both destroy recorded conflict resolutions or force a cascading rebase on every hop above. See [`bdi-core/docs/agents/pr-stacks.md`](bdi-core/docs/agents/pr-stacks.md).
 - **AI Specifics**:
@@ -35,9 +35,9 @@ Repo-specific doc targets for the doc-producing skills (owner-specific arc42 lay
 
 ### Domain docs
 
-This is a layered repository with owner-specific documentation homes: [`bdi-core/docs/arc42/`](bdi-core/docs/arc42/README.md), [`bdi-marketplace/docs/arc42/`](bdi-marketplace/docs/arc42/README.md), and [`inlandbase/docs/arc42/`](inlandbase/docs/arc42/README.md). The root [`docs/arc42/README.md`](docs/arc42/README.md) is the repository-wide navigation index. See [`bdi-core/docs/agents/domain.md`](bdi-core/docs/agents/domain.md).
+This is a layered repository with owner-specific documentation homes: [`bdi-core/docs/arc42/`](bdi-core/docs/arc42/README.md), [`bdi-marketplace/docs/arc42/`](bdi-marketplace/docs/arc42/README.md), and this repository's own [`docs/arc42/`](docs/arc42/README.md) for the BDI Demonstrator Association. The root [`docs/arc42/README.md`](docs/arc42/README.md) is the repository-wide navigation index. See [`bdi-core/docs/agents/domain.md`](bdi-core/docs/agents/domain.md).
 
-Infrastructure documentation and decisions are Inlandbase-owned: its glossary and TDRs live in [`inlandbase/docs/arc42/`](inlandbase/docs/arc42/README.md). Both [`infrastructure/`](infrastructure/CLAUDE.md) and [`infrastructure-ilb/`](infrastructure-ilb/CLAUDE.md) follow that shared owner home; neither subtree maintains a separate decision series.
+The demonstrator's own documentation and decisions (deployment, infrastructure, personae and its `TDR-BDI-DEMONSTRATOR-NNNN` records) live in [`docs/arc42/`](docs/arc42/README.md); its TDRs sit in [`docs/arc42/09-decisions/tdr/`](docs/arc42/09-decisions/tdr/).
 
 ### Issue tracker
 
@@ -78,7 +78,7 @@ Handing built work to the test engineer — the test Subtask, the `Blocks` links
 **Tier 3 (`test-automation/`) is ours to fix and extend, under rules** ([TDR-CORE-0073](bdi-core/docs/arc42/09-decisions/tdr/TDR-CORE-0073-agents-fix-and-extend-test-automation-on-a-merged-test-branch.md), milestone 1.0, reviewed at 1.1). Fix the drift your change causes and extend existing tests; never delete, skip, `.fixme` or weaken a test, and never loosen a timeout or retry (the pre-commit hook catches an added `.skip`/`.fixme`/`.only` and a raised timeout; the rest is review's). A brand-new test starts from the test engineer's sketch. Every such change goes on `test/COMP-<n>-<slug>` (same ticket as your branch) and is merged back with `--no-ff` and a `Test-Branch:` trailer, without waiting for review, so she can find it later.
 
 ## Build & Test Commands
-Standard Quarkus + Maven workflow (see [deployment procedures](inlandbase/docs/arc42/07-deployment/asr-deployment-procedures.md) for details):
+Standard Quarkus + Maven workflow (see [deployment procedures](docs/arc42/07-deployment/asr-deployment-procedures.md) for details):
 The repository-root `./mvnw` pins Maven; the `mvnw` in each module delegates to it. Run the commands below from `asr-service/`; at the root, `./mvnw verify` builds every module and `-Drevision=x.y.z` versions them all.
 - Run locally: `./mvnw quarkus:dev`
 - Test: `./mvnw test`

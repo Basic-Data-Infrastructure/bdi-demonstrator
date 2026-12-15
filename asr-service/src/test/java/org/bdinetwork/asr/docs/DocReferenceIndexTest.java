@@ -66,7 +66,7 @@ class DocReferenceIndexTest {
     void tdrCitation_fromInfrastructure_resolvesInTheInfrastructureTree() {
         write("infrastructure/docs/tdr/0014-tls-letsencrypt-dns01-wildcard.md");
 
-        assertThat(resolve("TDR", 14, "inlandbase/docs/arc42/12-glossary/infrastructure-glossary.md").outcome())
+        assertThat(resolve("TDR", 14, "infrastructure/docs/README.md").outcome())
                 .as("infrastructure/docs/tdr/00NN-*.md is a TDR tree even though its filenames carry no series prefix")
                 .isEqualTo(DecisionOutcome.RESOLVED);
     }
@@ -75,7 +75,7 @@ class DocReferenceIndexTest {
     @DisplayName("an owner-prefixed TDR citation resolves only within that owner's namespace")
     void ownerPrefixedTdrCitation_resolvesAmongEqualNumbers() {
         Path core = write("bdi-core/docs/arc42/09-decisions/tdr/TDR-CORE-0001-record.md");
-        write("inlandbase/docs/arc42/09-decisions/tdr/TDR-INLANDBASE-0001-record.md");
+        write("docs/arc42/09-decisions/tdr/TDR-BDI-DEMONSTRATOR-0001-record.md");
 
         assertThat(resolve("TDR-CORE", 1, "AGENTS.md").candidates())
                 .as("an explicit owner prefix distinguishes equal TDR suffixes across owner trees")

@@ -7,7 +7,7 @@
 #     <revision> property flattening leaves), and a parent in org.bdinetwork
 #     is staged next to it (a consumer could not resolve a parent that was never published);
 #   - every jar-packaged artifact has its JAR, and the JAR holds META-INF/jandex.idx, without which
-#     Quarkus cannot discover its beans from an external JAR (TDR-INLANDBASE-0100 §5).
+#     Quarkus cannot discover its beans from an external JAR (TDR-BDI-DEMONSTRATOR-0100 §5).
 #
 # Usage: scripts/publish/check-maven-staging.sh <staging-dir> <version>
 # Prints one "path: finding" line per finding and exits 1; prints "OK: ..." and exits 0 when clean;

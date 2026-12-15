@@ -103,7 +103,7 @@ tag() { # name
 
 @test "the tracked catalog can be marked as a draft" {
   cd "$REPO_ROOT"
-  run sbom_render_copy inlandbase/docs/arc42/07-deployment/asr-deployable-components-and-sbom.md \
+  run sbom_render_copy docs/arc42/07-deployment/asr-deployable-components-and-sbom.md \
     "$BATS_TEST_TMPDIR/out.md" "1.2.3+1" draft
   [ "$status" -eq 0 ]
   [ "$(sed -n 2p "$BATS_TEST_TMPDIR/out.md")" = "class: draft" ]
@@ -155,9 +155,9 @@ tag() { # name
 # A fixture checkout holding the render script, its library and the tracked catalog, with npx stubbed
 # so that "rendering" copies the markdown Marp would receive to the -o path.
 render_fixture() {
-  mkdir -p "$W/scripts" "$W/inlandbase/docs/arc42/07-deployment" "$BATS_TEST_TMPDIR/stubs"
+  mkdir -p "$W/scripts" "$W/docs/arc42/07-deployment" "$BATS_TEST_TMPDIR/stubs"
   cp "$REPO_ROOT/scripts/render-deployable-doc.sh" "$REPO_ROOT/scripts/sbom-version.sh" "$W/scripts/"
-  (cd "$REPO_ROOT" && cp inlandbase/docs/arc42/07-deployment/asr-deployable-components-and-sbom.md "$W/inlandbase/docs/arc42/07-deployment/")
+  (cd "$REPO_ROOT" && cp docs/arc42/07-deployment/asr-deployable-components-and-sbom.md "$W/docs/arc42/07-deployment/")
   cat >"$BATS_TEST_TMPDIR/stubs/npx" <<'STUB'
 #!/usr/bin/env bash
 src="" out=""
@@ -272,7 +272,7 @@ STUB
 }
 
 # The catalog, relative to a checkout root.
-CATALOG=inlandbase/docs/arc42/07-deployment/asr-deployable-components-and-sbom.md
+CATALOG=docs/arc42/07-deployment/asr-deployable-components-and-sbom.md
 
 # A manifest for the fixture catalog listing every component except the ones named, each with a
 # distinct checksum (64 copies of its position) and size, and no vulnerability scans.

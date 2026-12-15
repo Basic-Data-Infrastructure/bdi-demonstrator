@@ -27,7 +27,7 @@ import org.bdinetwork.marketplace.asr.checks.TermsSignedCheck;
 
 /// The [OnboardingEvaluator] for Belgian intake, holding an ordered list of `(check, submitObs, acceptObs)`
 /// requirements over the reusable checks. Belgium adds no country-local check. It composes no KBO/BCE verification
-/// check: the `valid-registered-company` judgement covers the KBO number (TDR-INLANDBASE-0064). It assigns
+/// check: the `valid-registered-company` judgement covers the KBO number (TDR-BDI-DEMONSTRATOR-0064). It assigns
 /// `identifier.euid.verified` and `identifier.lei.verified` at [Severity#ADVISORY] on both axes, so an unverified
 /// derived identifier is shown to the admin and blocks nothing. Belgium raises [#approvalOverrideCeiling()] to
 /// [Severity#BLOCKS] (ADR-00024's own precedent, already applied to NL), so a `BLOCKS`-tier `acceptObs` block such as

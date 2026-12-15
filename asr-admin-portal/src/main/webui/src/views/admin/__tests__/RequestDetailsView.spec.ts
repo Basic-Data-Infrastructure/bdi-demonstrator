@@ -2272,7 +2272,7 @@ describe('RequestDetailsView — activity feed reads recorded events', () => {
       }
     })
 
-    it('deduplicates documents when multiple identifiers share the same evidence ID (TDR-INLANDBASE-0075)', async () => {
+    it('deduplicates documents when multiple identifiers share the same evidence ID (TDR-BDI-DEMONSTRATOR-0075)', async () => {
       const sharedEvidenceId = 'eeee9999-0000-0000-0000-000000000001'
       const detailRequest: AdminOnboardingRequest = {
         id: UNDER_REVIEW,

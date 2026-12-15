@@ -8,7 +8,7 @@ user-invocable: true
 
 Authors and maintains **living as-built (IST)** architecture docs — what the code
 actually implements *now* — as the developer-facing companion to the aspirational
-(SOLL) [`building-blocks.md`](../../../inlandbase/docs/arc42/05-building-blocks/building-blocks.md).
+(SOLL) building-block view (CNCL-BDI Inlandbase `05-building-blocks/building-blocks.md`, not carried over).
 The worked exemplar is
 [`bdi-spi-seam-architecture.md`](../../../bdi-core/docs/arc42/05-building-blocks/bdi-spi-seam-architecture.md)
 (SPIs & seams) — copy its shape for any new subsystem doc.
@@ -70,9 +70,9 @@ spine and the living-document machinery below.
 
 ## Generated: the as-built data-model ERD
 
-[`asr-data-model-erd-as-built.md`](../../../inlandbase/docs/arc42/05-building-blocks/asr-data-model-erd-as-built.md)
+[`asr-data-model-erd-as-built.md`](../../../docs/arc42/05-building-blocks/asr-data-model-erd-as-built.md)
 and its interactive
-[`.html`](../../../inlandbase/docs/arc42/05-building-blocks/asr-data-model-erd-as-built.html)
+[`.html`](../../../docs/arc42/05-building-blocks/asr-data-model-erd-as-built.html)
 are **generated, never edited** — derived from the schema Liquibase builds, not
 from reading code. Every refresh of this skill also runs the freshness check:
 

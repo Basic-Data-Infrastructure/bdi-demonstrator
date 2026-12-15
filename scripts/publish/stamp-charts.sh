@@ -3,7 +3,7 @@
 # checks and packages them, in place: run it in the workflow's own checkout, never on a working
 # copy you mean to commit.
 #
-# Every artifact of one publish run carries the same version (TDR-INLANDBASE-0087's lockstep amendment), so:
+# Every artifact of one publish run carries the same version (TDR-BDI-DEMONSTRATOR-0087's lockstep amendment), so:
 #   - every chart's top-level `version` becomes the published version;
 #   - its top-level `appVersion` too, but only for a chart named with --app-version-of: a chart that
 #     deploys the application being published (bdi-asr). bdi-keycloak's appVersion stays upstream

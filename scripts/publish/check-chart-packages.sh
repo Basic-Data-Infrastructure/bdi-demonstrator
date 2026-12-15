@@ -5,7 +5,7 @@
 #     (CTN's private registry, which no other association can pull from);
 #   - a chart named with --needs-images names no default image, so `helm template` of its package
 #     with no values must fail, naming the value to set (images.<key> or imageTag). bdi-asr until
-#     neutral images of the backend and portals are published (TDR-INLANDBASE-0100 §6).
+#     neutral images of the backend and portals are published (TDR-BDI-DEMONSTRATOR-0100 §6).
 #
 # Usage: scripts/publish/check-chart-packages.sh [--needs-images <chart>]... <package-dir>
 # Prints one "<chart>: finding" line per finding and exits 1; prints "OK: ..." and exits 0 when

@@ -38,8 +38,9 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/// Spike for TDR-INLANDBASE-0090: can keycloak-config-cli (kcc) own Keycloak realm structure? One test per question the
-/// TDR asks. Every claim is about what a real Keycloak does under a real kcc container, so nothing here is stubbed.
+/// Spike for TDR-BDI-DEMONSTRATOR-0090: can keycloak-config-cli (kcc) own Keycloak realm structure? One test per
+/// question the TDR asks. Every claim is about what a real Keycloak does under a real kcc container, so nothing here is
+/// stubbed.
 ///
 /// @implNote Keycloak runs as a container of its own, from the image `application.properties` pins for dev. kcc runs as
 ///           a one-shot container from the upstream image, configured only through its environment. Each test uses a

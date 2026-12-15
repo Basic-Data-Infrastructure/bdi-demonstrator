@@ -3,11 +3,11 @@
 Branch `feat/COMP-216-cluster-recreation`, three commits off `origin/main` (`c2fdbb53`).
 Every privileged step is Hartmut's; nothing below has been applied.
 
-**Scope changed during preparation.** The TDR-INLANDBASE-0003 network posture (kube-proxy replacement,
+**Scope changed during preparation.** The TDR-BDI-DEMONSTRATOR-0003 network posture (kube-proxy replacement,
 Gateway API) is **blocked on a subscription-scope Azure preview-feature registration we do not
 hold** — split out as **COMP-357**, admin request **#10**. COMP-216 now delivers: the
 service-CIDR fix, Workload Identity (COMP-226 + COMP-348), WireGuard, the preview restore, the
-TDR-CORE-0012 DR proof, and COMP-350. See TDR-INLANDBASE-0003's 2026-07-29 addendum for the evidence.
+TDR-CORE-0012 DR proof, and COMP-350. See TDR-BDI-DEMONSTRATOR-0003's 2026-07-29 addendum for the evidence.
 
 ## Why three commits and not one
 

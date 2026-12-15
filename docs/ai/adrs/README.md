@@ -13,7 +13,7 @@ TDRs capture builder-owned technical decisions. Canonical records live under the
 |---|---|---|
 | BDI Core | [Core arc42 index](../../../bdi-core/docs/arc42/README.md) | `TDR-CORE-NNNN` |
 | BDI Marketplace | [Marketplace arc42 index](../../../bdi-marketplace/docs/arc42/README.md) | `TDR-MARKETPLACE-NNNN` |
-| Inlandbase | [Inlandbase arc42 index](../../../inlandbase/docs/arc42/README.md) | `TDR-INLANDBASE-NNNN` |
+| BDI Demonstrator | [Demonstrator arc42 index](../../arc42/README.md) | `TDR-BDI-DEMONSTRATOR-NNNN` |
 
 Each owner's `09-decisions/tdr/` directory contains its canonical TDRs and the shared template is [here](../../../bdi-core/docs/arc42/09-decisions/tdr/TDR-TEMPLATE.md). The [ADR index](../../../docs/arc42/09-decisions/README.md) lists architecture-tier records across all owners.
 
@@ -27,7 +27,7 @@ The release policy, candidates `x.y.z-rc.n` on every merge and a public version 
 
 ## Identifier conventions
 
-- Every TDR, including migrated historical records, uses its owner's prefix and one four-digit sequence across all directories belonging to that owner. Infrastructure decisions use Inlandbase's sequence.
+- Every TDR, including migrated historical records, uses its owner's prefix and one four-digit sequence across all directories belonging to that owner. Infrastructure decisions use the demonstrator's sequence.
 - Existing numeric suffixes are preserved when adding the owner prefix; none of the legacy identifiers remain bare. When duplicate suffixes shared one owner during migration, the original root series retained the suffix and the other records received the next free number.
 - Before allocating a new number, check all remote branches. Cross-layer decisions are assigned to one accountable owner; there is no shared fourth namespace.
 - A superseded TDR retains its file and uses `Superseded by TDR-OWNER-NNNN` in its status.

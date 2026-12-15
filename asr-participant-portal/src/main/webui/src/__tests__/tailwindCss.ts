@@ -16,7 +16,7 @@ export const SRC = resolve(process.cwd(), 'src')
 export const SHARED_SRC = resolve(process.cwd(), 'node_modules/@basic-data-infrastructure/core-ui/src')
 /**
  * Reusable portal package sources, read from their installed packages for cross-portal token coverage. The library
- * source is not in this repository after the split (TDR-INLANDBASE-0100). admin-portal is a dev dependency for that reason only.
+ * source is not in this repository after the split (TDR-BDI-DEMONSTRATOR-0100). admin-portal is a dev dependency for that reason only.
  */
 export const PARTICIPANT_PORTAL_SRC = resolve(process.cwd(), 'node_modules/@basic-data-infrastructure/participant-portal/src')
 export const ADMIN_PORTAL_SRC = resolve(process.cwd(), 'node_modules/@basic-data-infrastructure/admin-portal/src')

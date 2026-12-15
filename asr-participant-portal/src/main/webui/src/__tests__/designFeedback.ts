@@ -21,7 +21,7 @@ export const WEBUI = resolve(process.cwd())
 export const REPO_ROOT = resolve(process.cwd(), '../../../..')
 /**
  * The portal libraries as installed in this portal, where admin-portal is a dev dependency for this reason. Their
- * source is not in this repository after the split (TDR-INLANDBASE-0100).
+ * source is not in this repository after the split (TDR-BDI-DEMONSTRATOR-0100).
  */
 const INSTALLED = 'asr-participant-portal/src/main/webui/node_modules/@basic-data-infrastructure'
 /** The shared tree a `src/…` path resolves into when this portal does not hold it (ADR-00033). */

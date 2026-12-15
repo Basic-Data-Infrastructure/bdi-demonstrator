@@ -1,6 +1,6 @@
 # Realm asr-admin: structure only; the only users are the service accounts of clients defined here,
 # kept for their role grants.
-# keycloak-config-cli applies this file (TDR-INLANDBASE-0090). Variable values: keycloak/realms/env/<environment>.yaml and the secret store.
+# keycloak-config-cli applies this file (TDR-BDI-DEMONSTRATOR-0090). Variable values: keycloak/realms/env/<environment>.yaml and the secret store.
 ---
 realm: asr-admin
 displayName: ASR administration

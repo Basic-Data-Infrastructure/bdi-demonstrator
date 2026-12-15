@@ -77,7 +77,7 @@ The browser e2e uses **Playwright + Chromium**
 Chromium is installed automatically on the first Docker-host run. The test boots
 its own DevServices Keycloak and the packaged `asr-participant-portal` BFF on dedicated
 ports, so it does not conflict with a developer's running `quarkus:dev`. See
-[Inlandbase dev-mode demo walkthrough](../inlandbase/docs/arc42/07-deployment/dev-demo-walkthrough.md#run-the-e2e-suite-real-browser).
+[dev-mode demo walkthrough](../docs/arc42/07-deployment/dev-demo-walkthrough.md#run-the-e2e-suite-real-browser).
 
 ## Packaging and running the application
 

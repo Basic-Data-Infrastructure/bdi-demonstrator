@@ -158,7 +158,7 @@ describe('the doc-comment budget analyser', () => {
   it('reads an all-caps identifier, an initialism and a code span as names, not shouting', () => {
     const source = docComment(
       [
-        'The CSS the SPA compiles for `LEGITIMATE_CANDIDATES`, per TDR-CORE-0048 and TDR-INLANDBASE-0008.',
+        'The CSS the SPA compiles for `LEGITIMATE_CANDIDATES`, per TDR-CORE-0048 and TDR-BDI-DEMONSTRATOR-0008.',
         'Its `main.css` source is read afresh, e.g. after a token changes.',
       ],
       'export const COMPILED = 1',

@@ -58,7 +58,7 @@ contract, so contract drift is a compile error rather than runtime breakage.
   spec; `openapi/demonstrator-openapi.json` beside this portal's webui (and the admin portal's) holds the
   CTN part, the `demonstrator-<country>` endpoints and the schemas they reach. They are checked in (not
   generated at build time) so the frontend build stays hermetic and never depends on an
-  `asr-service` build (TDR-INLANDBASE-0004).
+  `asr-service` build (TDR-BDI-DEMONSTRATOR-0004).
 - `npm run sync-api` — refreshes and splits (`scripts/splitContract.mjs`) those snapshots from a local `asr-service` build
   (`../asr-service/target/generated/openapi/openapi.json`). Build `asr-service`
   first (e.g. `./mvnw -DskipTests package` in `asr-service`). Refreshing the

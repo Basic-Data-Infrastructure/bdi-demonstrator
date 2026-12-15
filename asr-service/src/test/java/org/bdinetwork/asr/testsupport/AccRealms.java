@@ -14,9 +14,9 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
-/// The difference between preview's realm imports and acc's copies of them (TDR-INLANDBASE-0023): acc carries no demo
-/// data, so its participant realm has no personae, seeded organizations or demo systems, only the real CTN members of
-/// [#DEMONSTRATOR_MEMBERS] and brokers the real eHerkenning ([#REAL_EHERKENNING_ISSUER]) in place of preview's
+/// The difference between preview's realm imports and acc's copies of them (TDR-BDI-DEMONSTRATOR-0023): acc carries no
+/// demo data, so its participant realm has no personae, seeded organizations or demo systems, only the real CTN members
+/// of [#DEMONSTRATOR_MEMBERS] and brokers the real eHerkenning ([#REAL_EHERKENNING_ISSUER]) in place of preview's
 /// simulator, with that broker's own claim names ([#EHERKENNING_SESSION_NOTES]), its admin realm's one administrator
 /// signs in with a password from Key Vault, and neither realm pins keys.
 ///

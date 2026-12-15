@@ -5,14 +5,14 @@ lastUpdate: 2026-12-08
 
 # 9. Architecture Decisions (ADRs)
 
-This repository-wide index links the Architecture Decision Records owned by BDI Core, BDI Marketplace, and Inlandbase. Canonical records live in their owner's `docs/arc42/09-decisions/` tree.
+This repository-wide index links the Architecture Decision Records owned by BDI Core and BDI Marketplace; the BDI demonstrator keeps only TDRs, in `docs/arc42/09-decisions/tdr/`. Canonical records live in their owner's `docs/arc42/09-decisions/` tree.
 
 ## Two decision tiers
 
 Decisions are split into two tiers by audience:
 
 - **ADR — Architecture Decision Record** (*owner trees*): board-level, large-scale choices an architecture board would own (stack, structure, identity, federation). Five-digit repository-wide sequential ids (`00001`, …).
-- **TDR — Technical Decision Record** ([`docs/ai/adrs/`](../../ai/adrs/README.md)): builder-facing technical choices. Each owner has one four-digit sequence across its documentation; all identifiers use `TDR-CORE-NNNN`, `TDR-MARKETPLACE-NNNN`, or `TDR-INLANDBASE-NNNN`.
+- **TDR — Technical Decision Record** ([`docs/ai/adrs/`](../../ai/adrs/README.md)): builder-facing technical choices. Each owner has one four-digit sequence across its documentation; all identifiers use `TDR-CORE-NNNN`, `TDR-MARKETPLACE-NNNN`, or `TDR-BDI-DEMONSTRATOR-NNNN`.
 
 A decision belongs in the ADR tier when it is large-scale and board-relevant; otherwise it is a TDR. Each tier has its own numbering sequence; cross-references between tiers are by id.
 
@@ -40,7 +40,6 @@ The Status column mirrors each record's front-matter `status`; the record is lea
 | [00016](../../../bdi-core/docs/arc42/09-decisions/00016-language-support-and-documentation-policy.md) | Language support and documentation policy | Proposed |
 | [00017](../../../bdi-core/docs/arc42/09-decisions/000017-test-automation-using-playwright-with-typescript.md) | Test automation using Playwright with TypeScript (strategic portal UI framework) | Proposed |
 | [00018](../../../bdi-core/docs/arc42/09-decisions/00018-build-enforced-java-formatting-via-spotless.md) | Build-enforced Java formatting via Spotless + an Eclipse JDT profile | Proposed |
-| [00019](../../../inlandbase/docs/arc42/09-decisions/00019-bulk-import-distinct-source-with-orthogonal-validity.md) | Bulk import is a distinct onboarding Source with orthogonal Validity and admin-owned repair | Superseded by 00025 |
 | [00020](../../../bdi-core/docs/arc42/09-decisions/00020-test-data-handling-strategy.md) | Test data handling strategy | Proposed |
 | [00021](../../../bdi-core/docs/arc42/09-decisions/00021-document-store-objectstorageprovider-seam.md) | Documents as a decoupled service behind an ObjectStorageProvider seam, Postgres-first | Proposed |
 | [00022](../../../bdi-core/docs/arc42/09-decisions/00022-module-seam-pattern.md) | Module seam pattern — in-process seam vs internal, with a REST-boundary zone (audit pilot) | Proposed |
@@ -58,9 +57,7 @@ The Status column mirrors each record's front-matter `status`; the record is lea
 | `00034` | *Retired.* Held "Mandate 'id' as primary key name and type" (COMP-336) from 2026-07-27 to 2026-07-28, then reclassified to [TDR-CORE-0034](../../../bdi-core/docs/arc42/09-decisions/tdr/TDR-CORE-0034-mandate-id-as-primary-key-name-and-type.md) | — (no record) |
 | [00035](../../../bdi-core/docs/arc42/09-decisions/00035-onboarding-lifecycle-vocabulary-drift-check.md) | Onboarding lifecycle vocabulary drift — derive-and-fail over generate or version | Accepted |
 | `00036` | *Retired.* The frontend responsive layout policy (COMP-821) was demoted under COMP-856 to [TDR-CORE-0048](../../../bdi-core/docs/arc42/09-decisions/tdr/TDR-CORE-0048-frontend-responsive-layout-policy.md) | — (no record) |
-| [00037](../../../inlandbase/docs/arc42/09-decisions/00037-realign-risk-register-and-technical-debt-with-asr-bounded-context.md) | Re-align risk register and technical debt with ASR bounded context | Proposed |
 | `00038` | *Not on `main`.* Claimed on the unmerged `feat/COMP-1285-*` branches for the Visibility Dashboard's Ossie semantic layer, and already moved to the TDR tier further along that branch chain — do not pick it for a new decision | — (no record) |
-| [00039](../../../inlandbase/docs/arc42/09-decisions/00039-ctn-realms-use-email-as-username.md) | CTN realms use email as username; the provisioner generates a username only for realms that keep separate usernames | Proposed |
 | `00040` | *Claimed on unmerged branch* `origin/doc/COMP-2364` for SemVer-linked quality reports and release gating; no record is present in this checkout | — (claimed) |
 | [00041](../../../bdi-core/docs/arc42/09-decisions/00041-shared-onboarding-evidence-model-with-association-owned-policy.md) | Shared onboarding evidence model with association-owned policy (proposed successor to 00032) | Proposed |
 

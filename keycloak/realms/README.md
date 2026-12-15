@@ -1,7 +1,7 @@
 # Keycloak realm files
 
 The structure of the ASR realms, for keycloak-config-cli (kcc) to apply at deploy and at Keycloak startup
-([TDR-INLANDBASE-0090](../../inlandbase/docs/arc42/09-decisions/tdr/TDR-INLANDBASE-0090-keycloak-realms-configured-by-keycloak-config-cli.md)).
+([TDR-BDI-DEMONSTRATOR-0090](../../docs/arc42/09-decisions/tdr/TDR-BDI-DEMONSTRATOR-0090-keycloak-realms-configured-by-keycloak-config-cli.md)).
 
 - `asr-participant.yaml`, `asr-admin.yaml`: the realms every environment gets.
 - `dev-only/`: the `eherkenning-sim` realm and its identity provider in `asr-participant`, applied only where
@@ -14,7 +14,7 @@ users but the service accounts of clients they define, whose client-role grants 
 `service-account-<clientId>`). ASR and the seeds create the rest at runtime.
 
 To take a role away from a service account, drop it from the entry's list, or empty the list. Never delete the
-`users` entry: kcc then leaves every grant it held in place (TDR-INLANDBASE-0090).
+`users` entry: kcc then leaves every grant it held in place (TDR-BDI-DEMONSTRATOR-0090).
 
 ## Protocol-mapper token flags
 

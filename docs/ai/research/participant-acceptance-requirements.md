@@ -69,7 +69,7 @@ Source shorthand: Jira `COMP-N`; files as `path:line`; ADRs as `ADR-000NN` (in
 - **VAD tokens** (Verifiable Association Data) — a JWT the Association Register issues that
   "proves an organization's participant status, compliance verification, and trustworthiness"
   (`ctn-glossary.md:385`; "Participants receive VAD tokens after passing compliance checks",
-  `ctn-glossary.md:272`). Roadmap Phase 1 v1.0 (`inlandbase/docs/arc42/13-roadmap/roadmap.md:21,40,44-45`). **[PLAN]** — no
+  `ctn-glossary.md:272`). Roadmap Phase 1 v1.0 (CNCL-BDI Inlandbase `13-roadmap/roadmap.md:21,40,44-45`). **[PLAN]** — no
   VAD/token-issuance code exists in `asr-service/src/main/java` (grep: zero hits for VAD / verifiable-association /
   capability / issueToken outside eHerkenning).
 - **Access to the management process** — "goedgekeurde organisatie krijgt toegang tot beheerproces" (approved org gets
@@ -211,7 +211,7 @@ Organization; the port is named neutrally so it "can **later** absorb … Organi
 
 ### 3g. Bulk / on-behalf registration — [PLAN, partly built]
 
-`COMP-24` (To Do) + ADR-00025 + TDR-INLANDBASE-0003: an admin uploads an Excel of organisations (inland-terminal case), each row →
+`COMP-24` (To Do) + ADR-00025 + TDR-BDI-DEMONSTRATOR-0003: an admin uploads an Excel of organisations (inland-terminal case), each row →
 an Onboarding Request, gated by intake-grade validation (all-or-nothing, single-tx persist + account saga + post-commit
 mail). Mandatory columns: land, official name, ≥1 register number, contact person (`COMP-24` "Besluit"; COMP-24 comment
 "Concept ASR import-formaat"). Bulk import is **deliberately excluded from the evaluator gate**
@@ -342,7 +342,7 @@ Liquibase table** — modelled ahead of migration. **[WIP]**
 - `bdi-core/docs/arc42/12-glossary/bdi-and-ctn-glossary.md:153-154,241,272,306,385,402-404` — Association, Participant, Keycloak Orgs,
   VAD.
 - `bdi-core/docs/arc42/05-building-blocks/onboarding-enrichment-seam.md` — as-built enrichment/evaluator.
-- `inlandbase/docs/arc42/13-roadmap/roadmap.md:21,40,44-45` — VAD roadmap phasing.
+- CNCL-BDI Inlandbase `13-roadmap/roadmap.md:21,40,44-45` — VAD roadmap phasing.
 
 ### Code (`asr-service/src/main/java/`)
 

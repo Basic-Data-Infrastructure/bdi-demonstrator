@@ -2,7 +2,7 @@
 # Hides library source directories of this repository from a build, and puts them back.
 # scripts/publish/consumer-build.sh hides both library directories (bdi-core and bdi-marketplace, which
 # hold every Core and Marketplace module) before it builds the CTN application from the dry-run
-# packages, so a test that still reads their source by relative path fails there, as it will in the CTN repository after the split (TDR-INLANDBASE-0100). It
+# packages, so a test that still reads their source by relative path fails there, as it will in the CTN repository after the split (TDR-BDI-DEMONSTRATOR-0100). It
 # moves the directories aside rather than deleting them, so a run in a working copy loses nothing.
 #
 #   hide-library-source.sh hide <checkout> <stash> <dir>...

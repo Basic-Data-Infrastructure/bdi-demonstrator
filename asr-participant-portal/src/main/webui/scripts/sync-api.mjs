@@ -1,7 +1,7 @@
 // Refreshes the committed OpenAPI snapshots (the Core part and the CTN part) from a local asr-service build
 // (TDR-CORE-0010). This is a deliberate, reviewed step — the snapshot lag is visible
 // in the diff of the committed spec — NOT part of the frontend CI build, which
-// stays hermetic and never depends on an asr-service build (TDR-INLANDBASE-0004).
+// stays hermetic and never depends on an asr-service build (TDR-BDI-DEMONSTRATOR-0004).
 //
 // It used to be a bare copyFile, which is how a polluted or stale spec reached
 // the committed snapshot unnoticed and made hand-splicing the normal repair
@@ -80,7 +80,7 @@ const CONTRACT_SOURCES = [
 ]
 
 // Freshness is mtime-based on purpose: the alternative is running an
-// asr-service build from here, which TDR-INLANDBASE-0004 forbids.
+// asr-service build from here, which TDR-BDI-DEMONSTRATOR-0004 forbids.
 async function assertNotStale() {
   const generatedAt = (await stat(source)).mtimeMs
   const newer = []

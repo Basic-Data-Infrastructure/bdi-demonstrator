@@ -68,7 +68,7 @@ files `path:line`; ADRs `ADR-000NN` (`docs/arc42/09-decisions/`); docs by name.
   register data-subscriptions to "loop van oktober/november 2026", to be arranged by the
   InlandBase association once it exists. [STATED]
 - **PDF integration status:** the kickoff PDF **is integrated** into the repo, as a curated
-  extract `asr-service/docs/ASR-conclusion-kickoff-extract.md` (API/module focus, 2026-05-28),
+  extract the former kickoff extract (removed in COMP-2513) (API/module focus, 2026-05-28),
   and its DE content is reflected in the SOLL `ctn-identifier-enrichment-architecture` doc and in
   COMP-20/COMP-19. The extract deliberately drops process/anecdote narrative; the full DE step-3b
   narrative survives only in the extract's step table row 3b and the deck itself. See §6.
@@ -195,9 +195,6 @@ Per option: what it validates, automation level, cost/constraints, where mention
   manual route. [INFER]
 
 ### 3.8 DNS verification (backwards-compat fallback)
-- The appendix NFR column for step 3b is "Backwards-compat fallback (DNS-validatie)" (`P.18`).
-  Poort8 has a `DnsVerification` type; asr-service does not implement DNS verification.
-  [STATED / INFER not-in-asr]
 
 ---
 
@@ -249,31 +246,12 @@ Per option: what it validates, automation level, cost/constraints, where mention
   `BusinessRegisterExtract` evidence type / manual DE queue is designed (glossary, COMP-18 Done
   for evidence generally) but the DE-specific manual route is not implemented. [INFER/PLAN]
 
-### 5b. Poort8.Dataspace.CTN (sibling reference, read-only)
-- **Court table:** `GermanCourts.cs` — a 386-line frozen dictionary of **court code → (code,
-  English court name, GLEIF RA code)**, e.g. `K1101R`/`D2601V`/`F1103R` (Berlin-Charlottenburg),
-  including a `UREG` "Commercial Register" entry. This is Poort8's equivalent of `BrisCourtCodes`.
-  [STATED]
-- **DE handling at intake:** `ProvisionOrganizationAsync` for DE derives the **EUID from
-  court+HRB** and does a **GLEIF LEI lookup** — there is **no live Handelsregister lookup**
-  (`poort8-demonstrator-accept-flow.md §2a; OrganizationProvisioningService.cs:73-104`). [STATED]
-- **HRB validation:** regex `^(HRB)\d{1,10}[A-Z]{0,3}$`, court code validated separately via
-  `GermanCourts.CourtInformation` lookup, then combined for the GLEIF lookup
-  (`docs-internal/ctn/validations.md:120-131`). [STATED]
-- **Manual DE proof:** Poort8 has a **`BusinessRegisterExtract`** verification (uploaded PDF →
-  Approved) and a **`DnsVerification`** type — the same manual/DNS fallbacks the deck describes,
-  materialised as first-class `Verification` rows (`poort8-demonstrator-accept-flow.md §3b`). [STATED]
-- **Net:** Poort8 validates German orgs by **EUID-derivation + GLEIF-LEI + manual extract/DNS**,
-  *not* by any German-register API — the same conclusion the deck reaches. [STATED/INFER]
-
----
-
 ## 6. PDF-integration status
 
 **Integrated — yes, as a curated extract, plus reflected in living docs.**
 
 - The 18-page Dutch kickoff deck (`ASR-conclusion-kickoff.pdf`, Ramon de Noronha, 2026-05-11) is
-  transcribed/summarised in **`asr-service/docs/ASR-conclusion-kickoff-extract.md`** (extracted
+  transcribed/summarised in the former kickoff extract (removed in COMP-2513) (extracted
   2026-05-28). That extract **preserves the DE material**: step-table row 3b (`de-handelsregister-
   fallback`, `MANUAL_HIGH`), the register list, the hybrid-model choice, and the ASRF/annex
   mapping row "3b Duitsland". [STATED]
@@ -324,7 +302,7 @@ Per option: what it validates, automation level, cost/constraints, where mention
 - `ASR-conclusion-kickoff.pdf` — full text extracted this session. DE-relevant: `P.2` (11 steps
   + separate 3b), `P.6` (step 3 hybrid model, 7 registers), **`P.7` (step 3b Duitsland — the
   core statement)**, `P.18` (ASRF annex mapping, 3b row).
-- `asr-service/docs/ASR-conclusion-kickoff-extract.md` — the integrated repo transcription
+- the former kickoff extract (removed in COMP-2513) — the integrated repo transcription
   (steps 3, 3b; module list "DE Handelsregister"; §6 annex map).
 
 ### Jira (project COMP)
@@ -349,26 +327,20 @@ Per option: what it validates, automation level, cost/constraints, where mention
   external shape), TDR-MARKETPLACE-0009 (CBE channel — BE analogue).
 
 ### Docs
-- `docs/arc42/05-building-blocks/archive/ctn-identifier-enrichment-architecture.md` (SOLL) — DE flow
+- the former CTN identifier-enrichment architecture (removed in COMP-2513) (SOLL) — DE flow
   (§"Germany (DE)"), BundesAPI 60/hr scraping, OffeneRegister bulk, GLEIF fallback, VAT-manual,
   court-code examples, HRB-collision learning, risks.
 - `bdi-core/docs/arc42/05-building-blocks/onboarding-enrichment-seam.md` (IST) — DE EUID ⚪ excluded,
   DE external register enricher ⚪ shape-only (§1, §5).
-- `inlandbase/docs/arc42/05-building-blocks/member-onboarding-workflow.md:211-214,241-248` — ByAdmin
+- CNCL-BDI Inlandbase `05-building-blocks/member-onboarding-workflow.md:211-214,241-248` — ByAdmin
   `BusinessRegisterExtract`, IAL levels.
 - `docs/ai/research/euid-transformation.md` — DE court-code problem, BrisCourtCodes, KoSIT source,
   UREG alt form (§2 DE, §3, §4, §5).
 - `bdi-core/docs/arc42/12-glossary/GLOSSARY.md:38-39,273` and `bdi-core/docs/arc42/12-glossary/bdi-and-ctn-glossary.md:172,180,208,264,434`
   — Handelsregister, EUID, OffeneRegister, BRIS, HRB definitions.
-- `docs/ai/research/participant-acceptance-requirements.md`, `poort8-demonstrator-accept-flow.md` — sibling
-  notes (accept flow, Poort8 DE handling).
 
 ### Code
 - `asr-service/.../nl/ctn/asr/onboarding/de/DemonstratorDeOnboardingEvaluator.java` (floor checks, no DE-local).
 - `asr-service/.../de/dto/CreateDeOnboardingReq.java:28-68` (DE intake → EUID via BrisCourtCodes).
 - `asr-service/.../nl/ctn/asr/onboarding/BrisCourtCodes.java` + `bris-court-codes.csv` (116 courts).
 - `asr-service/.../onboarding/internal/RegisterManualJudgementCheck.java` (Default-only manual gate).
-- Poort8: `Poort8.Dataspace.Services/GermanCourts.cs` (386-line court dict),
-  `Validation/IInputValidationService.cs` (HrbRegex), `OrganizationProvisioning/
-  OrganizationProvisioningService.cs:73-104` (DE EUID+GLEIF, no register API),
-  `OrganizationRegistry/Verification.cs` (`BusinessRegisterExtract`, `DnsVerification`).

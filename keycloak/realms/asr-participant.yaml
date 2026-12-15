@@ -1,6 +1,6 @@
 # Realm asr-participant: structure only; the only users are the service accounts of clients defined here,
 # kept for their role grants.
-# keycloak-config-cli applies this file (TDR-INLANDBASE-0090). Variable values: keycloak/realms/env/<environment>.yaml and the secret store.
+# keycloak-config-cli applies this file (TDR-BDI-DEMONSTRATOR-0090). Variable values: keycloak/realms/env/<environment>.yaml and the secret store.
 ---
 realm: asr-participant
 loginTheme: bdi-participant
@@ -1872,7 +1872,7 @@ clientProfiles:
   profiles: []
 clientPolicies:
   policies: []
-# The role grants of the service accounts of clients this file defines; no other user (TDR-INLANDBASE-0090).
+# The role grants of the service accounts of clients this file defines; no other user (TDR-BDI-DEMONSTRATOR-0090).
 users:
 - username: service-account-asr-service-admin
   enabled: true

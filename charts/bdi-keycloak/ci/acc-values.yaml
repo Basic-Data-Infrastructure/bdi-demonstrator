@@ -23,7 +23,7 @@ extraExternalSecrets:
         vaultKeySuffix: kc-anneke-password
   # The client secret of the real eHerkenning broker (Signicat pre-production) under the alias
   # eherkenning-sim, substituted into the realm's ${...} placeholder the same way. Decision:
-  # inlandbase/docs/arc42/09-decisions/tdr/TDR-INLANDBASE-0031-acc-brokers-the-real-eherkenning-under-the-sim-alias.md
+  # docs/arc42/09-decisions/tdr/TDR-BDI-DEMONSTRATOR-0031-acc-brokers-the-real-eherkenning-under-the-sim-alias.md
   - name: keycloak-eherkenning-brokers
     data:
       - secretKey: eherkenningsim-external-client-secret

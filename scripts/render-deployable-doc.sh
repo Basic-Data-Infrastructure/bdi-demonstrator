@@ -2,7 +2,7 @@
 # ==============================================================================
 # render-deployable-doc.sh — Render Deployable Components & SBOM Catalog to PDF
 # ==============================================================================
-# Compiles the Markdown source at inlandbase/docs/arc42/07-deployment/asr-deployable-components-and-sbom.md
+# Compiles the Markdown source at docs/arc42/07-deployment/asr-deployable-components-and-sbom.md
 # into dist/bdi-asr-deployable-components-and-sbom.pdf using Marp CLI.
 #
 # Before rendering, checks the SBOM checksums in dist/sbom/manifest.json (needs jq). On a draft, mismatches,
@@ -10,7 +10,7 @@
 # checkout of a release tag each of them fails the run: an attestation of a release must be verified.
 # --skip-verify omits the check.
 #
-# Related Decision: inlandbase/docs/arc42/09-decisions/tdr/TDR-INLANDBASE-0097-generate-sbom-for-all-components.md
+# Related Decision: docs/arc42/09-decisions/tdr/TDR-BDI-DEMONSTRATOR-0097-generate-sbom-for-all-components.md
 # Compliance: NIS2 Article 21(2)(d) / Cyberbeveiligingswet (Cbw)
 # ==============================================================================
 
@@ -21,7 +21,7 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 # shellcheck source=scripts/sbom-version.sh
 source "${SCRIPT_DIR}/sbom-version.sh"
 
-SOURCE_MD="${REPO_ROOT}/inlandbase/docs/arc42/07-deployment/asr-deployable-components-and-sbom.md"
+SOURCE_MD="${REPO_ROOT}/docs/arc42/07-deployment/asr-deployable-components-and-sbom.md"
 OUTPUT_FILE="${REPO_ROOT}/dist/bdi-asr-deployable-components-and-sbom.pdf"
 FORMAT="pdf"
 SKIP_VERIFY=false
@@ -51,7 +51,7 @@ Usage: $(basename "$0") [OPTIONS]
 Renders the deployable components and SBOM catalog document to PDF or HTML.
 
 Options:
-  -i, --input <FILE>    Markdown source file (default: inlandbase/docs/arc42/07-deployment/asr-deployable-components-and-sbom.md)
+  -i, --input <FILE>    Markdown source file (default: docs/arc42/07-deployment/asr-deployable-components-and-sbom.md)
   -o, --output <FILE>   Output path for compiled document (default: dist/bdi-asr-deployable-components-and-sbom.pdf)
       --pdf             Compile to PDF format (default)
       --html            Compile to standalone HTML format

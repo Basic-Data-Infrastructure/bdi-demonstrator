@@ -22,8 +22,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 /// Plain POJO unit test of the GLEIF LEI enricher (COMP-193), client stubbed at the [GleifLeiClient] interface — no
 /// network. Pins the register-authority mapping (NL KVK -> RA000463; BE KBO -> RA000025, NEVER RA000027 which is Benin),
 /// the BE dotted-then-bare fallback (GLEIF stores `registeredAs` unnormalised — the one logical lookup per
-/// TDR-CORE-0008), and that a LAPSED/RETIRED LEI still lands with its registration status visible (the old Poort8
-/// experiment wrongly took the first record blind).
+/// TDR-CORE-0008), and that a LAPSED/RETIRED LEI still lands with its registration status visible (an earlier experiment
+/// wrongly took the first record blind).
 class GleifEnricherTest {
 
     private static final SchemeUri KVK = new SchemeUri("urn:iso6523:0106");

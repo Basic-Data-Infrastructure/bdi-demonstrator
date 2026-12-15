@@ -22,8 +22,9 @@ When `grill-with-docs` runs in this repo — or `domain-modeling`, which it dele
 │   └── 12-glossary/                    ← canonical combined BDI/CTN glossary and AI summary
 ├── bdi-marketplace/docs/arc42/
 │   └── 09-decisions/                   ← Marketplace ADRs and TDRs
-└── inlandbase/docs/arc42/
-    └── 09-decisions/                   ← Inlandbase ADRs and TDRs
+└── docs/arc42/                         ← BDI Demonstrator (this repository's own owner tree)
+    ├── 09-decisions/tdr/               ← TDR-BDI-DEMONSTRATOR-NNNN records
+    └── 12-glossary/                    ← demonstrator-specific glossary candidates
 ```
 
 ## Glossary
@@ -56,7 +57,7 @@ Decisions split into two tiers by audience. **Choose the tier first**, then use 
   - Location: the accountable owner's `docs/arc42/09-decisions/` tree, using one global **5-digit** sequence (`NNNNN-slug.md`). A **retired** number — one vacated by a demotion — is **never reused**; the repository-wide ADR index carries a row naming the replacement. The index ([`docs/arc42/09-decisions/README.md`](../../../docs/arc42/09-decisions/README.md)) records retired numbers and claims on unmerged branches. Derive the next free number across **all refs**, not just the checkout.
   - Use the shared Core template at `bdi-core/docs/arc42/09-decisions/ADR-TEMPLATE.md` — **not** `domain-modeling`'s `ADR-FORMAT.md`. Add the new ADR to the repository-wide index.
 - **TDR — Technical Decision Record**: low-level, purely technical, builder-facing choices (schema tooling, DTO/intake field mapping, converters).
-  - Location: the accountable owner's `docs/arc42/09-decisions/tdr/` tree, with a separate **4-digit** sequence per owner. New identifiers are `TDR-CORE-NNNN`, `TDR-MARKETPLACE-NNNN`, or `TDR-INLANDBASE-NNNN`; never create a new unprefixed TDR. Existing unique legacy IDs remain unchanged. The repository-wide TDR index is [`docs/ai/adrs/README.md`](../../../docs/ai/adrs/README.md).
+  - Location: the accountable owner's `docs/arc42/09-decisions/tdr/` tree, with a separate **4-digit** sequence per owner. New identifiers are `TDR-CORE-NNNN`, `TDR-MARKETPLACE-NNNN`, or `TDR-BDI-DEMONSTRATOR-NNNN`; never create a new unprefixed TDR. Existing unique legacy IDs remain unchanged. The repository-wide TDR index is [`docs/ai/adrs/README.md`](../../../docs/ai/adrs/README.md).
   - Use the shared Core template at `bdi-core/docs/arc42/09-decisions/tdr/TDR-TEMPLATE.md`. Add the new TDR to the repository-wide index.
 
 **Tier test — who decided it, not how big it feels.** An **ADR** records a decision the **PO** owns:

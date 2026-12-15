@@ -20,8 +20,8 @@ import pathlib
 import re
 import sys
 
-DOC = 'inlandbase/docs/arc42/05-building-blocks/asr-data-model-erd-as-built.md'
-HTML = 'inlandbase/docs/arc42/05-building-blocks/asr-data-model-erd-as-built.html'
+DOC = 'docs/arc42/05-building-blocks/asr-data-model-erd-as-built.md'
+HTML = 'docs/arc42/05-building-blocks/asr-data-model-erd-as-built.html'
 JAVA_ROOTS = ['asr-service/src/main/java', 'bdi-core/bdi-core-runtime/src/main/java', 'bdi-core/bdi-core-spi/src/main/java']
 TEMPLATE = pathlib.Path(__file__).with_name('template.html')
 

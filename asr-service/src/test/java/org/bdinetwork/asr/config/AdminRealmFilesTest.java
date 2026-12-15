@@ -156,7 +156,7 @@ class AdminRealmFilesTest {
         assertThat(normalised).as("every other byte of the two copies must match").isEqualTo(dev);
     }
 
-    /// An environment copy (`envs/<env>/keycloak/realms/`, TDR-INLANDBASE-0023) is the preview copy with that
+    /// An environment copy (`envs/<env>/keycloak/realms/`, TDR-BDI-DEMONSTRATOR-0023) is the preview copy with that
     /// environment's admin portal host and Mailpit namespace in place of preview's; acc's administrator also takes a
     /// vaulted password.
     @EnabledIf("org.bdinetwork.asr.testsupport.DeploymentTree#present")
@@ -225,7 +225,7 @@ class AdminRealmFilesTest {
     private static final String ENVIRONMENTS = "../infrastructure/azure-cluster/envs";
 
     /// Where realm exports live: the dev-services copy, the preview copy and one copy per environment
-    /// (TDR-INLANDBASE-0023). Environments are discovered, so a new `envs/<env>/keycloak/realms` is swept without
+    /// (TDR-BDI-DEMONSTRATOR-0023). Environments are discovered, so a new `envs/<env>/keycloak/realms` is swept without
     /// touching this test. Without the deployment material ([DeploymentTree]) only the dev-services copy exists.
     static List<String> realmDirectories() throws IOException {
         if (!DeploymentTree.present()) {
@@ -311,7 +311,7 @@ class AdminRealmFilesTest {
                 .isEqualTo("BDI Demonstrator Association");
     }
 
-    /// The kcc realm structure files (TDR-INLANDBASE-0090) and the environment values they are applied with.
+    /// The kcc realm structure files (TDR-BDI-DEMONSTRATOR-0090) and the environment values they are applied with.
     private static final String REALM_STRUCTURE_FILES = "../keycloak/realms";
 
     /// The retired sender domain stays out of every realm export, every kcc realm structure file with its environment

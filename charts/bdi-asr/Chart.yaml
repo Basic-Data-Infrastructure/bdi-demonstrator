@@ -6,6 +6,6 @@ version: 0.1.0
 appVersion: "1.0.0-SNAPSHOT"
 annotations:
   # The keycloak unit versions this chart's OIDC and admin-client settings are written for: a range
-  # over the keycloak unit's own SemVer, never upstream Keycloak's version (TDR-INLANDBASE-0087). The -0 lower
+  # over the keycloak unit's own SemVer, never upstream Keycloak's version (TDR-BDI-DEMONSTRATOR-0087). The -0 lower
   # bound lets pre-releases of 1.0.0 satisfy it.
   requires.keycloak: ">=1.0.0-0 <2.0.0"

@@ -22,7 +22,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /// against apart from its own.
 ///
 /// The copies of the formatter and the wrapper match their monorepo originals byte for byte while all live here, so
-/// formatting and the Maven version cannot drift before the split (TDR-INLANDBASE-0100, repository extraction).
+/// formatting and the Maven version cannot drift before the split (TDR-BDI-DEMONSTRATOR-0100, repository extraction).
 ///
 /// @implNote A plain surefire test in `asr-service`, the module that already reads repository-root files.
 class LibraryBuildRootsTest {

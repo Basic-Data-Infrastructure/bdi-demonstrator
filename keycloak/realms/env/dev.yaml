@@ -1,4 +1,4 @@
-# Non-secret values of the dev environment for the environment variables of the realm files (TDR-INLANDBASE-0090).
+# Non-secret values of the dev environment for the environment variables of the realm files (TDR-BDI-DEMONSTRATOR-0090).
 # Secrets (client secrets, SMTP credentials) come from the secret store, never from this file.
 # devOnlyRealms selects the files under dev-only/; it is not a keycloak-config-cli variable.
 devOnlyRealms: true

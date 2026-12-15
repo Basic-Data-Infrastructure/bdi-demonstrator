@@ -19,7 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @EnabledIf("org.bdinetwork.asr.testsupport.DeploymentTree#present")
 class SbomCatalogDocTest {
 
-    private static final String CATALOG = "inlandbase/docs/arc42/07-deployment/asr-deployable-components-and-sbom.md";
+    private static final String CATALOG = "docs/arc42/07-deployment/asr-deployable-components-and-sbom.md";
     private static final int COMPONENT_SBOM_FILES = 12;
     private static final Pattern CATALOG_VERSION = Pattern.compile("\\*\\*Version\\*\\*:\\s*SemVer\\s+(\\S+)");
     /// Every SBOM file name, whatever its version looks like, so a non-numeric one cannot slip past the check.

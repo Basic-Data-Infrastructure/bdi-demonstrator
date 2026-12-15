@@ -119,7 +119,7 @@ certificate:
 
 # How the public hosts are exposed. ingress: an Ingress per host (ingress-nginx, the TSL estate).
 # gateway: an HTTPRoute per host on a shared Gateway API Gateway, which terminates TLS with its
-# own certificate (inlandbase/docs/arc42/09-decisions/tdr/TDR-INLANDBASE-0102-dual-cilium-gateways.md), so certificate.enabled must stay false; the
+# own certificate (docs/arc42/09-decisions/tdr/TDR-BDI-DEMONSTRATOR-0102-dual-cilium-gateways.md), so certificate.enabled must stay false; the
 # route's namespace needs the label the Gateway's listener admits (cncl.nl/gateway: public).
 exposure: ingress
 # The Gateway listener the HTTPRoutes attach to, when exposure is gateway.

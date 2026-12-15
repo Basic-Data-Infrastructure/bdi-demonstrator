@@ -49,7 +49,7 @@ class BeVatEnricherTest {
     }
 
     /// 0314595873 shape-validates (`0` + 9 digits) but its check digits fail mod-97 (expected 43) — exactly the class
-    /// of value the old Poort8 KboService would have let through.
+    /// of value an earlier KBO integration would have let through.
     @Test
     void enrich_shapeValidButWrongCheckDigits_derivesNothing() {
         assertThat(enricher.enrich(EnrichmentView.of(requestWith(new IdentifierUri(KBO, "0314595873")))).facts())

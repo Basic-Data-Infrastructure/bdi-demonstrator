@@ -29,7 +29,7 @@ final class DocReferenceIndex {
     /// legacy shapes (`TDR-0010-email-spi.md`, `0014-tls-letsencrypt-dns01-wildcard.md`) and owner namespaces
     /// are recognised.
     private static final Pattern DECISION_FILENAME = Pattern.compile(
-            "^(?:(ADR|TDR)(?:-(CORE|MARKETPLACE|INLANDBASE))?-)?(\\d+)-.+\\.md$");
+            "^(?:(ADR|TDR)(?:-(CORE|MARKETPLACE|BDI-DEMONSTRATOR))?-)?(\\d+)-.+\\.md$");
 
     /// Each series and the width its numbers are written at, which is the same rule the scanner's citation pattern
     /// applies. The width is what tells a record apart from a look-alike: `asr-service/docs/adr/0003-*.md` is written
@@ -37,7 +37,7 @@ final class DocReferenceIndex {
     /// ADR 3 would resolve asr-service's citations of the repository-wide ADR-00003 to the wrong document.
     private static final Map<String, Series> SERIES = Map.of("ADR", new Series(5, 6), "TDR", new Series(4, 4),
             "TDR-CORE", new Series(4, 4), "TDR-MARKETPLACE", new Series(4, 4),
-            "TDR-INLANDBASE", new Series(4, 4));
+            "TDR-BDI-DEMONSTRATOR", new Series(4, 4));
 
     private final Path repositoryRoot;
 

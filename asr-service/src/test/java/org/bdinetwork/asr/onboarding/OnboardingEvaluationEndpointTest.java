@@ -426,7 +426,7 @@ class OnboardingEvaluationEndpointTest {
     }
 
     /// In the Netherlands, identifier.kvk.verified is superseded by the valid-registered-company admin judgement
-    /// (TDR-INLANDBASE-0064) and is not present in the checks list.
+    /// (TDR-BDI-DEMONSTRATOR-0064) and is not present in the checks list.
     @Test
     @TestSecurity(user = "anneke", roles = Roles.ASSOCIATION_ADMIN)
     void get_evaluation_nl_doesNotContainIdentifierKvkVerified() {
@@ -437,7 +437,7 @@ class OnboardingEvaluationEndpointTest {
     }
 
     /// Belgium composes no `identifier.kbo.verified`: the valid-registered-company admin judgement covers the KBO
-    /// number (TDR-INLANDBASE-0064), so the checks list does not carry it.
+    /// number (TDR-BDI-DEMONSTRATOR-0064), so the checks list does not carry it.
     @Test
     @TestSecurity(user = "anneke", roles = Roles.ASSOCIATION_ADMIN)
     void get_evaluation_be_doesNotContainIdentifierKboVerified() {

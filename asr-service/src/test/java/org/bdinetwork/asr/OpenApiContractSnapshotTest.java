@@ -42,9 +42,9 @@ class OpenApiContractSnapshotTest {
     /// the directory the JVM was started in.
     private static final Path GENERATED = ModuleFiles.at("target/generated/openapi/openapi.json");
 
-    /// The frontend's committed type sources, read and never written here — TDR-INLANDBASE-0004 keeps the frontend
-    /// build independent of an asr-service build, so only this direction is allowed. Each CTN portal types the CTN
-    /// endpoints from its own copy of the CTN part, read from its sibling module. The Core part is the
+    /// The frontend's committed type sources, read and never written here — TDR-BDI-DEMONSTRATOR-0004 keeps the
+    /// frontend build independent of an asr-service build, so only this direction is allowed. Each CTN portal types the
+    /// CTN endpoints from its own copy of the CTN part, read from its sibling module. The Core part is the
     /// `openapi/openapi.json` of the installed `@basic-data-infrastructure/core-ui` package ([CoreUiPackage]); Core's
     /// own snapshot is kept in step by the Core repository, not from here.
 

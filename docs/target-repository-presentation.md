@@ -321,6 +321,6 @@ flowchart TD
 
 ---
 
-**Reference**: [TDR-INLANDBASE-0100](../inlandbase/docs/arc42/09-decisions/tdr/TDR-INLANDBASE-0100-ontvlechting-package-mapping-and-module-boundaries.md), [TDR-CORE-0092](../bdi-core/docs/arc42/09-decisions/tdr/TDR-CORE-0092-versioning-and-artifact-contract-after-the-split.md), `docs/target-repository-plan.md`
+**Reference**: [TDR-BDI-DEMONSTRATOR-0100](../docs/arc42/09-decisions/tdr/TDR-BDI-DEMONSTRATOR-0100-ontvlechting-package-mapping-and-module-boundaries.md), [TDR-CORE-0092](../bdi-core/docs/arc42/09-decisions/tdr/TDR-CORE-0092-versioning-and-artifact-contract-after-the-split.md), `docs/target-repository-plan.md`
 *Note: To render this presentation with Mermaid diagrams (PDF/HTML), use the following script:*  
 `./scripts/render-presentation.sh docs/target-repository-presentation.md`

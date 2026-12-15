@@ -3,7 +3,7 @@
 # packages a chart, its `version` becomes the version being published, and `appVersion` becomes it
 # too only for a chart whose application is the one being published. bdi-keycloak keeps upstream
 # Keycloak's version as appVersion (TDR-CORE-0092). The published artifacts share one version
-# (TDR-INLANDBASE-0087's lockstep amendment), so a chart's default image is the one published with it, and a
+# (TDR-BDI-DEMONSTRATOR-0087's lockstep amendment), so a chart's default image is the one published with it, and a
 # requires.* range is the published version's x.y line. bdi-asr names no default image: the
 # neutral images it would point at are not published yet, and CTN's are private.
 #

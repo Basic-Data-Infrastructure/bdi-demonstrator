@@ -2,7 +2,7 @@
 # The next version of a published artifact (TDR-CORE-0092): a plain x.y.z release worked out from the
 # latest release tag and the Conventional Commits since it. A merge to main publishes that version.
 # A pull request publishes none: a change that spans Core and an application releases Core first,
-# and the application then moves to that release (TDR-INLANDBASE-0100 §3).
+# and the application then moves to that release (TDR-BDI-DEMONSTRATOR-0100 §3).
 #
 # Usage:
 #   next-version.sh --prefix <tag-prefix> [--initial <x.y.z>] [--repo <dir>]

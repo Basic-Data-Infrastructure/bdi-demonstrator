@@ -109,7 +109,7 @@ public class DemonstratorNlOnboardingEvaluator implements OnboardingEvaluator {
                 new OnboardingRequirement(identifierAvailable, Severity.ADVISORY, Severity.BLOCKS_TECHNICAL),
                 // Admission requires the participant's primary legal identifier to be present — the one of the
                 // country's configured scheme — so the rule blocks both submit and approval at the severity no override
-                // clears. Submit severity BLOCKS also hides a satisfied row from the admin review panel (TDR-INLANDBASE-0081).
+                // clears. Submit severity BLOCKS also hides a satisfied row from the admin review panel (TDR-BDI-DEMONSTRATOR-0081).
                 new OnboardingRequirement(aliasScheme, Severity.BLOCKS, Severity.BLOCKS_TECHNICAL),
                 // The derived identifiers are an automatic convenience, not an onboarding requirement, so a missing
                 // one is shown to the admin and blocks nothing.

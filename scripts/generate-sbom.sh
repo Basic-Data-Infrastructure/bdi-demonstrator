@@ -19,7 +19,7 @@
 #   Derives version from latest Git tag (e.g., 1.0.0). If untagged commits or
 #   uncommitted changes exist, appends '-dirty' (e.g., 1.0.0-dirty).
 #
-# Related Decision: inlandbase/docs/arc42/09-decisions/tdr/TDR-INLANDBASE-0097-generate-sbom-for-all-components.md
+# Related Decision: docs/arc42/09-decisions/tdr/TDR-BDI-DEMONSTRATOR-0097-generate-sbom-for-all-components.md
 # Compliance: NIS2 Article 21(2)(d) / Cyberbeveiligingswet (Cbw)
 # ==============================================================================
 

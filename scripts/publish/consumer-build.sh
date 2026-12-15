@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the CTN backend and both portals from the dry-run publish output only, the way
-# inlandbase-asr will build them after the split (TDR-INLANDBASE-0100 §3): if something is missing from the
+# this demonstrator builds them after the split (TDR-BDI-DEMONSTRATOR-0100 §3): if something is missing from the
 # published shape, this fails before the repositories are split. publish-dry-run.yml runs it after
 # the Maven and npm dry runs, on their artifacts.
 #

@@ -2,7 +2,7 @@
 # scripts/publish/check-maven-staging.sh against fixture Maven folder repositories: what the
 # reusable Maven publish workflow stages (in every mode) must look like before anything may be published —
 # every artifact under org.bdinetwork at the one version, POMs that resolve on their own, and a Jandex
-# index in every JAR (TDR-INLANDBASE-0100 §5).
+# index in every JAR (TDR-BDI-DEMONSTRATOR-0100 §5).
 #
 # Run: nix-shell -p bats python3 --run 'bats scripts/test/check-maven-staging.bats'
 

@@ -85,7 +85,7 @@ final class DocReferenceScanner {
     /// terminator together keep the templates' `ADR-000NN` and `TDR-00NN` placeholders out: a placeholder is not a
     /// citation, and a check that reds on the template teaches people to delete the check.
     private static final Pattern DECISION_CITATION = Pattern
-            .compile("\\b(ADR-\\d{5,6}|TDR-(?:CORE-|MARKETPLACE-|INLANDBASE-)?\\d{4})(?![A-Za-z0-9])");
+            .compile("\\b(ADR-\\d{5,6}|TDR-(?:CORE-|MARKETPLACE-|BDI-DEMONSTRATOR-)?\\d{4})(?![A-Za-z0-9])");
 
     /// A path shape standing in for a real one in prose: an ellipsis, or an `N`-run placeholder for a number.
     private static final Pattern PLACEHOLDER_SHAPE = Pattern.compile("\\.\\.\\.|NNN+|<[^>]*>");

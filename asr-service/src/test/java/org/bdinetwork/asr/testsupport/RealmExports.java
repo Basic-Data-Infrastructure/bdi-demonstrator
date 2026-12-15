@@ -19,7 +19,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.TextNode;
 
 /// Normalized partial exports of a Keycloak realm, and the realm JSON of a deployment stripped of what the structure
-/// files leave out (TDR-INLANDBASE-0090). The files leave out every user but the service accounts of clients they
+/// files leave out (TDR-BDI-DEMONSTRATOR-0090). The files leave out every user but the service accounts of clients they
 /// define, whose role grants they carry. A realm's export lists those service accounts as users; they are not compared
 /// as exports but by their role grants, read through the admin API.
 ///

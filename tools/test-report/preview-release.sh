@@ -9,7 +9,7 @@
 #
 # Read per image because pin-release.sh lists only the images whose digest changed: a frontend-only or
 # Keycloak-only release says nothing about the others, which still run what an older release pinned.
-# ASR and Keycloak are separate release units (TDR-INLANDBASE-0087), so each gets the version of the newest release
+# ASR and Keycloak are separate release units (TDR-BDI-DEMONSTRATOR-0087), so each gets the version of the newest release
 # that changed one of its images. A release undone by `git revert` (pin-release.sh's rollback) is
 # skipped, so its images resolve to the release before it; a revert that was itself reverted is
 # skipped, which leaves the release it once undid in force.

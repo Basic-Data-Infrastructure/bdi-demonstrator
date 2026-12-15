@@ -471,7 +471,7 @@ class DemonstratorNlOnboardingEvaluatorTest {
     }
 
     /// The primary KvK identifier verification check is superseded by the admin's valid-registered-company judgement
-    /// (TDR-INLANDBASE-0064) and is not composed into the NL evaluator.
+    /// (TDR-BDI-DEMONSTRATOR-0064) and is not composed into the NL evaluator.
     @Test
     void evaluate_doesNotComposeIdentifierKvkVerified() {
         var evaluation = evaluator.evaluationOf(CheckView.of(request("Kade 5")));

@@ -3,7 +3,7 @@
 #
 # Usage: check-nightly-green-or-explained.sh      (no arguments)
 #
-# The nightly is a workflow_dispatch of NIGHTLY_WORKFLOW on main with no inputs (TDR-INLANDBASE-0025).
+# The nightly is a workflow_dispatch of NIGHTLY_WORKFLOW on main with no inputs (TDR-BDI-DEMONSTRATOR-0025).
 # The latest run is the newest completed one among the workflow's last 30 dispatch runs on
 # main whose title is NIGHTLY_TITLE: the workflow's run-name gives a filtered run another
 # title, so a filtered run never counts, and a manual run of the whole suite does.

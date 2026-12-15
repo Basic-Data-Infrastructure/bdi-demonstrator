@@ -92,7 +92,7 @@ being real, just not on the terms checks as literally described.
 
 ## Reflection in the BE demo run
 
-`inlandbase/docs/arc42/07-deployment/dev-demo-walkthrough.md` documents this refusal behaviour directly, in the "Admin
+`docs/arc42/07-deployment/dev-demo-walkthrough.md` documents this refusal behaviour directly, in the "Admin
 portal walkthrough" section (lines 164-174):
 
 > **Request details** — ... status-gated decisions on a NeedsReview request: *Approve* /
@@ -103,7 +103,7 @@ portal walkthrough" section (lines 164-174):
 > one identifier already `Verified` so it clears every hard approval blocker — use it to
 > demo a **successful** Approve without an override.
 
-Golden path 1 (`inlandbase/docs/arc42/07-deployment/dev-demo-walkthrough.md:68-89`) walks through the one criterion NL's
+Golden path 1 (`docs/arc42/07-deployment/dev-demo-walkthrough.md:68-89`) walks through the one criterion NL's
 evaluator treats as approval-blocking (`identifier.verified`, overridable `BLOCKS_APPROVAL`,
 cleared by the admin's real KvK-verify action) and shows Approve then succeeding with no
 409 — i.e. the demo run exercises the *overridable* block, not the hard one.

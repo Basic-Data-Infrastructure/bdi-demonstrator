@@ -3,11 +3,8 @@
 How to acquire company information from the Dutch business register (Handelsregister,
 run by KVK — Kamer van Koophandel). Companion to
 [`docs/kadaster-api-research.md`](kadaster-api-research.md) (Kadaster = land/real-estate;
-KVK = companies). Same two-track method:
+KVK = companies). Method:
 
-- **Track 1** — what the old Poort8 experiment
-  (`/Users/hartmut/workspaces/BDI/Poort8.Dataspace.CTN`, read-only) actually did.
-  **Historical**, concept-only, not a copy/paste source.
 - **Track 2** — what the current official KVK APIs say today. **Authoritative.**
 
 Downloaded specs (offline reference) live in `docs/ai/research/kvk/`:
@@ -20,24 +17,10 @@ Downloaded specs (offline reference) live in `docs/ai/research/kvk/`:
 
 ## TL;DR
 
-- **Unlike the Kadaster track, Poort8 has a real, live KVK integration** — not just
-  storing KVK numbers. It calls the **KVK Basisprofiel API v1**, endpoint
-  `GET api/v1/basisprofielen/{kvkNummer}`
-  ([`KvKService.cs:120`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs)).
-- **What Poort8 pulls & keeps:** from the basisprofiel it extracts only three things —
-  official name (`naam`), RSIN (`_embedded.eigenaar.rsin`), and the main-branch address
-  (`_embedded.hoofdvestiging.adressen[]`) — plus it reads `materieleRegistratie.datumEinde`
-  to reject deregistered companies
-  ([`KvKService.cs:79-115`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs)).
-  It models far more fields than it uses (handelsnamen, SBI activities, geoData,
-  vestigingen) but discards them
-  ([`KvKBasisprofiel.cs`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/Models/KvKBasisprofiel.cs)).
-  Purpose: validate & enrich an organisation during onboarding/provisioning
-  ([`OrganizationProvisioningService.cs:76`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/OrganizationProvisioning/OrganizationProvisioningService.cs)).
 - **Which real API to use today, by need:**
   - Look up ONE company by its 8-digit KVK-nummer, get full profile (name, address,
-    SBI, trade names, main branch, owner) → **Basisprofiel API v1** (what Poort8 uses;
-    now v1.5.0). Paid, €0.02/query.
+    SBI, trade names, main branch, owner) → **Basisprofiel API v1** (now
+    v1.5.0). Paid, €0.02/query.
   - **Search** for companies by name/place/etc. (fuzzy, paginated) → **Zoeken API v2**
     (v2.1.0). **Free.**
   - Profile of a specific establishment by vestigingsnummer → **Vestigingsprofiel API v1**.
@@ -55,96 +38,6 @@ Downloaded specs (offline reference) live in `docs/ai/research/kvk/`:
    the **"Staat der Nederlanden Private Root CA – G1"**, which is **not** in default OS/JDK
    trust stores. You must add that CA chain to your trust store or TLS handshakes fail —
    this bites most integrators first. (Stated in every KVK OAS `servers` block.)
-2. **Inconsistent auth error code.** A bad/missing key returns **401 Unauthorized** on
-   Zoeken (per its OAS security description) but KVK docs/other profiles have historically
-   returned **403**; don't hard-code one. Poort8 treats any non-2xx as failure and parses
-   a `{ "fout": [ { code, omschrijving } ] }` error body
-   ([`KvKService.cs:122-129`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs)).
-3. **`_embedded` needs opt-in / sub-resources.** Basisprofiel embeds `hoofdvestiging`
-   and `eigenaar`, but address geo-coordinates only come back when you pass `geoData=true`;
-   Poort8 reads `_embedded.hoofdvestiging.adressen` yet sends **no** `geoData` param
-   ([`KvKService.cs:120`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs)),
-   so its `KvKGeoData` fields are always null in practice.
-
----
-
-## Track 1 — Poort8 experiment (historical)
-
-Unlike the Kadaster case (where Poort8 only did a boolean existence check), here Poort8
-has a **full KVK client with caching, validation and error mapping**.
-
-### Which KVK data is pulled
-
-Endpoint: `GET https://api.kvk.nl/api/v1/basisprofielen/{kvkNumber}` — the **Basisprofiel
-API**, one company by KVK number
-([`KvKService.cs:31,120`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs)).
-
-Fields actually consumed into the app's `KvkInfo` result
-([`IKvKService.cs:12-18`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/IKvKService.cs),
-[`KvKService.cs:109-115`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs)):
-
-- `naam` → `OfficialName`
-- `_embedded.eigenaar.rsin` → `Rsin`
-- `_embedded.hoofdvestiging.adressen[]` → `Address` (first address with all of
-  straatnaam/huisnummer/postcode/plaats/land present)
-  ([`KvKService.cs:91-107`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs))
-- `materieleRegistratie.datumEinde` → used to **reject** companies whose registration
-  end-date is in the past (`KVK_EXPIRED`), format `yyyyMMdd`
-  ([`KvKService.cs:79-89`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs))
-
-The response model `KvKBasisprofiel` maps *much more* than is used — `handelsnamen`,
-`statutaireNaam`, `sbiActiviteiten` (SBI code + description), `totaalWerkzamePersonen`,
-full `vestiging` details, `geoData` (lat/long + Rijksdriehoek), `eigenaar.rechtsvorm` —
-but these are deserialized and then discarded
-([`KvKBasisprofiel.cs:5-94`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/Models/KvKBasisprofiel.cs)).
-Useful as a map of what the Basisprofiel returns.
-
-**Consumer:** `OrganizationProvisioningService` calls `GetKvkInfo(businessRegisterNumber)`
-during org onboarding to validate the KVK number and enrich the org with official name +
-address + RSIN
-([`OrganizationProvisioningService.cs:76`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/OrganizationProvisioning/OrganizationProvisioningService.cs)).
-Note Poort8 also has a separate `GleifService` (GLEIF LEI lookup) alongside KVK — out of
-scope here, but relevant if the goal is international legal-entity identifiers.
-
-### Which KVK API / product
-
-- **Product:** KVK Handelsregister **Basisprofiel API, v1**.
-- **Base URL (hardcoded, production):** `https://api.kvk.nl/`
-  ([`KvKService.cs:31`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs)),
-  path `api/v1/basisprofielen/{kvkNumber}`
-  ([`KvKService.cs:120`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs)).
-- No Zoeken, Vestigingsprofiel or Naamgeving calls. Only Basisprofiel-by-number.
-
-### Quirks / workarounds in Poort8's usage
-
-- **Auth header:** `apikey` (lowercase), set as a default request header from config
-  `KvK:ApiKey`; throws on startup if missing
-  ([`KvKService.cs:32`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs)).
-- **Named HttpClient `"KvK"`** via `IHttpClientFactory`
-  ([`KvKService.cs:26`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs));
-  registered as a singleton service in
-  [`Program.cs:93`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.CoreManager/Program.cs).
-  No Polly/retry policy configured — single `GetAsync`, no backoff.
-- **Client-side validation before the call:** KVK number must match `^\d{8}$` (exactly
-  8 digits) or it short-circuits with `KVK_INVALID` and never hits the API
-  ([`IInputValidationService.cs:43-44,111-117`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/Validation/IInputValidationService.cs),
-  [`KvKService.cs:39-48`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs)).
-- **HybridCache, 4-hour TTL**, keyed `KvK-Basisprofiel-{kvkNumber}` — dedupes/limits
-  paid calls (Basisprofiel is €0.02/query)
-  ([`KvKService.cs:13,53-59`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs)).
-- **Error mapping:** non-2xx → parse `{ "fout": [ { "code", "omschrijving" } ] }`
-  (`KvKErrorResponse`), wrap in `KvKApiException`, surface as `KVK_NOT_FOUND`
-  ([`KvKService.cs:122-129`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/KvKService.cs),
-  [`KvKBasisprofiel.cs:96-103`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services/Models/KvKBasisprofiel.cs)).
-- **`geoData` param not sent** — see quirk #3 above; geoData fields therefore always null.
-- **Test approach (informative):** `KvKTestApiTests` hits the **official KVK test env**
-  by rewriting `https://api.kvk.nl/api/...` → `https://api.kvk.nl/test/api/...` via a
-  `DelegatingHandler`, using the **public test key `l7xx1f2691f2520d487b902f4e0b57a0b197`**
-  and KVK's fixed fictitious test companies (e.g. `69599084` Eenmanszaak, `68750110`
-  BV, `69599068` Stichting, `90004973` = forced error). Tests are `Assert.Skip`-gated
-  (manual run only).
-  ([`KvkTestApiTests.cs:14-19,57-77,93-402`](../../../../Poort8.Dataspace.CTN/Poort8.Dataspace.Services.Tests/KvkTestApiTests.cs)).
-- History: single squashed "Initial import" commit — no incremental intent to mine.
 
 ---
 
@@ -166,7 +59,7 @@ Shared facts (from each product's OAS + the developer portal):
 - **Pricing:** €6.40/month per API-key + €0.02/query; **Zoeken free**. Limits: 100 q/s,
   300k q/month ([pricing](https://developers.kvk.nl/nl/pricing)).
 
-### Product A — Basisprofiel API v1 (the one Poort8 uses)
+### Product A — Basisprofiel API v1
 
 Full profile of one company by KVK number. Current spec **v1.5.0**
 (`docs/ai/research/kvk/api_basisprofiel.yaml`; [docs](https://developers.kvk.nl/documentation/basisprofiel-api)).
@@ -251,8 +144,6 @@ Just the legal/trade names of a company/branch. Lightweight name lookup. Spec **
 - **KVK Open Dataset (Basis Bedrijfsgegevens)** — bulk open dataset of basic company
   data; alternative to per-query APIs for large volumes
   ([docs](https://developers.kvk.nl/documentation/open-dataset-basis-bedrijfsgegevens-api)).
-- **GLEIF LEI** — Poort8 also has a `GleifService` for global Legal Entity Identifiers;
-  separate authority, complements KVK for cross-border identity.
 - **Kadaster** — real estate / land, not companies. See
   [`docs/kadaster-api-research.md`](kadaster-api-research.md). KVK and Kadaster
   cross-reference: a KVK Basisprofiel address carries `geoData.addresseerbaarObjectId`
@@ -268,13 +159,8 @@ Just the legal/trade names of a company/branch. Lightweight name lookup. Spec **
 2. **Auth error code varies** — Zoeken OAS says `401` for a bad key; other KVK material
    uses `403`. Handle both as "auth failure". Error body is `{ "fout": [ {code,
    omschrijving} ] }`.
-3. **`geoData=true` required** for address coordinates on Basisprofiel; without it the
-   geoData block is absent (Poort8 omits it and gets nulls).
 4. **Header is `apikey`** (lowercase, custom header) — not `X-Api-Key` (which is what
    *Kadaster* uses). Easy to mix up when integrating both registers.
-5. **Zoeken is free; Basisprofiel/Vestigingsprofiel/Naamgeving are €0.02/query** on top
-   of €6.40/month per key. Cache aggressively (Poort8 uses a 4h TTL). Limits: 100 q/s,
-   300k q/month.
 6. **KVK number = exactly 8 digits.** Validate client-side (`^\d{8}$`) before spending a
    paid call. RSIN is a different 9-digit identifier (fiscal), returned under `eigenaar`.
 7. **Search-then-fetch pattern:** you generally need Zoeken (free) to resolve a
